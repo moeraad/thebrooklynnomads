@@ -1,0 +1,9 @@
+# Dev helper scripts (kept local, not part of the published site)
+_inject-fade.cjs
+_clean-loader.cjs
+
+# Tooling artifacts
+.playwright-mcp/
+*.log
+.DS_Store
+Thumbs.db
