@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: oklch(94% 0.020 80); }
+  ::selection { background: oklch(72% 0.130 75); color: oklch(24% 0.020 60); }
+  @keyframes bn-breathe { 0%, 100% { transform: scale(1.02); } 50% { transform: scale(1.07); } }
+  @media (prefers-reduced-motion: reduce) { [data-breathe] { animation: none !important; } }
+  .bn-navlink::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--terracotta); border-radius: 2px; transform: scaleX(0); transform-origin: left center; transition: transform 240ms cubic-bezier(.2,.8,.2,1); }
+  .bn-navlink:hover::after, .bn-navlink:focus-visible::after { transform: scaleX(1); }
+  @media (prefers-reduced-motion: reduce) { .bn-navlink::after { transition: none !important; } }
+</style>
+<script src="mesh-wallpaper.js"></script>
+</helmet>
+<div ref="{{ rootRef }}" style="--canvas: oklch(94% 0.020 80); --canvas-2: oklch(90% 0.028 75); --ink: oklch(24% 0.020 60); --ink-soft: oklch(42% 0.022 60); --olive: oklch(54% 0.082 122); --ochre: oklch(70% 0.132 76); --terracotta: oklch(58% 0.130 45); --green: oklch(56% 0.095 150); --purple: oklch(50% 0.110 320); --accent: oklch(97% 0.018 92); --accent-ink: oklch(24% 0.020 60); --espresso: oklch(22% 0.022 58); position: relative; isolation: isolate; background: var(--canvas); color: var(--ink); font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.55; overflow-x: hidden; min-height: 100vh;">
+
+  <!-- grain overlay -->
+  <mesh-wallpaper variant="drift" aria-hidden="true" style="position: fixed; inset: 0; z-index: -1; pointer-events: none;"></mesh-wallpaper>
+
+  <div aria-hidden="true" style="position: fixed; inset: 0; z-index: 90; pointer-events: none; mix-blend-mode: multiply; opacity: 0.06; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"></div>
+
+  <!-- ===================== STICKY NAV ===================== -->
+  <dc-import name="Nav" active="Shows" hint-size="100%,68px"></dc-import>
+
+  <!-- ===================== INTRO ===================== -->
+  <section id="top" style="padding: clamp(3.5rem, 3rem + 5vw, 7rem) clamp(18px, 5vw, 72px) clamp(2rem, 3vw, 3rem);">
+    <div style="display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 64px); align-items: flex-end; justify-content: space-between;">
+      <div style="max-width: 20ch;">
+        <div data-reveal="0" style="display: inline-flex; align-items: center; gap: 12px; margin-bottom: clamp(18px, 3vw, 30px); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--terracotta);"><span style="width: 34px; height: 1px; background: var(--terracotta);"></span> Live & in person</div>
+        <h1 data-reveal="60" style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2.6rem, 1rem + 7vw, 6.2rem); line-height: 0.92; letter-spacing: -1.5px;">Shows</h1>
+      </div>
+      <p data-reveal="120" style="margin: 0 0 10px; max-width: 42ch; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.5; color: var(--ink-soft);">Performances, workshops, and open rehearsals — most nights, somewhere in Brooklyn. Come early; the doors are part of the show.</p>
+    </div>
+  </section>
+
+  <!-- ===================== CALENDAR ===================== -->
+  <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(2rem, 3vw, 3rem);">
+    <div data-reveal="0" style="padding: clamp(20px, 3vw, 34px); border-radius: 10px; background: var(--canvas-2); border: 1px solid oklch(24% 0.020 60 / 0.10); max-width: 760px;">
+      <div ref="{{ calRef }}"></div>
+    </div>
+  </section>
+
+  <!-- ===================== FILTER ===================== -->
+  <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(1.5rem, 2vw, 2.5rem);">
+    <div data-reveal="0" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+      <button type="button" data-filter="all" onClick="{{ onFilter }}" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 10px 20px; border-radius: 999px; cursor: pointer; background: var(--ink); color: var(--canvas); border: 1px solid var(--ink); transition: background 180ms, color 180ms;">All</button>
+      <button type="button" data-filter="performance" onClick="{{ onFilter }}" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 10px 20px; border-radius: 999px; cursor: pointer; background: transparent; color: var(--ink-soft); border: 1px solid oklch(24% 0.020 60 / 0.22); transition: background 180ms, color 180ms, border-color 180ms;" style-hover="color: var(--ink); border-color: oklch(24% 0.020 60 / 0.45);">Performances</button>
+      <button type="button" data-filter="workshop" onClick="{{ onFilter }}" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 10px 20px; border-radius: 999px; cursor: pointer; background: transparent; color: var(--ink-soft); border: 1px solid oklch(24% 0.020 60 / 0.22); transition: background 180ms, color 180ms, border-color 180ms;" style-hover="color: var(--ink); border-color: oklch(24% 0.020 60 / 0.45);">Workshops</button>
+      <button type="button" data-filter="talk" onClick="{{ onFilter }}" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 10px 20px; border-radius: 999px; cursor: pointer; background: transparent; color: var(--ink-soft); border: 1px solid oklch(24% 0.020 60 / 0.22); transition: background 180ms, color 180ms, border-color 180ms;" style-hover="color: var(--ink); border-color: oklch(24% 0.020 60 / 0.45);">Talks</button>
+    </div>
+  </section>
+
+  <!-- ===================== UPCOMING ===================== -->
+  <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(3rem, 4vw, 5rem);">
+    <div style="display: flex; flex-direction: column; gap: clamp(14px, 1.8vw, 22px);">
+      <div data-empty-up style="display: none; padding: clamp(2.5rem, 5vw, 4rem) 0; text-align: center; font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(18px, 2vw, 26px); color: var(--ink-soft);">No shows match — try another thread or date.</div>
+
+      <!-- event 1 -->
+      <a href="Event.dc.html" data-cat="performance" data-date="2026-07-12" data-reveal="0" style="--w: var(--terracotta); display: flex; flex-wrap: wrap; align-items: center; gap: clamp(18px, 2.5vw, 40px); padding: clamp(18px, 2vw, 26px); border-radius: 6px; background: var(--canvas-2); border: 1px solid oklch(24% 0.020 60 / 0.10); text-decoration: none; color: inherit; transition: transform 280ms cubic-bezier(0.16,1,0.3,1), box-shadow 280ms;" style-hover="transform: translateY(-3px); box-shadow: 0 22px 50px oklch(22% 0.022 58 / 0.16);">
+        <div style="flex: none; width: clamp(56px, 7vw, 78px);"><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--w);">Jul</div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 0.95; letter-spacing: -1px;">12</div><div style="font-size: 13px; color: var(--ink-soft);">Sat</div></div>
+        <div style="flex: none; width: clamp(120px, 16vw, 200px); aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; position: relative; background: oklch(40% 0.090 40);"><div data-breathe="true" style="position: absolute; inset: -5%; animation: bn-breathe 26s ease-in-out infinite; background: repeating-linear-gradient(135deg, oklch(48% 0.105 42) 0 14px, oklch(44% 0.100 41) 14px 28px);"></div></div>
+        <div style="flex: 1 1 240px; min-width: 0;">
+          <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--w); margin-bottom: 8px;">Performance · Premiere · Hanzala</div>
+          <h3 style="margin: 0 0 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: clamp(20px, 1.9vw, 27px); letter-spacing: -0.3px;">Hanzala — Live Premiere</h3>
+          <div style="font-size: 15px; color: var(--ink-soft);">Roulette · Boerum Hill · 8:00 PM</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft); padding: 4px 10px; border-radius: 999px; border: 1px solid oklch(24% 0.020 60 / 0.16);">♿ Accessible</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft); padding: 4px 10px; border-radius: 999px; border: 1px solid oklch(24% 0.020 60 / 0.16);">CART captioned</span></div>
+        </div>
+        <div style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 10px;"><span style="display: inline-flex; align-items: center; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; padding: 11px 22px; border-radius: 999px; background: var(--w); color: var(--canvas);">Tickets</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft);">Details →</span></div>
+      </a>
+
+      <!-- event 2 -->
+      <a href="Event.dc.html" data-cat="workshop" data-date="2026-07-26" data-reveal="40" style="--w: var(--olive); display: flex; flex-wrap: wrap; align-items: center; gap: clamp(18px, 2.5vw, 40px); padding: clamp(18px, 2vw, 26px); border-radius: 6px; background: var(--canvas-2); border: 1px solid oklch(24% 0.020 60 / 0.10); text-decoration: none; color: inherit; transition: transform 280ms cubic-bezier(0.16,1,0.3,1), box-shadow 280ms;" style-hover="transform: translateY(-3px); box-shadow: 0 22px 50px oklch(22% 0.022 58 / 0.16);">
+        <div style="flex: none; width: clamp(56px, 7vw, 78px);"><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--w);">Jul</div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 0.95; letter-spacing: -1px;">26</div><div style="font-size: 13px; color: var(--ink-soft);">Sat</div></div>
+        <div style="flex: none; width: clamp(120px, 16vw, 200px); aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; position: relative; background: oklch(42% 0.075 122);"><div data-breathe="true" style="position: absolute; inset: -5%; animation: bn-breathe 30s ease-in-out infinite; background: repeating-linear-gradient(135deg, oklch(48% 0.078 122) 0 14px, oklch(44% 0.074 122) 14px 28px);"></div></div>
+        <div style="flex: 1 1 240px; min-width: 0;">
+          <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--w); margin-bottom: 8px;">Workshop · All levels · Stoop Sessions</div>
+          <h3 style="margin: 0 0 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: clamp(20px, 1.9vw, 27px); letter-spacing: -0.3px;">Oud &amp; Stoop — Open Workshop</h3>
+          <div style="font-size: 15px; color: var(--ink-soft);">The Studio · Bed-Stuy · 2:00 PM</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft); padding: 4px 10px; border-radius: 999px; border: 1px solid oklch(24% 0.020 60 / 0.16);">♿ Accessible</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft); padding: 4px 10px; border-radius: 999px; border: 1px solid oklch(24% 0.020 60 / 0.16);">Instruments provided</span></div>
+        </div>
+        <div style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 10px;"><span style="display: inline-flex; align-items: center; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; padding: 11px 22px; border-radius: 999px; background: var(--w); color: var(--canvas);">Reserve</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft);">Details →</span></div>
+      </a>
+
+      <!-- event 3 -->
+      <a href="Event.dc.html" data-cat="performance" data-date="2026-08-09" data-reveal="80" style="--w: var(--ochre); display: flex; flex-wrap: wrap; align-items: center; gap: clamp(18px, 2.5vw, 40px); padding: clamp(18px, 2vw, 26px); border-radius: 6px; background: var(--canvas-2); border: 1px solid oklch(24% 0.020 60 / 0.10); text-decoration: none; color: inherit; transition: transform 280ms cubic-bezier(0.16,1,0.3,1), box-shadow 280ms;" style-hover="transform: translateY(-3px); box-shadow: 0 22px 50px oklch(22% 0.022 58 / 0.16);">
+        <div style="flex: none; width: clamp(56px, 7vw, 78px);"><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--w);">Aug</div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 0.95; letter-spacing: -1px;">09</div><div style="font-size: 13px; color: var(--ink-soft);">Sat</div></div>
+        <div style="flex: none; width: clamp(120px, 16vw, 200px); aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; position: relative; background: oklch(46% 0.070 72);"><div data-breathe="true" style="position: absolute; inset: -5%; animation: bn-breathe 28s ease-in-out infinite; background: repeating-linear-gradient(135deg, oklch(52% 0.076 74) 0 14px, oklch(48% 0.072 72) 14px 28px);"></div></div>
+        <div style="flex: 1 1 240px; min-width: 0;">
+          <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--w); margin-bottom: 8px;">Performance · Free &amp; outdoors · Stoop Sessions</div>
+          <h3 style="margin: 0 0 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: clamp(20px, 1.9vw, 27px); letter-spacing: -0.3px;">Stoop Sessions — Block Party</h3>
+          <div style="font-size: 15px; color: var(--ink-soft);">Nostrand Ave · Crown Heights · 5:00 PM</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft); padding: 4px 10px; border-radius: 999px; border: 1px solid oklch(24% 0.020 60 / 0.16);">All ages</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft); padding: 4px 10px; border-radius: 999px; border: 1px solid oklch(24% 0.020 60 / 0.16);">♿ Step-free</span></div>
+        </div>
+        <div style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 10px;"><span style="display: inline-flex; align-items: center; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; padding: 11px 22px; border-radius: 999px; background: transparent; color: var(--ink); border: 1.5px solid var(--w);">Free · RSVP</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft);">Details →</span></div>
+      </a>
+
+      <!-- event 4 -->
+      <a href="Event.dc.html" data-cat="talk" data-date="2026-08-21" data-reveal="120" style="--w: var(--green); display: flex; flex-wrap: wrap; align-items: center; gap: clamp(18px, 2.5vw, 40px); padding: clamp(18px, 2vw, 26px); border-radius: 6px; background: var(--canvas-2); border: 1px solid oklch(24% 0.020 60 / 0.10); text-decoration: none; color: inherit; transition: transform 280ms cubic-bezier(0.16,1,0.3,1), box-shadow 280ms;" style-hover="transform: translateY(-3px); box-shadow: 0 22px 50px oklch(22% 0.022 58 / 0.16);">
+        <div style="flex: none; width: clamp(56px, 7vw, 78px);"><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--w);">Aug</div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 0.95; letter-spacing: -1px;">21</div><div style="font-size: 13px; color: var(--ink-soft);">Thu</div></div>
+        <div style="flex: none; width: clamp(120px, 16vw, 200px); aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; position: relative; background: oklch(44% 0.080 150);"><div data-breathe="true" style="position: absolute; inset: -5%; animation: bn-breathe 31s ease-in-out infinite; background: repeating-linear-gradient(135deg, oklch(50% 0.085 150) 0 14px, oklch(46% 0.080 150) 14px 28px);"></div></div>
+        <div style="flex: 1 1 240px; min-width: 0;">
+          <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--w); margin-bottom: 8px;">Talk · Listening session</div>
+          <h3 style="margin: 0 0 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: clamp(20px, 1.9vw, 27px); letter-spacing: -0.3px;">Maqam, Up Close</h3>
+          <div style="font-size: 15px; color: var(--ink-soft);">Brooklyn Public Library · Central · 6:30 PM</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft); padding: 4px 10px; border-radius: 999px; border: 1px solid oklch(24% 0.020 60 / 0.16);">Free</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft); padding: 4px 10px; border-radius: 999px; border: 1px solid oklch(24% 0.020 60 / 0.16);">♿ Accessible</span></div>
+        </div>
+        <div style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 10px;"><span style="display: inline-flex; align-items: center; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; padding: 11px 22px; border-radius: 999px; background: transparent; color: var(--ink); border: 1.5px solid var(--w);">Free · RSVP</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft);">Details →</span></div>
+      </a>
+
+      <!-- event 5 -->
+      <a href="Event.dc.html" data-cat="performance" data-date="2026-09-14" data-reveal="160" style="--w: var(--purple); display: flex; flex-wrap: wrap; align-items: center; gap: clamp(18px, 2.5vw, 40px); padding: clamp(18px, 2vw, 26px); border-radius: 6px; background: var(--canvas-2); border: 1px solid oklch(24% 0.020 60 / 0.10); text-decoration: none; color: inherit; transition: transform 280ms cubic-bezier(0.16,1,0.3,1), box-shadow 280ms;" style-hover="transform: translateY(-3px); box-shadow: 0 22px 50px oklch(22% 0.022 58 / 0.16);">
+        <div style="flex: none; width: clamp(56px, 7vw, 78px);"><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--w);">Sep</div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 0.95; letter-spacing: -1px;">14</div><div style="font-size: 13px; color: var(--ink-soft);">Sun</div></div>
+        <div style="flex: none; width: clamp(120px, 16vw, 200px); aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; position: relative; background: oklch(38% 0.090 320);"><div data-breathe="true" style="position: absolute; inset: -5%; animation: bn-breathe 29s ease-in-out infinite; background: repeating-linear-gradient(135deg, oklch(44% 0.095 320) 0 14px, oklch(40% 0.090 320) 14px 28px);"></div></div>
+        <div style="flex: 1 1 240px; min-width: 0;">
+          <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--w); margin-bottom: 8px;">Performance · Immersive opening · Dar</div>
+          <h3 style="margin: 0 0 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: clamp(20px, 1.9vw, 27px); letter-spacing: -0.3px;">Dar — Immersive Opening</h3>
+          <div style="font-size: 15px; color: var(--ink-soft);">Pioneer Works · Red Hook · 7:00 PM</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft); padding: 4px 10px; border-radius: 999px; border: 1px solid oklch(24% 0.020 60 / 0.16);">♿ Accessible</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft); padding: 4px 10px; border-radius: 999px; border: 1px solid oklch(24% 0.020 60 / 0.16);">Relaxed environment</span></div>
+        </div>
+        <div style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 10px;"><span style="display: inline-flex; align-items: center; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; padding: 11px 22px; border-radius: 999px; background: var(--w); color: var(--canvas);">Tickets</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft);">Details →</span></div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ===================== PAST / ARCHIVE ===================== -->
+  <section style="padding: clamp(2.5rem, 3vw, 4rem) clamp(18px, 5vw, 72px) clamp(3rem, 4vw, 5rem);">
+    <div data-reveal="0" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 14px; padding-bottom: 20px; margin-bottom: 8px; border-bottom: 1.5px solid oklch(24% 0.020 60 / 0.18);">
+      <h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.4rem); letter-spacing: -0.5px; color: var(--ink-soft);">Recently passed</h2>
+      <a href="#" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 180ms;" style-hover="color: var(--ink);">Browse the archive →</a>
+    </div>
+    <div data-reveal="40" style="display: flex; flex-direction: column;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px clamp(16px, 3vw, 40px); padding: 16px 4px; border-bottom: 1px solid oklch(24% 0.020 60 / 0.10); color: var(--ink-soft);"><span style="flex: none; width: clamp(64px, 7vw, 92px); font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase;">Apr 18</span><span style="flex: 1 1 240px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: clamp(16px, 1.4vw, 20px); color: var(--ink);">Hanzala — Work-in-Progress Showing</span><span style="flex: none; font-size: 14px;">The Studio · Bed-Stuy</span></div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px clamp(16px, 3vw, 40px); padding: 16px 4px; border-bottom: 1px solid oklch(24% 0.020 60 / 0.10); color: var(--ink-soft);"><span style="flex: none; width: clamp(64px, 7vw, 92px); font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase;">Mar 02</span><span style="flex: 1 1 240px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: clamp(16px, 1.4vw, 20px); color: var(--ink);">Winter Sessions — Live</span><span style="flex: none; font-size: 14px;">Roulette · Boerum Hill</span></div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px clamp(16px, 3vw, 40px); padding: 16px 4px; border-bottom: 1px solid oklch(24% 0.020 60 / 0.10); color: var(--ink-soft);"><span style="flex: none; width: clamp(64px, 7vw, 92px); font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase;">Feb 09</span><span style="flex: 1 1 240px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: clamp(16px, 1.4vw, 20px); color: var(--ink);">Maqam Lab — Open Workshop</span><span style="flex: none; font-size: 14px;">BPL Central · Grand Army Plaza</span></div>
+    </div>
+    <div data-empty style="display: none; padding: clamp(3rem, 6vw, 5rem) 0; text-align: center; font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(20px, 2vw, 28px); color: var(--ink-soft);">Nothing in this room right now — try another thread.</div>
+  </section>
+
+  <!-- ===================== NEWSLETTER + FOOTER ===================== -->
+  <footer id="newsletter" style="position: relative; overflow: hidden; background: var(--espresso); color: var(--canvas); padding: clamp(4rem, 3rem + 5vw, 8rem) clamp(18px, 5vw, 72px) clamp(2rem, 3vw, 3.5rem);">
+    <div data-parallax="0.08" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: -30px; height: 60%; opacity: 0.12; will-change: transform;">
+      <svg width="100%" height="100%" viewBox="0 0 1400 400" preserveAspectRatio="xMidYMax slice" fill="none" stroke="oklch(70% 0.132 76)" stroke-width="3">
+        <defs><pattern id="archFoot" width="200" height="320" patternUnits="userSpaceOnUse"><path d="M22 320 V150 a78 78 0 0 1 156 0 V320" /><path d="M100 320 V206 a8 8 0 0 1 16 0 V320" /></pattern></defs>
+        <rect x="0" y="0" width="1400" height="400" fill="url(#archFoot)" />
+      </svg>
+    </div>
+    <div style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: clamp(2.5rem, 5vw, 6rem); justify-content: space-between; align-items: flex-start;">
+      <div data-reveal="0" style="flex: 1 1 380px; max-width: 560px;">
+        <h2 style="margin: 0 0 14px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2rem, 1.2rem + 3.5vw, 3.8rem); line-height: 0.98; letter-spacing: -1px;">Never miss a night</h2>
+        <p style="margin: 0 0 28px; max-width: 40ch; font-size: clamp(16px, 1.2vw, 19px); color: oklch(90% 0.012 85 / 0.85);">A few times a season: new shows, intimate workshops, and the line-art we can't stop drawing. No noise.</p>
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ onSubmit }}" style="display: flex; flex-wrap: wrap; gap: 12px; max-width: 480px;">
+            <input type="email" required placeholder="you@email.com" aria-label="Email address" style="flex: 1 1 220px; min-width: 0; padding: 15px 18px; border-radius: 999px; border: 1px solid oklch(70% 0.04 80 / 0.4); background: oklch(94% 0.020 80 / 0.06); color: var(--canvas); font-family: 'Newsreader', serif; font-size: 16px; outline: none; transition: border 180ms, background 180ms;" style-focus="border-color: var(--ochre); background: oklch(94% 0.020 80 / 0.12);" />
+            <button type="submit" style="flex: none; padding: 15px 28px; border-radius: 999px; border: none; cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.6px; text-transform: uppercase; background: var(--ochre); color: var(--ink); box-shadow: 0 12px 34px oklch(58% 0.130 45 / 0.30); transition: transform 200ms;" style-hover="transform: translateY(-2px);">Subscribe</button>
+          </form>
+        </sc-if>
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <div style="display: inline-flex; align-items: center; gap: 12px; padding: 15px 24px; border-radius: 999px; background: oklch(94% 0.020 80 / 0.08); border: 1px solid var(--ochre); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.3px;">
+            <span style="display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ochre); color: var(--ink); font-size: 14px;">✓</span>
+            You're in. See you in the room.
+          </div>
+        </sc-if>
+      </div>
+      <nav data-reveal="80" style="flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: clamp(2rem, 4vw, 4.5rem);">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: oklch(70% 0.132 76);">Explore</span>
+          <a href="Shows.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Shows</a>
+          <a href="Projects.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Projects</a>
+          <a href="About.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">About</a>
+          <a href="WatchListen.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Watch &amp; Listen</a>
+          <a href="Merch.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Merch</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: oklch(70% 0.132 76);">Connect</span>
+          <a href="Contact.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Book Us</a>
+          <a href="Contact.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Contact</a>
+          <a href="EPK.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">EPK / For Presenters</a>
+          <a href="Contact.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Partner With Us</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: oklch(70% 0.132 76);">Follow</span>
+          <a href="#" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Instagram</a>
+          <a href="#" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">YouTube</a>
+          <a href="#" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Bandcamp</a>
+        </div>
+      </nav>
+    </div>
+    <div style="position: relative; z-index: 2; margin-top: clamp(3rem, 6vw, 5rem); padding-top: 26px; border-top: 1px solid oklch(70% 0.04 80 / 0.2); display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;">
+      <img src="assets/wordmark.png" alt="The Brooklyn Nomads" style="height: clamp(34px, 4vw, 52px); width: auto; filter: invert(1) sepia(0.22) saturate(0.55) brightness(1.06); opacity: 0.92;" />
+      <span style="font-family: 'Baloo 2', sans-serif; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: oklch(90% 0.012 85 / 0.55);">© 2026 The Brooklyn Nomads · Made in Brooklyn</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 900}, &quot;accentColor&quot;: {&quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;oklch(97% 0.018 92)&quot;, &quot;options&quot;: [&quot;oklch(97% 0.018 92)&quot;, &quot;oklch(80% 0.170 90)&quot;, &quot;oklch(58% 0.130 45)&quot;, &quot;oklch(48% 0.120 320)&quot;, &quot;oklch(54% 0.082 122)&quot;, &quot;oklch(70% 0.132 76)&quot;], &quot;tsType&quot;: &quot;string&quot;}, &quot;cinematicMotion&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { sent: false, cat: 'all', selectedDate: null, month: { y: 2026, m: 6 } };
+  root = React.createRef();
+  calRef = React.createRef();
+  shows = [
+    { date: '2026-07-12', cat: 'performance', w: '--terracotta', title: 'Hanzala — Live Premiere' },
+    { date: '2026-07-26', cat: 'workshop', w: '--olive', title: 'Oud & Stoop — Open Workshop' },
+    { date: '2026-08-09', cat: 'performance', w: '--ochre', title: 'Stoop Sessions — Block Party' },
+    { date: '2026-08-21', cat: 'talk', w: '--green', title: 'Maqam, Up Close' },
+    { date: '2026-09-14', cat: 'performance', w: '--purple', title: 'Dar — Immersive Opening' },
+  ];
+
+  componentDidMount() {
+    this.applyAccent();
+    this.setupMotion();
+    this.buildCalendar();
+    this.applyFilters();
+  }
+
+  componentDidUpdate(prev) {
+    this.applyAccent();
+    const wantMotion = this.props.cinematicMotion !== false;
+    const wasMotion = prev.cinematicMotion !== false;
+    if (wantMotion !== wasMotion) {
+      if (wantMotion) this.setupMotion();
+      else this.teardownMotion();
+    }
+    this.buildCalendar();
+    this.applyFilters();
+  }
+
+  applyAccent() {
+    const el = this.root.current;
+    if (!el) return;
+    const a = this.props.accentColor;
+    if (!a) return;
+    el.style.setProperty('--accent', a);
+    const m = /oklch\(\s*([\d.]+)%/.exec(a);
+    const L = m ? parseFloat(m[1]) : 100;
+    el.style.setProperty('--accent-ink', L >= 66 ? 'oklch(24% 0.020 60)' : 'oklch(94% 0.020 80)');
+  }
+
+  teardownMotion() {
+    if (this._io) { this._io.disconnect(); this._io = null; }
+    if (this._onScroll) { window.removeEventListener('scroll', this._onScroll); this._onScroll = null; }
+    const el = this.root.current;
+    if (!el) return;
+    el.querySelectorAll('[data-reveal]').forEach(r => { r.style.opacity = '1'; r.style.transform = 'none'; r.style.transition = 'none'; });
+    el.querySelectorAll('[data-parallax]').forEach(l => { l.style.transform = 'none'; });
+    el.querySelectorAll('[data-breathe]').forEach(b => { b.style.animation = 'none'; });
+  }
+
+  setupMotion() {
+    const el = this.root.current;
+    if (!el) return;
+    const reduce = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || this.props.cinematicMotion === false;
+    const reveals = el.querySelectorAll('[data-reveal]');
+
+    if (reduce) {
+      reveals.forEach(r => { r.style.opacity = '1'; r.style.transform = 'none'; });
+      el.querySelectorAll('[data-breathe]').forEach(b => { b.style.animation = 'none'; });
+      return;
+    }
+    el.querySelectorAll('[data-breathe]').forEach(b => { b.style.animation = ''; });
+
+    const EASE = 'cubic-bezier(0.16,1,0.3,1)';
+    reveals.forEach(r => {
+      r.style.opacity = '0';
+      r.style.transform = 'translateY(30px)';
+      r.style.transition = 'opacity 760ms ' + EASE + ', transform 760ms ' + EASE;
+      r.style.willChange = 'opacity, transform';
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const d = parseFloat(e.target.getAttribute('data-reveal')) || 0;
+          e.target.style.transitionDelay = d + 'ms';
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'none';
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -7% 0px' });
+    reveals.forEach(r => io.observe(r));
+    this._io = io;
+
+    const layers = el.querySelectorAll('[data-parallax]');
+    let ticking = false;
+    const apply = () => {
+      const y = window.scrollY || window.pageYOffset || 0;
+      layers.forEach(l => {
+        const s = parseFloat(l.getAttribute('data-parallax')) || 0.1;
+        const rect = l.getBoundingClientRect();
+        const ref = rect.top + y;
+        l.style.transform = 'translate3d(0,' + ((y - ref) * s) + 'px,0)';
+      });
+      ticking = false;
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(apply); } };
+    this._onScroll = onScroll;
+    window.addEventListener('scroll', onScroll, { passive: true });
+    apply();
+  }
+
+  componentWillUnmount() {
+    if (this._io) this._io.disconnect();
+    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+  }
+
+  shiftMonth(delta) {
+    this.setState(st => {
+      let m = st.month.m + delta, y = st.month.y;
+      if (m < 0) { m = 11; y--; }
+      if (m > 11) { m = 0; y++; }
+      return { month: { y, m } };
+    });
+  }
+
+  buildCalendar() {
+    const el = this.calRef.current; if (!el) return;
+    const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const wd = ['S','M','T','W','T','F','S'];
+    const { y, m } = this.state.month;
+    const sel = this.state.selectedDate;
+    const pad = n => String(n).padStart(2, '0');
+    el.innerHTML = '';
+
+    const head = document.createElement('div');
+    head.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;';
+    const title = document.createElement('div');
+    title.textContent = monthNames[m] + ' ' + y;
+    title.style.cssText = "font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(1.3rem,1rem+1.4vw,2rem);letter-spacing:-0.5px;";
+    const nav = document.createElement('div'); nav.style.cssText = 'display:flex;gap:8px;';
+    const mk = (lab, fn, aria) => { const b = document.createElement('button'); b.type='button'; b.textContent=lab; b.setAttribute('aria-label', aria); b.style.cssText="width:40px;height:40px;border-radius:50%;border:1px solid oklch(24% 0.020 60 / 0.2);background:transparent;cursor:pointer;font-size:18px;line-height:1;color:var(--ink);transition:background 180ms;"; b.onmouseenter=()=>{b.style.background='var(--canvas)';}; b.onmouseleave=()=>{b.style.background='transparent';}; b.onclick=fn; return b; };
+    nav.appendChild(mk('\u2039', () => this.shiftMonth(-1), 'Previous month'));
+    nav.appendChild(mk('\u203a', () => this.shiftMonth(1), 'Next month'));
+    head.appendChild(title); head.appendChild(nav); el.appendChild(head);
+
+    const grid = document.createElement('div');
+    grid.style.cssText = 'display:grid;grid-template-columns:repeat(7,1fr);gap:6px;';
+    wd.forEach(d => { const c = document.createElement('div'); c.textContent = d; c.style.cssText="text-align:center;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);padding-bottom:4px;"; grid.appendChild(c); });
+    const first = new Date(y, m, 1).getDay();
+    const days = new Date(y, m + 1, 0).getDate();
+    for (let i = 0; i < first; i++) grid.appendChild(document.createElement('div'));
+    for (let d = 1; d <= days; d++) {
+      const iso = y + '-' + pad(m + 1) + '-' + pad(d);
+      const show = this.shows.find(s => s.date === iso);
+      const cell = document.createElement('div');
+      cell.style.cssText = "position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;font-family:'Baloo 2',sans-serif;font-weight:600;font-size:clamp(13px,1.5vw,16px);box-sizing:border-box;";
+      const num = document.createElement('span'); num.textContent = d; cell.appendChild(num);
+      if (show) {
+        const isSel = sel === iso;
+        cell.style.cursor = 'pointer';
+        cell.style.background = isSel ? 'var(--terracotta)' : 'var(--canvas)';
+        cell.style.color = isSel ? 'var(--canvas)' : 'var(--ink)';
+        cell.style.border = '1px solid ' + (isSel ? 'var(--terracotta)' : 'oklch(24% 0.020 60 / 0.14)');
+        const dot = document.createElement('span');
+        dot.style.cssText = 'width:6px;height:6px;border-radius:50%;margin-top:4px;background:' + (isSel ? 'var(--canvas)' : 'var(' + show.w + ')') + ';';
+        cell.appendChild(dot);
+        cell.title = show.title;
+        cell.onclick = () => this.setState(st => ({ selectedDate: st.selectedDate === iso ? null : iso }));
+        cell.onmouseenter = () => { if (this.state.selectedDate !== iso) cell.style.borderColor = 'var(--terracotta)'; };
+        cell.onmouseleave = () => { if (this.state.selectedDate !== iso) cell.style.borderColor = 'oklch(24% 0.020 60 / 0.14)'; };
+      } else {
+        cell.style.color = 'var(--ink-soft)';
+      }
+      grid.appendChild(cell);
+    }
+    el.appendChild(grid);
+
+    const foot = document.createElement('div');
+    foot.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid oklch(24% 0.020 60 / 0.12);font-family:'Baloo 2',sans-serif;font-size:13px;";
+    const legend = document.createElement('div');
+    legend.style.cssText = 'display:flex;align-items:center;gap:8px;color:var(--ink-soft);';
+    legend.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:var(--terracotta);display:inline-block;"></span> Dates with shows';
+    foot.appendChild(legend);
+    if (sel) {
+      const clear = document.createElement('button');
+      clear.type = 'button';
+      const nice = new Date(sel + 'T00:00:00');
+      clear.textContent = 'Showing ' + monthNames[nice.getMonth()].slice(0, 3) + ' ' + nice.getDate() + ' \u00b7 Clear \u2715';
+      clear.style.cssText = "margin-left:auto;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.5px;text-transform:uppercase;padding:8px 16px;border-radius:999px;border:none;cursor:pointer;background:var(--ink);color:var(--canvas);";
+      clear.onclick = () => this.setState({ selectedDate: null });
+      foot.appendChild(clear);
+    }
+    el.appendChild(foot);
+  }
+
+  applyFilters() {
+    const el = this.root.current; if (!el) return;
+    const cat = this.state.cat, sel = this.state.selectedDate;
+    el.querySelectorAll('[data-filter]').forEach(c => {
+      const active = c.getAttribute('data-filter') === cat;
+      c.style.background = active ? 'var(--ink)' : 'transparent';
+      c.style.color = active ? 'var(--canvas)' : 'var(--ink-soft)';
+      c.style.borderColor = active ? 'var(--ink)' : 'oklch(24% 0.020 60 / 0.22)';
+    });
+    let shown = 0;
+    el.querySelectorAll('[data-cat]').forEach(t => {
+      const okCat = cat === 'all' || (t.getAttribute('data-cat') || '').split(' ').includes(cat);
+      const okDate = !sel || t.getAttribute('data-date') === sel;
+      const vis = okCat && okDate;
+      t.style.display = vis ? '' : 'none';
+      if (vis) shown++;
+    });
+    const empty = el.querySelector('[data-empty-up]');
+    if (empty) empty.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  renderVals() {
+    return {
+      rootRef: this.root,
+      calRef: this.calRef,
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      onSubmit: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      onFilter: (e) => { this.setState({ cat: e.currentTarget.getAttribute('data-filter') }); },
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  .bn-navlink::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px;
+    background: var(--terracotta, oklch(58% 0.130 45)); border-radius: 2px;
+    transform: scaleX(0); transform-origin: left center;
+    transition: transform 240ms cubic-bezier(.2,.8,.2,1);
+  }
+  .bn-navlink:hover::after, .bn-navlink:focus-visible::after { transform: scaleX(1); }
+  @media (prefers-reduced-motion: reduce) { .bn-navlink::after { transition: none !important; } }
+</style>
+</helmet>
+<header style="position: sticky; top: 0; z-index: 80; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px clamp(18px, 5vw, 72px); background: oklch(94% 0.020 80 / 0.82); backdrop-filter: blur(12px) saturate(1.1); -webkit-backdrop-filter: blur(12px) saturate(1.1); border-bottom: 1px solid oklch(24% 0.020 60 / 0.12);">
+  <a href="Home.dc.html" style="display: flex; align-items: center; text-decoration: none; color: inherit; flex: none;">
+    <img src="assets/wordmark.png" alt="The Brooklyn Nomads" style="display: block; height: clamp(28px, 3.2vw, 40px); width: auto;" />
+  </a>
+  <nav style="display: flex; align-items: center; gap: clamp(10px, 1.4vw, 22px); flex-wrap: wrap; justify-content: flex-end;">
+    <sc-for list="{{ links }}" as="link" hint-placeholder-count="7">
+      <sc-if value="{{ link.active }}" hint-placeholder-val="{{ false }}">
+        <a href="{{ link.href }}" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--terracotta); padding-bottom: 2px; white-space: nowrap;">{{ link.label }}</a>
+      </sc-if>
+      <sc-if value="{{ link.inactive }}" hint-placeholder-val="{{ true }}">
+        <a href="{{ link.href }}" class="bn-navlink" style="position: relative; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 180ms; white-space: nowrap;" style-hover="color: var(--ink);">{{ link.label }}</a>
+      </sc-if>
+    </sc-for>
+    <a href="Contact.dc.html" style="display: inline-flex; align-items: center; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.4px; text-transform: uppercase; padding: 9px 18px; border-radius: 999px; background: var(--ink); color: var(--canvas); text-decoration: none; transition: transform 180ms, background 180ms; white-space: nowrap;" style-hover="transform: translateY(-1px); background: var(--espresso);">Book Us</a>
+  </nav>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:68},&quot;active&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Home&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;Home&quot;,&quot;Shows&quot;,&quot;Projects&quot;,&quot;About&quot;,&quot;Watch &amp; Listen&quot;,&quot;Merch&quot;,&quot;Contact&quot;]}}">
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? "Home";
+    const items = [
+      { label: "Home", href: "Home.dc.html" },
+      { label: "Shows", href: "Shows.dc.html" },
+      { label: "Projects", href: "Projects.dc.html" },
+      { label: "About", href: "About.dc.html" },
+      { label: "Watch & Listen", href: "WatchListen.dc.html" },
+      { label: "Merch", href: "Merch.dc.html" },
+      { label: "Contact", href: "Contact.dc.html" },
+    ];
+    return {
+      links: items.map(it => {
+        const isActive = it.label === active;
+        return { ...it, active: isActive, inactive: !isActive };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: oklch(94% 0.020 80); }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  @keyframes bn-breathe { 0%, 100% { transform: scale(1.02); } 50% { transform: scale(1.08); } }
+  @media (prefers-reduced-motion: reduce) { [data-breathe] { animation: none !important; } }
+  .bn-navlink::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--terracotta); border-radius: 2px; transform: scaleX(0); transform-origin: left center; transition: transform 240ms cubic-bezier(.2,.8,.2,1); }
+  .bn-navlink:hover::after, .bn-navlink:focus-visible::after { transform: scaleX(1); }
+  @media (prefers-reduced-motion: reduce) { .bn-navlink::after { transition: none !important; } }
+</style>
+<script src="mesh-wallpaper.js"></script>
+</helmet>
+<div ref="{{ rootRef }}" style="--canvas: oklch(94% 0.020 80); --canvas-2: oklch(90% 0.028 75); --ink: oklch(24% 0.020 60); --ink-soft: oklch(42% 0.022 60); --olive: oklch(54% 0.082 122); --ochre: oklch(70% 0.132 76); --terracotta: oklch(58% 0.130 45); --accent: oklch(58% 0.130 45); --accent-ink: oklch(95% 0.02 80); --espresso: oklch(22% 0.024 60); position: relative; isolation: isolate; background: var(--canvas); color: var(--ink); font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.55; overflow-x: hidden; min-height: 100vh;">
+
+  <mesh-wallpaper variant="drift" aria-hidden="true" style="position: fixed; inset: 0; z-index: -1; pointer-events: none;"></mesh-wallpaper>
+
+  <div aria-hidden="true" style="position: fixed; inset: 0; z-index: 90; pointer-events: none; mix-blend-mode: multiply; opacity: 0.06; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"></div>
+
+  <!-- ===================== STICKY NAV ===================== -->
+  <dc-import name="Nav" active="none" hint-size="100%,68px"></dc-import>
+
+  <!-- ===================== HERO ===================== -->
+  <section style="position: relative; overflow: hidden; background: var(--espresso); color: var(--canvas); padding: clamp(3.5rem, 3rem + 6vw, 8rem) clamp(18px, 5vw, 72px) clamp(3.5rem, 3rem + 5vw, 7rem);">
+    <div data-breathe="true" aria-hidden="true" style="position: absolute; inset: -6%; animation: bn-breathe 30s ease-in-out infinite; background: radial-gradient(110% 90% at 30% 80%, color-mix(in oklch, var(--accent) 45%, var(--espresso)) 0%, var(--espresso) 62%);"></div>
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to top, oklch(18% 0.02 60 / 0.55), transparent 60%);"></div>
+    <a href="Projects.dc.html" data-reveal="0" style="position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 10px; margin-bottom: clamp(24px, 4vw, 44px); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: oklch(90% 0.012 85 / 0.8); text-decoration: none;" style-hover="color: var(--canvas);">&larr; All projects</a>
+    <div style="position: relative; z-index: 2; max-width: 24ch;">
+      <div data-reveal="40" style="display: inline-flex; align-items: center; gap: 12px; margin-bottom: 20px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent);"><span style="width: 9px; height: 9px; border-radius: 50%; background: var(--accent);"></span> {{ proj.kind }}</div>
+      <h1 data-reveal="80" style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(3rem, 1.4rem + 9vw, 8rem); line-height: 0.9; letter-spacing: -2px;">{{ proj.name }}</h1>
+    </div>
+    <p data-reveal="140" style="position: relative; z-index: 2; margin: clamp(22px, 3vw, 34px) 0 clamp(28px, 4vw, 40px); max-width: 48ch; font-size: clamp(18px, 1.5vw, 24px); line-height: 1.45; color: oklch(92% 0.012 85);">{{ proj.tagline }}</p>
+    <div data-reveal="200" style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 14px;">
+      <a href="Shows.dc.html" style="display: inline-flex; align-items: center; gap: 10px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.6px; text-transform: uppercase; padding: 16px 30px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); text-decoration: none; transition: transform 200ms;" style-hover="transform: translateY(-2px);">See upcoming shows &rarr;</a>
+      <a href="Contact.dc.html" style="display: inline-flex; align-items: center; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.6px; text-transform: uppercase; padding: 16px 30px; border-radius: 999px; background: transparent; color: var(--canvas); border: 1.5px solid oklch(90% 0.012 85 / 0.4); text-decoration: none; transition: border-color 200ms;" style-hover="border-color: var(--canvas);">Invite this project</a>
+    </div>
+  </section>
+
+  <!-- ===================== OVERVIEW ===================== -->
+  <section style="padding: clamp(3.5rem, 3rem + 4vw, 7rem) clamp(18px, 5vw, 72px);">
+    <div style="display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 88px);">
+      <h2 data-reveal="0" style="flex: 1 1 280px; margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 1.2rem + 3vw, 3.4rem); line-height: 1.02; letter-spacing: -1px; max-width: 15ch; align-self: flex-start;">{{ proj.overviewHeading }}</h2>
+      <div data-reveal="80" style="flex: 1.4 1 360px; font-size: clamp(18px, 1.3vw, 21px); line-height: 1.62; color: var(--ink-soft);">
+        <sc-for list="{{ proj.overview }}" as="para" hint-placeholder-count="2">
+          <p style="margin: 0 0 1.2em;">{{ para }}</p>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== THEMES ===================== -->
+  <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(3rem, 4vw, 5rem);">
+    <div data-reveal="0" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 18px;">Themes</div>
+    <div data-reveal="40" style="display: flex; flex-wrap: wrap; gap: 12px;">
+      <sc-for list="{{ proj.themes }}" as="theme" hint-placeholder-count="5">
+        <span style="padding: 10px 20px; border-radius: 999px; border: 1px solid oklch(24% 0.020 60 / 0.2); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 15px;">{{ theme }}</span>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===================== UPCOMING SHOWS ===================== -->
+  <section style="padding: clamp(2rem, 3vw, 4rem) clamp(18px, 5vw, 72px) clamp(3rem, 4vw, 5rem);">
+    <div data-reveal="0" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 14px; padding-bottom: 20px; margin-bottom: 8px; border-bottom: 1.5px solid oklch(24% 0.020 60 / 0.18);">
+      <h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.6rem, 1rem + 2.5vw, 2.8rem); letter-spacing: -0.5px;">{{ proj.name }}, upcoming</h2>
+      <a href="Shows.dc.html" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 180ms;" style-hover="color: var(--ink);">All shows &rarr;</a>
+    </div>
+    <sc-if value="{{ hasShows }}" hint-placeholder-val="{{ true }}">
+      <sc-for list="{{ proj.shows }}" as="show" hint-placeholder-count="1">
+        <a href="Event.dc.html" style="display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); padding: clamp(18px, 2vw, 26px) 8px; border-bottom: 1px solid oklch(24% 0.020 60 / 0.12); text-decoration: none; color: inherit; transition: background 200ms, padding 200ms;" style-hover="background: var(--canvas-2); padding-left: 16px; padding-right: 16px;">
+          <div style="flex: none; width: clamp(74px, 8vw, 104px);"><div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem); line-height: 1; letter-spacing: -1px;">{{ show.day }}</div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-soft);">{{ show.mon }}</div></div>
+          <div style="flex: 1 1 240px;"><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: clamp(18px, 1.6vw, 24px);">{{ show.title }}</div><div style="font-size: 15px; color: var(--ink-soft);">{{ show.place }}</div></div>
+          <div style="flex: none; font-size: 22px; color: var(--ink-soft);">&rarr;</div>
+        </a>
+      </sc-for>
+    </sc-if>
+    <sc-if value="{{ noShows }}" hint-placeholder-val="{{ false }}">
+      <div style="padding: clamp(2rem, 4vw, 3.5rem) 0; font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(18px, 2vw, 26px); color: var(--ink-soft); max-width: 40ch;">No dates on the calendar right now. Join the circle below and you'll be first to know when this project tours.</div>
+    </sc-if>
+  </section>
+
+  <!-- ===================== MEDIA ===================== -->
+  <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(3rem, 4vw, 5rem);">
+    <h2 data-reveal="0" style="margin: 0 0 clamp(1.5rem, 3vw, 2.4rem); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.6rem, 1rem + 2.5vw, 2.8rem); letter-spacing: -0.6px;">Watch &amp; listen</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); grid-auto-flow: dense; gap: clamp(12px, 1.5vw, 18px);">
+      <a href="WatchListen.dc.html" data-reveal="0" style="grid-column: span 2; position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; text-decoration: none; color: var(--canvas);"><div data-breathe="true" style="position: absolute; inset: -4%; animation: bn-breathe 28s ease-in-out infinite; background: color-mix(in oklch, var(--accent) 55%, var(--espresso));"></div><div style="position: absolute; inset: 0; background: linear-gradient(to top, oklch(17% 0.018 55 / 0.7), transparent 70%);"></div><div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 64px; height: 64px; border-radius: 50%; background: oklch(94% 0.020 80 / 0.18); border: 1.5px solid oklch(94% 0.020 80 / 0.7); display: grid; place-items: center;">&#9654;</div><div style="position: absolute; left: 16px; bottom: 14px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px;">{{ proj.mediaTitle }}</div></a>
+      <div data-reveal="60" style="position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden;"><div data-breathe="true" style="position: absolute; inset: -5%; animation: bn-breathe 31s ease-in-out infinite; background: color-mix(in oklch, var(--accent) 38%, var(--canvas-2));"></div></div>
+      <div data-reveal="120" style="position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden;"><div data-breathe="true" style="position: absolute; inset: -5%; animation: bn-breathe 29s ease-in-out infinite; background: color-mix(in oklch, var(--accent) 28%, var(--canvas-2));"></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== TEAM + PARTNERS ===================== -->
+  <section style="padding: clamp(1rem, 2vw, 2rem) clamp(18px, 5vw, 72px) clamp(3rem, 4vw, 5rem);">
+    <div style="display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 72px);">
+      <div style="flex: 1 1 300px;">
+        <div data-reveal="0" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 18px;">Creative team</div>
+        <ul data-reveal="40" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+          <sc-for list="{{ proj.team }}" as="member" hint-placeholder-count="4">
+            <li style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid oklch(24% 0.020 60 / 0.12);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 17px;">{{ member.name }}</span><span style="font-size: 14px; color: var(--ink-soft); text-align: right;">{{ member.role }}</span></li>
+          </sc-for>
+        </ul>
+      </div>
+      <sc-if value="{{ hasPartners }}" hint-placeholder-val="{{ true }}">
+      <div style="flex: 1 1 300px;">
+        <div data-reveal="0" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 18px;">{{ proj.partnersLabel }}</div>
+        <div data-reveal="40" style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <sc-for list="{{ proj.partners }}" as="partner" hint-placeholder-count="2">
+            <span style="padding: 12px 20px; border-radius: 6px; background: var(--canvas-2); border: 1px solid oklch(24% 0.020 60 / 0.12); font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px;">{{ partner }}</span>
+          </sc-for>
+        </div>
+        <p data-reveal="80" style="margin: 18px 0 0; font-size: 15px; color: var(--ink-soft); max-width: 40ch;">{{ proj.partnersNote }}</p>
+      </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <!-- ===================== RELATED MERCH ===================== -->
+  <sc-if value="{{ hasMerch }}" hint-placeholder-val="{{ true }}">
+  <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(3rem, 4vw, 5rem);">
+    <div data-reveal="0" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 18px;">Take it home</div>
+    <a href="Merch.dc.html" data-reveal="40" style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(20px, 3vw, 40px); padding: clamp(18px, 2.5vw, 28px); border-radius: 10px; background: var(--canvas-2); border: 1px solid oklch(24% 0.020 60 / 0.10); text-decoration: none; color: inherit; max-width: 560px; transition: transform 200ms;" style-hover="transform: translateY(-3px);">
+      <div style="flex: none; position: relative; width: 110px; aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden;"><div data-breathe="true" style="position: absolute; inset: -6%; animation: bn-breathe 28s ease-in-out infinite; background: color-mix(in oklch, var(--accent) 50%, var(--canvas-2));"></div></div>
+      <div style="flex: 1 1 200px;"><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: clamp(18px, 1.6vw, 22px);">{{ proj.merch.name }}</div><div style="font-size: 15px; color: var(--ink-soft); margin: 4px 0 10px;">{{ proj.merch.blurb }}</div><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; color: var(--accent);">{{ proj.merch.price }}</span></div>
+    </a>
+  </section>
+  </sc-if>
+
+  <!-- ===================== PRESS ===================== -->
+  <sc-if value="{{ hasPress }}" hint-placeholder-val="{{ false }}">
+  <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(3rem, 4vw, 5rem);">
+    <div style="display: flex; flex-wrap: wrap; gap: clamp(28px, 5vw, 64px);">
+      <sc-for list="{{ proj.pressQuotes }}" as="q" hint-placeholder-count="2">
+        <blockquote style="flex: 1 1 320px; margin: 0;"><p style="margin: 0 0 12px; font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(1.3rem, 1rem + 1.6vw, 2rem); line-height: 1.3;">{{ q.quote }}</p><cite style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent); font-style: normal;">{{ q.source }}</cite></blockquote>
+      </sc-for>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- ===================== INVITE + SUPPORT ===================== -->
+  <section style="position: relative; overflow: hidden; background: var(--espresso); color: var(--canvas); padding: clamp(4rem, 3rem + 5vw, 8rem) clamp(18px, 5vw, 72px);">
+    <div data-parallax="0.1" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: -30px; height: 64%; opacity: 0.16; will-change: transform;">
+      <svg width="100%" height="100%" viewBox="0 0 1400 420" preserveAspectRatio="xMidYMax slice" fill="none" stroke="var(--accent)" stroke-width="3">
+        <defs><pattern id="archProj" width="200" height="320" patternUnits="userSpaceOnUse"><path d="M22 320 V150 a78 78 0 0 1 156 0 V320" /><path d="M100 320 V206 a8 8 0 0 1 16 0 V320" /></pattern></defs>
+        <rect x="0" y="0" width="1400" height="420" fill="url(#archProj)" />
+      </svg>
+    </div>
+    <div data-reveal="0" style="position: relative; z-index: 2; max-width: 40ch;">
+      <h2 style="margin: 0 0 16px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2.2rem, 1.2rem + 4vw, 4.4rem); line-height: 0.96; letter-spacing: -1px;">Bring {{ proj.name }} to your room.</h2>
+      <p style="margin: 0 0 28px; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; color: oklch(90% 0.012 85 / 0.85);">This project can be adapted for concerts, schools, festivals, cultural institutions, and community gatherings. One inquiry, one human reply.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+        <a href="Contact.dc.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; border-radius: 999px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.6px; text-transform: uppercase; background: var(--accent); color: var(--accent-ink); text-decoration: none; transition: transform 200ms;" style-hover="transform: translateY(-2px);">Invite this project &rarr;</a>
+        <a href="Contact.dc.html" style="display: inline-flex; align-items: center; padding: 16px 32px; border-radius: 999px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.6px; text-transform: uppercase; background: transparent; color: var(--canvas); border: 1.5px solid oklch(90% 0.012 85 / 0.4); text-decoration: none; transition: border-color 200ms;" style-hover="border-color: var(--canvas);">Sponsor / support</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer style="position: relative; overflow: hidden; background: var(--espresso); color: var(--canvas); padding: clamp(3rem, 2rem + 4vw, 6rem) clamp(18px, 5vw, 72px) clamp(2rem, 3vw, 3.5rem); border-top: 1px solid oklch(70% 0.04 80 / 0.16);">
+    <div style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: clamp(2rem, 4vw, 4.5rem);">
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: oklch(70% 0.132 76);">Explore</span>
+        <a href="Shows.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Shows</a>
+        <a href="Projects.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Projects</a>
+        <a href="About.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">About</a>
+        <a href="WatchListen.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Watch &amp; Listen</a>
+        <a href="Merch.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Merch</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: oklch(70% 0.132 76);">Connect</span>
+        <a href="Contact.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Book Us</a>
+        <a href="EPK.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">EPK / For Presenters</a>
+        <a href="Contact.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Partner With Us</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: oklch(70% 0.132 76);">Follow</span>
+        <a href="#" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Instagram</a>
+        <a href="#" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">YouTube</a>
+        <a href="#" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Bandcamp</a>
+      </div>
+    </div>
+    <div style="position: relative; z-index: 2; margin-top: clamp(2.5rem, 4vw, 3.5rem); padding-top: 26px; border-top: 1px solid oklch(70% 0.04 80 / 0.2); display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;">
+      <img src="assets/wordmark.png" alt="The Brooklyn Nomads" style="height: clamp(34px, 4vw, 52px); width: auto; filter: invert(1) sepia(0.22) saturate(0.55) brightness(1.06); opacity: 0.92;" />
+      <span style="font-family: 'Baloo 2', sans-serif; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: oklch(90% 0.012 85 / 0.55);">&copy; 2026 The Brooklyn Nomads &middot; Made in Brooklyn</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 900}, &quot;project&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;hanzala&quot;, &quot;options&quot;: [&quot;hanzala&quot;, &quot;dar&quot;, &quot;stoop-sessions&quot;, &quot;maqam-lab&quot;, &quot;brownstone-tapes&quot;, &quot;open-stoop&quot;, &quot;threadwork&quot;], &quot;tsType&quot;: &quot;string&quot;}, &quot;cinematicMotion&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;}}">
+const PROJECTS = {
+  'hanzala': {
+    name: 'Hanzala', kind: 'Performance · Album 2024', accent: 'oklch(58% 0.130 45)',
+    tagline: 'A red thread of grief and resistance, scored for oud, strings and a child who refuses to turn around.',
+    overviewHeading: 'One continuous arc, lit like a single ember.',
+    overview: [
+      'Hanzala is a full-length work for the ensemble — nine movements, no interval — built around the silhouette of the barefoot child who, in Naji al-Ali\u2019s drawings, always turns his back to us. It is a meditation on exile, witness, and the refusal to look away.',
+      'Touring 2026\u201327 as a concert or a full residency, Hanzala adapts from an intimate quartet to the complete company with strings, voice, and projected line-art.'
+    ],
+    themes: ['Grief', 'Resistance', 'Exile', 'Memory', 'Witness', 'Hope'],
+    shows: [ { day: '12', mon: 'Jul', title: 'Hanzala \u2014 Live Premiere', place: 'Roulette · Boerum Hill · 8:00 PM' } ],
+    mediaTitle: 'Hanzala \u2014 Live at Roulette',
+    team: [ {name:'Hadi Eldebek', role:'Oud, composition'}, {name:'Mohamad Eldebek', role:'Percussion'}, {name:'Layla Haddad', role:'Violin'}, {name:'Samir Nasr', role:'Cello'}, {name:'Nadia Karam', role:'Voice'} ],
+    partnersLabel: 'Presented with', partners: ['Roulette Intermedium', 'Hunter College'], partnersNote: 'Developed with support from presenting partners committed to new intercultural work.',
+    merch: { name: 'Hanzala \u2014 Vinyl LP', blurb: 'The full score pressed to warm red wax, with a fold-out of Hanzala line-art.', price: '$28' },
+    pressQuotes: [ {quote:'\u201CHanzala doesn\u2019t perform grief so much as hold it up to the light.\u201D', source:'The Brooklyn Rail'}, {quote:'\u201COur students were still talking about it a week later.\u201D', source:'Hunter College'} ],
+  },
+  'dar': {
+    name: 'Dar', kind: 'Sound installation · 2023', accent: 'oklch(54% 0.082 122)',
+    tagline: 'Home as a verb \u2014 a walk-in room woven from Levantine field recordings, doorways, and the hum of a kitchen at dusk.',
+    overviewHeading: 'A room you can walk inside.',
+    overview: [
+      'Dar \u2014 Arabic for home \u2014 is a sound installation you enter rather than watch. Field recordings gathered across the Levantine diaspora are woven with live oud and string drones, mapped to a space of hanging fabric and projected light.',
+      'Built in 2023 and adapted for museums, galleries, and festivals, Dar asks a quiet question: when home is a place you carry rather than return to, what does it sound like?'
+    ],
+    themes: ['Home', 'Exile', 'Memory', 'Belonging', 'Diaspora', 'Cultural preservation'],
+    shows: [ { day: '14', mon: 'Sep', title: 'Dar \u2014 Immersive Opening', place: 'Pioneer Works · Red Hook · 7:00 PM' } ],
+    mediaTitle: 'Walking through Dar',
+    team: [ {name:'Hadi Eldebek', role:'Concept, oud'}, {name:'Mohamad Eldebek', role:'Field recordings'}, {name:'Noor Khalil', role:'Strings, spatial score'}, {name:'Studio Mafraj', role:'Installation design'} ],
+    partnersLabel: 'In partnership with', partners: ['Pioneer Works', "Arab American Nat'l Museum"], partnersNote: 'Presented in partnership with institutions committed to diasporic and immigrant storytelling.',
+    merch: { name: 'Dar \u2014 Risograph Print', blurb: 'A two-color riso of the doorway motif, numbered run of 100.', price: '$35' },
+    pressQuotes: [],
+  },
+  'stoop-sessions': {
+    name: 'Stoop Sessions', kind: 'Live series · ongoing', accent: 'oklch(70% 0.132 76)',
+    tagline: 'Summer nights on Brooklyn stoops, where maqam meets the block and the whole street becomes the rehearsal room.',
+    overviewHeading: 'The block is the venue.',
+    overview: [ 'Stoop Sessions are free, outdoor, pop-up performances on Brooklyn stoops and corners \u2014 oud, percussion, and whoever\u2019s around. Part concert, part block party, fully of the neighborhood.' ],
+    themes: ['Community', 'Joy', 'Improvisation', 'Brooklyn', 'Belonging'],
+    shows: [ { day: '09', mon: 'Aug', title: 'Stoop Sessions \u2014 Block Party', place: 'Nostrand Ave · Crown Heights · 5:00 PM' } ],
+    mediaTitle: 'Nostrand Ave, golden hour',
+    team: [ {name:'Hadi Eldebek', role:'Oud'}, {name:'Dré Williams', role:'Bass, beats'}, {name:'The collective', role:'Rotating guests'} ],
+    partnersLabel: '', partners: [], partnersNote: '',
+    merch: { name: 'Stoop Sessions \u2014 Cassette', blurb: 'Summer on the block, dubbed to tape with a hand-stamped j-card.', price: '$12' },
+    pressQuotes: [],
+  },
+  'maqam-lab': {
+    name: 'Maqam Lab', kind: 'Education · workshops', accent: 'oklch(56% 0.095 150)',
+    tagline: 'Open workshops in modal music for any instrument, any background \u2014 the maqam, taken apart and put back together by ear.',
+    overviewHeading: 'Modal music, by ear.',
+    overview: [ 'Maqam Lab is a hands-on workshop series that opens Arabic modal music to players of any tradition. No notation required \u2014 just an instrument, your ears, and a willingness to get lost in a scale you\u2019ve never heard before.' ],
+    themes: ['Education', 'Maqam', 'Listening', 'Cross-cultural', 'Access'],
+    shows: [],
+    mediaTitle: 'Inside a Maqam Lab session',
+    team: [ {name:'Hadi Eldebek', role:'Lead'}, {name:'Noor Khalil', role:'Strings'}, {name:'Guest educators', role:'Per session'} ],
+    partnersLabel: 'In partnership with', partners: ['Brooklyn Public Library'], partnersNote: 'Offered free with library and school partners across the city.',
+    merch: null,
+    pressQuotes: [],
+  },
+  'brownstone-tapes': {
+    name: 'Brownstone Tapes', kind: 'Immersive · 2022', accent: 'oklch(50% 0.110 320)',
+    tagline: 'Cassette-era field recordings of a changing Brooklyn, re-scored live \u2014 a love letter to the block before it changed.',
+    overviewHeading: 'A neighborhood, on tape.',
+    overview: [ 'Brownstone Tapes layers archival cassette recordings of Brooklyn stoops, kitchens, and corners with live ensemble re-scoring \u2014 an immersive piece about memory, gentrification, and what a place keeps when its people move.' ],
+    themes: ['Memory', 'Place', 'Change', 'Archive', 'Brooklyn'],
+    shows: [],
+    mediaTitle: 'Brownstone Tapes \u2014 excerpt',
+    team: [ {name:'Mohamad Eldebek', role:'Recordings, edit'}, {name:'Hadi Eldebek', role:'Score'}, {name:'Dré Williams', role:'Low end'} ],
+    partnersLabel: '', partners: [], partnersNote: '',
+    merch: null,
+    pressQuotes: [],
+  },
+  'open-stoop': {
+    name: 'The Open Stoop', kind: 'Education · community', accent: 'oklch(74% 0.130 85)',
+    tagline: 'A standing invitation: bring an instrument, a story, or just yourself, and sit in with the collective.',
+    overviewHeading: 'Everyone\u2019s welcome on the stoop.',
+    overview: [ 'The Open Stoop is a recurring, all-ages community gathering \u2014 part jam, part listening circle \u2014 where neighbors, students, and players of every level make music together. The lowest possible barrier to the room.' ],
+    themes: ['Community', 'Access', 'Intergenerational', 'Joy', 'Belonging'],
+    shows: [],
+    mediaTitle: 'An evening at the Open Stoop',
+    team: [ {name:'The collective', role:'Hosts'}, {name:'You', role:'Guest'} ],
+    partnersLabel: '', partners: [], partnersNote: '',
+    merch: null,
+    pressQuotes: [],
+  },
+  'threadwork': {
+    name: 'Threadwork', kind: 'Performance · 2025', accent: 'oklch(58% 0.130 45)',
+    tagline: 'A collaboration with textile artists \u2014 music and weaving made in the same room, at the same time, in front of you.',
+    overviewHeading: 'Music and cloth, woven live.',
+    overview: [ 'Threadwork pairs the ensemble with textile artists for a live performance where sound and weaving grow together \u2014 the loom\u2019s rhythm becomes a pulse, the pattern becomes a score. A meditation on craft, patience, and inheritance.' ],
+    themes: ['Craft', 'Inheritance', 'Collaboration', 'Patience', 'Pattern'],
+    shows: [],
+    mediaTitle: 'Threadwork \u2014 first showing',
+    team: [ {name:'Hadi Eldebek', role:'Music'}, {name:'Noor Khalil', role:'Strings'}, {name:'Atelier guests', role:'Textile'} ],
+    partnersLabel: '', partners: [], partnersNote: '',
+    merch: null,
+    pressQuotes: [],
+  },
+};
+
+class Component extends DCLogic {
+  root = React.createRef();
+
+  currentId() {
+    let id = null;
+    try { id = new URLSearchParams(window.location.search).get('p'); } catch (_) {}
+    if (!id) id = this.props.project;
+    if (!id || !PROJECTS[id]) id = 'hanzala';
+    return id;
+  }
+
+  componentDidMount() { this.applyAccent(); this.setupMotion(); }
+  componentDidUpdate(prev) {
+    this.applyAccent();
+    const wantMotion = this.props.cinematicMotion !== false;
+    const wasMotion = prev.cinematicMotion !== false;
+    if (wantMotion !== wasMotion) { if (wantMotion) this.setupMotion(); else this.teardownMotion(); }
+    else if (prev.project !== this.props.project) { this.teardownMotion(); this.setupMotion(); }
+  }
+
+  applyAccent() {
+    const el = this.root.current; if (!el) return;
+    const a = PROJECTS[this.currentId()].accent;
+    el.style.setProperty('--accent', a);
+    const m = /oklch\(\s*([\d.]+)%/.exec(a);
+    const L = m ? parseFloat(m[1]) : 100;
+    el.style.setProperty('--accent-ink', L >= 66 ? 'oklch(24% 0.020 60)' : 'oklch(95% 0.02 80)');
+  }
+
+  teardownMotion() {
+    if (this._io) { this._io.disconnect(); this._io = null; }
+    if (this._onScroll) { window.removeEventListener('scroll', this._onScroll); this._onScroll = null; }
+    const el = this.root.current; if (!el) return;
+    el.querySelectorAll('[data-reveal]').forEach(r => { r.style.opacity = '1'; r.style.transform = 'none'; r.style.transition = 'none'; });
+    el.querySelectorAll('[data-parallax]').forEach(l => { l.style.transform = 'none'; });
+    el.querySelectorAll('[data-breathe]').forEach(b => { b.style.animation = 'none'; });
+  }
+
+  setupMotion() {
+    const el = this.root.current; if (!el) return;
+    const reduce = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || this.props.cinematicMotion === false;
+    const reveals = el.querySelectorAll('[data-reveal]');
+    if (reduce) { reveals.forEach(r => { r.style.opacity = '1'; r.style.transform = 'none'; }); el.querySelectorAll('[data-breathe]').forEach(b => { b.style.animation = 'none'; }); return; }
+    el.querySelectorAll('[data-breathe]').forEach(b => { b.style.animation = ''; });
+    const EASE = 'cubic-bezier(0.16,1,0.3,1)';
+    reveals.forEach(r => { r.style.opacity = '0'; r.style.transform = 'translateY(30px)'; r.style.transition = 'opacity 760ms ' + EASE + ', transform 760ms ' + EASE; r.style.willChange = 'opacity, transform'; });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { const d = parseFloat(e.target.getAttribute('data-reveal')) || 0; e.target.style.transitionDelay = d + 'ms'; e.target.style.opacity = '1'; e.target.style.transform = 'none'; io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -7% 0px' });
+    reveals.forEach(r => io.observe(r)); this._io = io;
+    const layers = el.querySelectorAll('[data-parallax]');
+    let ticking = false;
+    const apply = () => { const y = window.scrollY || 0; layers.forEach(l => { const s = parseFloat(l.getAttribute('data-parallax')) || 0.1; const rect = l.getBoundingClientRect(); const ref = rect.top + y; l.style.transform = 'translate3d(0,' + ((y - ref) * s) + 'px,0)'; }); ticking = false; };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(apply); } };
+    this._onScroll = onScroll; window.addEventListener('scroll', onScroll, { passive: true }); apply();
+  }
+
+  componentWillUnmount() {
+    if (this._io) this._io.disconnect();
+    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+  }
+
+  renderVals() {
+    const proj = PROJECTS[this.currentId()];
+    const shows = proj.shows || [];
+    const partners = proj.partners || [];
+    return {
+      rootRef: this.root,
+      proj,
+      hasShows: shows.length > 0,
+      noShows: shows.length === 0,
+      hasPartners: partners.length > 0,
+      hasMerch: !!proj.merch,
+      hasPress: (proj.pressQuotes || []).length > 0,
+    };
+  }
+}
+</script>
+</body>
+</html>

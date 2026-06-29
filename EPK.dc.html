@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: oklch(94% 0.020 80); }
+  ::selection { background: oklch(72% 0.130 75); color: oklch(24% 0.020 60); }
+  @keyframes bn-breathe { 0%, 100% { transform: scale(1.02); } 50% { transform: scale(1.07); } }
+  @media (prefers-reduced-motion: reduce) { [data-breathe] { animation: none !important; } }
+  .bn-navlink::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--terracotta); border-radius: 2px; transform: scaleX(0); transform-origin: left center; transition: transform 240ms cubic-bezier(.2,.8,.2,1); }
+  .bn-navlink:hover::after, .bn-navlink:focus-visible::after { transform: scaleX(1); }
+  @media (prefers-reduced-motion: reduce) { .bn-navlink::after { transition: none !important; } }
+</style>
+<script src="mesh-wallpaper.js"></script>
+</helmet>
+<div ref="{{ rootRef }}" style="--canvas: oklch(94% 0.020 80); --canvas-2: oklch(90% 0.028 75); --ink: oklch(24% 0.020 60); --ink-soft: oklch(42% 0.022 60); --olive: oklch(54% 0.082 122); --ochre: oklch(70% 0.132 76); --terracotta: oklch(58% 0.130 45); --green: oklch(56% 0.095 150); --purple: oklch(50% 0.110 320); --accent: oklch(70% 0.132 76); --accent-ink: oklch(24% 0.020 60); --espresso: oklch(22% 0.022 58); position: relative; isolation: isolate; background: var(--canvas); color: var(--ink); font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.55; overflow-x: hidden; min-height: 100vh;">
+
+  <mesh-wallpaper variant="drift" aria-hidden="true" style="position: fixed; inset: 0; z-index: -1; pointer-events: none;"></mesh-wallpaper>
+
+  <div aria-hidden="true" style="position: fixed; inset: 0; z-index: 90; pointer-events: none; mix-blend-mode: multiply; opacity: 0.06; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"></div>
+
+  <!-- ===================== STICKY NAV ===================== -->
+  <dc-import name="Nav" active="none" hint-size="100%,68px"></dc-import>
+
+  <!-- ===================== INTRO ===================== -->
+  <section style="padding: clamp(3.5rem, 3rem + 5vw, 7rem) clamp(18px, 5vw, 72px) clamp(2rem, 3vw, 3rem);">
+    <div data-reveal="0" style="display: inline-flex; align-items: center; gap: 12px; margin-bottom: clamp(18px, 3vw, 28px); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--terracotta);"><span style="width: 34px; height: 1px; background: var(--terracotta);"></span> EPK · For Presenters</div>
+    <h1 data-reveal="60" style="margin: 0; max-width: 16ch; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2.6rem, 1rem + 7vw, 6.2rem); line-height: 0.92; letter-spacing: -1.5px;">Everything you need to present us.</h1>
+    <p data-reveal="120" style="margin: clamp(20px, 3vw, 30px) 0 0; max-width: 52ch; font-size: clamp(17px, 1.4vw, 22px); line-height: 1.5; color: var(--ink-soft);">Approved bios, photos, logos, and tech materials — built to save presenters, venues, schools, and press time. Reach out for anything you don't see here.</p>
+  </section>
+
+  <!-- ===================== BIOS ===================== -->
+  <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(3rem, 4vw, 5rem);">
+    <div data-reveal="0" style="display: flex; align-items: center; gap: 14px; margin-bottom: clamp(1.4rem, 3vw, 2rem);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; color: var(--terracotta);">01</span><span style="width: 26px; height: 1px; background: var(--terracotta);"></span><h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Approved bios</h2></div>
+    <div style="columns: 2 320px; column-gap: clamp(20px, 3vw, 36px);">
+      <div data-reveal="0" style="break-inside: avoid; margin-bottom: 22px; padding: 22px 24px; border-radius: 8px; background: var(--canvas-2); border: 1px solid oklch(24% 0.020 60 / 0.10);">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px;"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--terracotta);">Short</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; color: var(--ink-soft);">50 words</span></div>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-soft);">The Brooklyn Nomads are an intercultural music ensemble and creative collective rooted in Arabic musical traditions, making performances, immersive experiences, and educational projects across cultures. Active since 2014 and led by Hadi and Mohamad Eldebek, they work as a living rehearsal room where the oud meets the Brooklyn block.</p>
+        <a href="#" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--terracotta); padding-bottom: 2px;">Copy text</a>
+      </div>
+      <div data-reveal="0" style="break-inside: avoid; margin-bottom: 22px; padding: 22px 24px; border-radius: 8px; background: var(--canvas-2); border: 1px solid oklch(24% 0.020 60 / 0.10);">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px;"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--terracotta);">Medium</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; color: var(--ink-soft);">150 words</span></div>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-soft);">Founded in Brooklyn in 2014 by brothers Hadi and Mohamad Eldebek, The Brooklyn Nomads are a creative production collective rooted in Levantine musical traditions and raised on the rhythms of New York. More ecosystem than band, they convene a rotating circle of musicians, writers, producers, dancers, and educators to make concerts, sound installations, and community projects tied to memory, identity, and belonging. Their work has travelled from Brooklyn stoops to concert halls, museums, and festivals — always carrying the same intimate, communal feeling.</p>
+        <a href="#" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--terracotta); padding-bottom: 2px;">Copy text</a>
+      </div>
+      <div data-reveal="0" style="break-inside: avoid; margin-bottom: 22px; padding: 22px 24px; border-radius: 8px; background: var(--canvas-2); border: 1px solid oklch(24% 0.020 60 / 0.10);">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px;"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--terracotta);">Long</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; color: var(--ink-soft);">300 words</span></div>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-soft);">The Brooklyn Nomads are an intercultural music ensemble and creative production collective, rooted in Arabic musical traditions and built in Brooklyn since 2014. Led by Hadi and Mohamad Eldebek, the collective gathers a rotating body of musicians, writers, producers, dancers, educators, and artists to create performances, immersive experiences, and educational projects that move fluidly between cultures. They function less like a traditional band and more like a cultural platform — a producing body and collaborative engine. Projects such as Hanzala, Dar, and the Stoop Sessions each open into their own world, exploring home, exile, memory, resistance, and joy. The ensemble is flexible by design, scaling from an intimate trio to a full residency, and adapts its work for concerts, schools, festivals, cultural institutions, and community gatherings.</p>
+        <a href="#" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--terracotta); padding-bottom: 2px;">Copy text</a>
+      </div>
+      <div data-reveal="0" style="break-inside: avoid; margin-bottom: 22px; padding: 22px 24px; border-radius: 8px; background: var(--canvas-2); border: 1px solid oklch(24% 0.020 60 / 0.10);">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px;"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--terracotta);">Founders</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; color: var(--ink-soft);">Hadi & Mohamad Eldebek</span></div>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-soft);">Hadi and Mohamad Eldebek are brothers, composers, and cultural producers who founded The Brooklyn Nomads in 2014. Their work bridges Levantine tradition and contemporary practice, and threads through every project the collective makes.</p>
+        <a href="#" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--terracotta); padding-bottom: 2px;">Copy text</a>
+      </div>
+      <div data-reveal="0" style="break-inside: avoid; margin-bottom: 22px; padding: 22px 24px; border-radius: 8px; background: var(--canvas-2); border: 1px solid oklch(24% 0.020 60 / 0.10);">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px;"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--terracotta);">Ensemble</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; color: var(--ink-soft);">description</span></div>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-soft);">A flexible, rotating ensemble — oud, strings, percussion, voice, and guests — convened project by project. The Brooklyn Nomads scale from an intimate set to a full immersive production while keeping a communal, in-the-room feeling.</p>
+        <a href="#" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--terracotta); padding-bottom: 2px;">Copy text</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PHOTOS + LOGOS ===================== -->
+  <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(3rem, 4vw, 5rem);">
+    <div style="display: flex; flex-wrap: wrap; gap: clamp(28px, 5vw, 64px);">
+      <div style="flex: 1 1 360px;">
+    <div data-reveal="0" style="display: flex; align-items: center; gap: 14px; margin-bottom: clamp(1.4rem, 3vw, 2rem);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; color: var(--terracotta);">02</span><span style="width: 26px; height: 1px; background: var(--terracotta);"></span><h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Approved photos</h2></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px;">
+          <div style="aspect-ratio: 1; border-radius: 6px; overflow: hidden; position: relative;"><div data-breathe="true" style="position: absolute; inset: -6%; animation: bn-breathe 27s ease-in-out infinite; background: repeating-linear-gradient(135deg, oklch(48% 0.105 42) 0 12px, oklch(44% 0.100 41) 12px 24px);"></div></div>
+          <div style="aspect-ratio: 1; border-radius: 6px; overflow: hidden; position: relative;"><div data-breathe="true" style="position: absolute; inset: -6%; animation: bn-breathe 29s ease-in-out infinite; background: repeating-linear-gradient(135deg, oklch(50% 0.080 122) 0 12px, oklch(46% 0.076 122) 12px 24px);"></div></div>
+          <div style="aspect-ratio: 1; border-radius: 6px; overflow: hidden; position: relative;"><div data-breathe="true" style="position: absolute; inset: -6%; animation: bn-breathe 31s ease-in-out infinite; background: repeating-linear-gradient(135deg, oklch(48% 0.072 72) 0 12px, oklch(44% 0.068 72) 12px 24px);"></div></div>
+        </div>
+        <p style="margin: 0 0 14px; font-size: 14px; color: var(--ink-soft);">Hi-res press photos. Credit the photographer as noted on each file; use for editorial coverage only.</p>
+                <a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: 6px; background: var(--canvas); border: 1px solid oklch(24% 0.020 60 / 0.12); text-decoration: none; color: inherit; transition: transform 180ms, border-color 180ms;" style-hover="transform: translateY(-2px); border-color: var(--terracotta);"><div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px;">Download photo pack</div><div style="font-size: 13px; color: var(--ink-soft);">ZIP · hi-res · with credits</div></div><span style="font-size: 20px; color: var(--terracotta);">↓</span></a>
+      </div>
+      <div style="flex: 1 1 280px;">
+    <div data-reveal="0" style="display: flex; align-items: center; gap: 14px; margin-bottom: clamp(1.4rem, 3vw, 2rem);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; color: var(--terracotta);">03</span><span style="width: 26px; height: 1px; background: var(--terracotta);"></span><h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Logos</h2></div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+        <a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: 6px; background: var(--canvas); border: 1px solid oklch(24% 0.020 60 / 0.12); text-decoration: none; color: inherit; transition: transform 180ms, border-color 180ms;" style-hover="transform: translateY(-2px); border-color: var(--terracotta);"><div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px;">Primary wordmark</div><div style="font-size: 13px; color: var(--ink-soft);">PNG + SVG</div></div><span style="font-size: 20px; color: var(--terracotta);">↓</span></a>
+        <a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: 6px; background: var(--canvas); border: 1px solid oklch(24% 0.020 60 / 0.12); text-decoration: none; color: inherit; transition: transform 180ms, border-color 180ms;" style-hover="transform: translateY(-2px); border-color: var(--terracotta);"><div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px;">Black lockup</div><div style="font-size: 13px; color: var(--ink-soft);">PNG + SVG</div></div><span style="font-size: 20px; color: var(--terracotta);">↓</span></a>
+        <a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: 6px; background: var(--canvas); border: 1px solid oklch(24% 0.020 60 / 0.12); text-decoration: none; color: inherit; transition: transform 180ms, border-color 180ms;" style-hover="transform: translateY(-2px); border-color: var(--terracotta);"><div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px;">White lockup</div><div style="font-size: 13px; color: var(--ink-soft);">transparent PNG</div></div><span style="font-size: 20px; color: var(--terracotta);">↓</span></a>
+        <a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: 6px; background: var(--canvas); border: 1px solid oklch(24% 0.020 60 / 0.12); text-decoration: none; color: inherit; transition: transform 180ms, border-color 180ms;" style-hover="transform: translateY(-2px); border-color: var(--terracotta);"><div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px;">Circular badge</div><div style="font-size: 13px; color: var(--ink-soft);">PNG + SVG</div></div><span style="font-size: 20px; color: var(--terracotta);">↓</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TECH ===================== -->
+  <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(3rem, 4vw, 5rem);">
+    <div data-reveal="0" style="display: flex; align-items: center; gap: 14px; margin-bottom: clamp(1.4rem, 3vw, 2rem);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; color: var(--terracotta);">04</span><span style="width: 26px; height: 1px; background: var(--terracotta);"></span><h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Technical materials</h2></div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px;">
+        <a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: 6px; background: var(--canvas); border: 1px solid oklch(24% 0.020 60 / 0.12); text-decoration: none; color: inherit; transition: transform 180ms, border-color 180ms;" style-hover="transform: translateY(-2px); border-color: var(--terracotta);"><div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px;">General tech rider</div><div style="font-size: 13px; color: var(--ink-soft);">PDF · 180 KB</div></div><span style="font-size: 20px; color: var(--terracotta);">↓</span></a>
+        <a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: 6px; background: var(--canvas); border: 1px solid oklch(24% 0.020 60 / 0.12); text-decoration: none; color: inherit; transition: transform 180ms, border-color 180ms;" style-hover="transform: translateY(-2px); border-color: var(--terracotta);"><div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px;">Stage plot</div><div style="font-size: 13px; color: var(--ink-soft);">PDF · 240 KB</div></div><span style="font-size: 20px; color: var(--terracotta);">↓</span></a>
+        <a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: 6px; background: var(--canvas); border: 1px solid oklch(24% 0.020 60 / 0.12); text-decoration: none; color: inherit; transition: transform 180ms, border-color 180ms;" style-hover="transform: translateY(-2px); border-color: var(--terracotta);"><div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px;">Input list</div><div style="font-size: 13px; color: var(--ink-soft);">PDF · 90 KB</div></div><span style="font-size: 20px; color: var(--terracotta);">↓</span></a>
+        <a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: 6px; background: var(--canvas); border: 1px solid oklch(24% 0.020 60 / 0.12); text-decoration: none; color: inherit; transition: transform 180ms, border-color 180ms;" style-hover="transform: translateY(-2px); border-color: var(--terracotta);"><div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px;">Hospitality rider</div><div style="font-size: 13px; color: var(--ink-soft);">PDF · 120 KB</div></div><span style="font-size: 20px; color: var(--terracotta);">↓</span></a>
+    </div>
+    <p style="margin: 18px 0 0; font-size: 14px; color: var(--ink-soft);">Project-specific riders (Hanzala, Dar) available on request.</p>
+  </section>
+
+  <!-- ===================== PERFORMANCES + PRESS ===================== -->
+  <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(3rem, 4vw, 5rem);">
+    <div style="display: flex; flex-wrap: wrap; gap: clamp(28px, 5vw, 64px);">
+      <div style="flex: 1 1 320px;">
+    <div data-reveal="0" style="display: flex; align-items: center; gap: 14px; margin-bottom: clamp(1.4rem, 3vw, 2rem);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; color: var(--terracotta);">05</span><span style="width: 26px; height: 1px; background: var(--terracotta);"></span><h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Selected performances</h2></div>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+          <li style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid oklch(24% 0.020 60 / 0.12);"><span style="flex: none; width: 52px; font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--ink-soft);">2025</span><span>Pioneer Works · Red Hook</span></li>
+          <li style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid oklch(24% 0.020 60 / 0.12);"><span style="flex: none; width: 52px; font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--ink-soft);">2025</span><span>Roulette · Boerum Hill</span></li>
+          <li style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid oklch(24% 0.020 60 / 0.12);"><span style="flex: none; width: 52px; font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--ink-soft);">2024</span><span>Brooklyn Public Library · Central</span></li>
+          <li style="display: flex; gap: 16px; padding: 14px 0;"><span style="flex: none; width: 52px; font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--ink-soft);">2024</span><span>Hunter College · Kaye Playhouse</span></li>
+        </ul>
+      </div>
+      <div style="flex: 1 1 320px;">
+    <div data-reveal="0" style="display: flex; align-items: center; gap: 14px; margin-bottom: clamp(1.4rem, 3vw, 2rem);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; color: var(--terracotta);">06</span><span style="width: 26px; height: 1px; background: var(--terracotta);"></span><h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Press</h2></div>
+        <div style="display: flex; flex-direction: column; gap: 18px;">
+          <blockquote style="margin: 0;"><p style="margin: 0 0 8px; font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem); line-height: 1.3;">"Hanzala doesn't perform grief so much as hold it up to the light."</p><cite style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--terracotta); font-style: normal;">The Brooklyn Rail</cite></blockquote>
+          <blockquote style="margin: 0;"><p style="margin: 0 0 8px; font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem); line-height: 1.3;">"A living rehearsal room you're lucky to be let into."</p><cite style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--terracotta); font-style: normal;">Hyperallergic</cite></blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRESENTER CONTACT ===================== -->
+  <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(4rem, 5vw, 7rem);">
+    <div data-reveal="0" style="display: flex; flex-wrap: wrap; gap: clamp(20px, 4vw, 48px); align-items: center; justify-content: space-between; padding: clamp(28px, 4vw, 48px); border-radius: 10px; background: var(--espresso); color: var(--canvas);">
+      <div style="flex: 1 1 320px;">
+        <h2 style="margin: 0 0 10px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.6rem, 1rem + 2.5vw, 2.8rem); letter-spacing: -0.6px;">Presenter contact</h2>
+        <p style="margin: 0; font-size: clamp(16px, 1.2vw, 19px); color: oklch(90% 0.012 85 / 0.85);">For booking, press, and production questions: <a href="mailto:booking@brooklynnomads.org" style="color: var(--ochre); text-decoration: none; border-bottom: 1px solid oklch(70% 0.132 76 / 0.5);">booking@brooklynnomads.org</a></p>
+      </div>
+      <a href="Contact.dc.html" style="flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; border-radius: 999px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.6px; text-transform: uppercase; background: var(--ochre); color: var(--ink); text-decoration: none; transition: transform 180ms;" style-hover="transform: translateY(-2px);">Start an inquiry →</a>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer style="position: relative; overflow: hidden; background: var(--espresso); color: var(--canvas); padding: clamp(4rem, 3rem + 5vw, 8rem) clamp(18px, 5vw, 72px) clamp(2rem, 3vw, 3.5rem);">
+    <div data-parallax="0.08" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: -30px; height: 60%; opacity: 0.12; will-change: transform;">
+      <svg width="100%" height="100%" viewBox="0 0 1400 400" preserveAspectRatio="xMidYMax slice" fill="none" stroke="oklch(70% 0.132 76)" stroke-width="3">
+        <defs><pattern id="archFoot" width="200" height="320" patternUnits="userSpaceOnUse"><path d="M22 320 V150 a78 78 0 0 1 156 0 V320" /><path d="M100 320 V206 a8 8 0 0 1 16 0 V320" /></pattern></defs>
+        <rect x="0" y="0" width="1400" height="400" fill="url(#archFoot)" />
+      </svg>
+    </div>
+    <div style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: clamp(2.5rem, 5vw, 6rem); justify-content: space-between; align-items: flex-start;">
+      <div data-reveal="0" style="flex: 1 1 380px; max-width: 480px;">
+        <h2 style="margin: 0 0 14px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2rem, 1.2rem + 3.5vw, 3.8rem); line-height: 0.98; letter-spacing: -1px;">Join the circle</h2>
+        <p style="margin: 0 0 28px; max-width: 40ch; font-size: clamp(16px, 1.2vw, 19px); color: oklch(90% 0.012 85 / 0.85);">A few times a season: new work, intimate shows, and early access. No noise.</p>
+        <form onSubmit="{{ onSubscribe }}" style="display: flex; flex-wrap: wrap; gap: 12px; max-width: 480px;">
+          <input type="email" required placeholder="you@email.com" aria-label="Email address" style="flex: 1 1 220px; min-width: 0; padding: 15px 18px; border-radius: 999px; border: 1px solid oklch(70% 0.04 80 / 0.4); background: oklch(94% 0.020 80 / 0.06); color: var(--canvas); font-family: 'Newsreader', serif; font-size: 16px; outline: none;" style-focus="border-color: var(--ochre);" />
+          <button type="submit" style="flex: none; padding: 15px 28px; border-radius: 999px; border: none; cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.6px; text-transform: uppercase; background: var(--ochre); color: var(--ink); transition: transform 200ms;" style-hover="transform: translateY(-2px);">Subscribe</button>
+        </form>
+      </div>
+      <nav data-reveal="80" style="flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: clamp(2rem, 4vw, 4.5rem);">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: oklch(70% 0.132 76);">Explore</span>
+          <a href="Shows.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Shows</a>
+          <a href="Projects.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Projects</a>
+          <a href="About.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">About</a>
+          <a href="WatchListen.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Watch &amp; Listen</a>
+          <a href="Merch.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Merch</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: oklch(70% 0.132 76);">Connect</span>
+          <a href="Contact.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Book Us</a>
+          <a href="EPK.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">EPK / For Presenters</a>
+          <a href="Contact.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Partner With Us</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: oklch(70% 0.132 76);">Follow</span>
+          <a href="#" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Instagram</a>
+          <a href="#" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">YouTube</a>
+          <a href="#" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Bandcamp</a>
+        </div>
+      </nav>
+    </div>
+    <div style="position: relative; z-index: 2; margin-top: clamp(3rem, 6vw, 5rem); padding-top: 26px; border-top: 1px solid oklch(70% 0.04 80 / 0.2); display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;">
+      <img src="assets/wordmark.png" alt="The Brooklyn Nomads" style="height: clamp(34px, 4vw, 52px); width: auto; filter: invert(1) sepia(0.22) saturate(0.55) brightness(1.06); opacity: 0.92;" />
+      <span style="font-family: 'Baloo 2', sans-serif; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: oklch(90% 0.012 85 / 0.55);">© 2026 The Brooklyn Nomads · Made in Brooklyn</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 900}, &quot;accentColor&quot;: {&quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;oklch(70% 0.132 76)&quot;, &quot;options&quot;: [&quot;oklch(70% 0.132 76)&quot;, &quot;oklch(58% 0.130 45)&quot;, &quot;oklch(80% 0.170 90)&quot;, &quot;oklch(54% 0.082 122)&quot;, &quot;oklch(50% 0.110 320)&quot;], &quot;tsType&quot;: &quot;string&quot;}, &quot;cinematicMotion&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;}}">
+class Component extends DCLogic {
+  root = React.createRef();
+  componentDidMount() { this.applyAccent(); this.setupMotion(); }
+  componentDidUpdate(prev) {
+    this.applyAccent();
+    const wantMotion = this.props.cinematicMotion !== false;
+    const wasMotion = prev.cinematicMotion !== false;
+    if (wantMotion !== wasMotion) { if (wantMotion) this.setupMotion(); else this.teardownMotion(); }
+  }
+  applyAccent() {
+    const el = this.root.current; if (!el) return;
+    const a = this.props.accentColor; if (!a) return;
+    el.style.setProperty('--accent', a);
+    const m = /oklch\(\s*([\d.]+)%/.exec(a);
+    const L = m ? parseFloat(m[1]) : 100;
+    el.style.setProperty('--accent-ink', L >= 66 ? 'oklch(24% 0.020 60)' : 'oklch(94% 0.020 80)');
+  }
+  teardownMotion() {
+    if (this._io) { this._io.disconnect(); this._io = null; }
+    if (this._onScroll) { window.removeEventListener('scroll', this._onScroll); this._onScroll = null; }
+    const el = this.root.current; if (!el) return;
+    el.querySelectorAll('[data-reveal]').forEach(r => { r.style.opacity = '1'; r.style.transform = 'none'; r.style.transition = 'none'; });
+    el.querySelectorAll('[data-parallax]').forEach(l => { l.style.transform = 'none'; });
+    el.querySelectorAll('[data-breathe]').forEach(b => { b.style.animation = 'none'; });
+  }
+  setupMotion() {
+    const el = this.root.current; if (!el) return;
+    const reduce = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || this.props.cinematicMotion === false;
+    const reveals = el.querySelectorAll('[data-reveal]');
+    if (reduce) { reveals.forEach(r => { r.style.opacity = '1'; r.style.transform = 'none'; }); el.querySelectorAll('[data-breathe]').forEach(b => { b.style.animation = 'none'; }); return; }
+    el.querySelectorAll('[data-breathe]').forEach(b => { b.style.animation = ''; });
+    const EASE = 'cubic-bezier(0.16,1,0.3,1)';
+    reveals.forEach(r => { r.style.opacity = '0'; r.style.transform = 'translateY(30px)'; r.style.transition = 'opacity 760ms ' + EASE + ', transform 760ms ' + EASE; r.style.willChange = 'opacity, transform'; });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { const d = parseFloat(e.target.getAttribute('data-reveal')) || 0; e.target.style.transitionDelay = d + 'ms'; e.target.style.opacity = '1'; e.target.style.transform = 'none'; io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -7% 0px' });
+    reveals.forEach(r => io.observe(r)); this._io = io;
+    const layers = el.querySelectorAll('[data-parallax]');
+    let ticking = false;
+    const apply = () => { const y = window.scrollY || 0; layers.forEach(l => { const s = parseFloat(l.getAttribute('data-parallax')) || 0.1; const rect = l.getBoundingClientRect(); const ref = rect.top + y; l.style.transform = 'translate3d(0,' + ((y - ref) * s) + 'px,0)'; }); ticking = false; };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(apply); } };
+    this._onScroll = onScroll; window.addEventListener('scroll', onScroll, { passive: true }); apply();
+  }
+  componentWillUnmount() {
+    if (this._io) this._io.disconnect();
+    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+  }
+  renderVals() {
+    return {
+      rootRef: this.root,
+      onSubscribe: (e) => { e.preventDefault(); e.currentTarget.reset && e.currentTarget.reset(); },
+      onFilter: (e) => {
+        const cat = e.currentTarget.getAttribute('data-filter');
+        const el = this.root.current; if (!el) return;
+        el.querySelectorAll('[data-filter]').forEach(c => {
+          const active = c.getAttribute('data-filter') === cat;
+          c.style.background = active ? 'var(--ink)' : 'transparent';
+          c.style.color = active ? 'var(--canvas)' : 'var(--ink-soft)';
+          c.style.borderColor = active ? 'var(--ink)' : 'oklch(24% 0.020 60 / 0.22)';
+        });
+        el.querySelectorAll('[data-cat]').forEach(t => {
+          const show = cat === 'all' || t.getAttribute('data-cat') === cat;
+          t.style.display = show ? '' : 'none';
+        });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
