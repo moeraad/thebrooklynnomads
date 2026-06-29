@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+  @keyframes bn-wz-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes bn-wz-pop { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { [data-wz-pop], [data-wz-fade] { animation: none !important; } }
+  .bn-wz-field { width: 100%; box-sizing: border-box; padding: 13px 15px; border-radius: 8px; border: 1px solid oklch(24% 0.020 60 / 0.18); background: oklch(94% 0.020 80); color: oklch(24% 0.020 60); font-family: 'Newsreader', Georgia, serif; font-size: 16px; outline: none; transition: border-color 160ms, box-shadow 160ms; }
+  .bn-wz-field:focus { border-color: var(--terracotta); box-shadow: 0 0 0 3px oklch(58% 0.130 45 / 0.16); }
+  .bn-wz-field::placeholder { color: oklch(42% 0.022 60 / 0.55); }
+</style>
+</helmet>
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+<div ref="{{ rootRef }}" role="dialog" aria-modal="true" aria-label="Booking inquiry" tabindex="-1" onKeyDown="{{ onKeyDown }}" style="--canvas: oklch(94% 0.020 80); --canvas-2: oklch(90% 0.028 75); --panel: oklch(96.5% 0.014 84); --ink: oklch(24% 0.020 60); --ink-soft: oklch(42% 0.022 60); --olive: oklch(54% 0.082 122); --ochre: oklch(70% 0.132 76); --terracotta: oklch(58% 0.130 45); --purple: oklch(50% 0.110 320); --green: oklch(56% 0.095 150); --espresso: oklch(22% 0.022 58); position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: clamp(0px, 2vw, 28px); font-family: 'Newsreader', Georgia, serif; box-sizing: border-box;">
+
+  <div data-wz-fade="true" onClick="{{ onClose }}" aria-hidden="true" style="position: absolute; inset: 0; background: oklch(17% 0.018 55 / 0.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: bn-wz-fade 220ms ease both;"></div>
+
+  <div data-wz-pop="true" style="position: relative; z-index: 2; display: flex; flex-direction: column; width: min(680px, 100%); max-height: min(95vh, 880px); background: var(--panel); color: var(--ink); border-radius: clamp(0px, 2.4vw, 22px); box-shadow: 0 40px 100px oklch(17% 0.018 55 / 0.4); overflow: hidden; animation: bn-wz-pop 320ms cubic-bezier(0.16,1,0.3,1) both;">
+
+    <!-- close -->
+    <button type="button" data-autofocus="true" onClick="{{ onClose }}" aria-label="Close booking" style="position: absolute; top: 14px; right: 14px; z-index: 5; width: 38px; height: 38px; border-radius: 50%; border: none; cursor: pointer; background: oklch(24% 0.020 60 / 0.06); color: var(--ink-soft); font-size: 18px; line-height: 1; display: grid; place-items: center; transition: background 160ms, color 160ms;" style-hover="background: oklch(24% 0.020 60 / 0.12); color: var(--ink);">&#10005;</button>
+
+    <!-- ===== ACTIVE FLOW ===== -->
+    <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+
+      <!-- progress -->
+      <div style="flex: none; padding: clamp(26px, 4vw, 38px) clamp(20px, 4vw, 44px) clamp(8px, 2vw, 18px);">
+        <div style="display: flex; align-items: center; justify-content: center;">
+          <sc-for list="{{ dots }}" as="d" hint-placeholder-count="5">
+            <sc-if value="{{ d.notFirst }}" hint-placeholder-val="{{ true }}">
+              <div style="width: clamp(16px, 5vw, 50px); height: 2px; border-radius: 2px; {{ d.lineStyle }}"></div>
+            </sc-if>
+            <div title="{{ d.label }}" style="flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; transition: background 200ms, box-shadow 200ms; {{ d.circleStyle }}">{{ d.n }}</div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ hasProject }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; justify-content: center; margin-top: 16px;"><span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px; background: oklch(88% 0.040 60); border: 1px solid oklch(58% 0.130 45 / 0.3); font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--terracotta);"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--terracotta);"></span>For the {{ project }} project</span></div>
+        </sc-if>
+      </div>
+
+      <!-- scrollable step body -->
+      <div style="flex: 1 1 auto; overflow-y: auto; padding: clamp(6px, 2vw, 14px) clamp(20px, 4vw, 44px) clamp(16px, 3vw, 28px);">
+
+        <!-- STEP 1 — OCCASION -->
+        <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ true }}">
+          <div style="text-align: center; margin-bottom: clamp(20px, 3vw, 30px);">
+            <h2 style="margin: 0 0 8px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem); letter-spacing: -0.5px;">What&rsquo;s your next event?</h2>
+            <p style="margin: 0; font-size: clamp(15px, 1.4vw, 17px); color: var(--ink-soft);">Pick the kind of gathering &mdash; we&rsquo;ll shape the rest around it.</p>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px;">
+            <sc-for list="{{ occasions }}" as="o" hint-placeholder-count="6">
+              <button type="button" data-key="{{ o.key }}" onClick="{{ onPickOccasion }}" style="{{ o.style }}">
+                <span style="display: inline-flex; align-items: center; gap: 9px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 17px;"><span style="width: 9px; height: 9px; border-radius: 50%; {{ o.dotStyle }}"></span>{{ o.key }}</span>
+                <span style="font-size: 14px; line-height: 1.4; {{ o.descStyle }}">{{ o.desc }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <!-- STEP 2 — ENSEMBLE -->
+        <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align: center; margin-bottom: clamp(20px, 3vw, 30px);">
+            <h2 style="margin: 0 0 8px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem); letter-spacing: -0.5px;">Choose an ensemble</h2>
+            <p style="margin: 0; font-size: clamp(15px, 1.4vw, 17px); color: var(--ink-soft);">The shape that fits your room. Nothing&rsquo;s locked in &mdash; we&rsquo;ll confirm together.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <sc-for list="{{ scales }}" as="s" hint-placeholder-count="4">
+              <button type="button" data-key="{{ s.key }}" onClick="{{ onPickScale }}" style="{{ s.style }}">
+                <span style="display: flex; flex-direction: column; gap: 4px; text-align: left;"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 17px;">{{ s.key }}</span><span style="font-size: 14px; line-height: 1.4; {{ s.descStyle }}">{{ s.desc }}</span></span>
+                <span style="flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; {{ s.markStyle }}">{{ s.mark }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <!-- STEP 3 — DETAILS -->
+        <sc-if value="{{ isStep3 }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align: center; margin-bottom: clamp(20px, 3vw, 30px);">
+            <h2 style="margin: 0 0 8px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem); letter-spacing: -0.5px;">The details</h2>
+            <p style="margin: 0; font-size: clamp(15px, 1.4vw, 17px); color: var(--ink-soft);">A few specifics about your {{ occasionLabel }}.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+              <label style="flex: 1 1 220px; display: block;"><span style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft);">Full name *</span><input class="bn-wz-field" data-field="name" value="{{ form.name }}" onInput="{{ onField }}" placeholder="Your name" /></label>
+              <label style="flex: 1 1 220px; display: block;"><span style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft);">Email *</span><input class="bn-wz-field" type="email" data-field="email" value="{{ form.email }}" onInput="{{ onField }}" placeholder="you@email.com" /></label>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+              <label style="flex: 1 1 220px; display: block;"><span style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft);">Date *</span><input class="bn-wz-field" type="date" data-field="date" value="{{ form.date }}" onInput="{{ onField }}" /></label>
+              <label style="flex: 1 1 220px; display: block;"><span style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft);">Location</span><input class="bn-wz-field" data-field="location" value="{{ form.location }}" onInput="{{ onField }}" placeholder="City, venue if known" /></label>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+              <label style="flex: 1 1 140px; display: block;"><span style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft);">Start</span><input class="bn-wz-field" type="time" data-field="start" value="{{ form.start }}" onInput="{{ onField }}" /></label>
+              <label style="flex: 1 1 140px; display: block;"><span style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft);">End</span><input class="bn-wz-field" type="time" data-field="end" value="{{ form.end }}" onInput="{{ onField }}" /></label>
+              <label style="flex: 1 1 140px; display: block;"><span style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft);">Audience <span style="text-transform: none; letter-spacing: 0; font-weight: 500;">(approx)</span></span><input class="bn-wz-field" data-field="audience" value="{{ form.audience }}" onInput="{{ onField }}" placeholder="e.g. ~150" /></label>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- STEP 4 — SERVICES -->
+        <sc-if value="{{ isStep4 }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align: center; margin-bottom: clamp(20px, 3vw, 30px);">
+            <h2 style="margin: 0 0 8px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem); letter-spacing: -0.5px;">Anything to add?</h2>
+            <p style="margin: 0; font-size: clamp(15px, 1.4vw, 17px); color: var(--ink-soft);">Optional extras. Flag what you&rsquo;re curious about &mdash; we&rsquo;ll include it in your quote.</p>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px;">
+            <sc-for list="{{ services }}" as="sv" hint-placeholder-count="4">
+              <button type="button" data-key="{{ sv.key }}" onClick="{{ onToggleService }}" style="{{ sv.style }}">
+                <span style="display: flex; flex-direction: column; gap: 3px; text-align: left;"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px;">{{ sv.key }}</span><span style="font-size: 13px; line-height: 1.35; color: var(--ink-soft);">{{ sv.desc }}</span></span>
+                <span style="{{ sv.btnStyle }}">{{ sv.btnLabel }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <!-- STEP 5 — REVIEW -->
+        <sc-if value="{{ isStep5 }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align: center; margin-bottom: clamp(20px, 3vw, 28px);">
+            <h2 style="margin: 0 0 8px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem); letter-spacing: -0.5px;">Your inquiry</h2>
+            <p style="margin: 0; font-size: clamp(15px, 1.4vw, 17px); color: var(--ink-soft);">A quick look before you send. No charge, no commitment.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 2px; border: 1px solid oklch(24% 0.020 60 / 0.12); border-radius: 12px; overflow: hidden; background: var(--canvas);">
+            <sc-if value="{{ hasProject }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px; border-bottom: 1px solid oklch(24% 0.020 60 / 0.08);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft);">Project</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px; text-align: right;">{{ project }}</span></div></sc-if>
+            <div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px; border-bottom: 1px solid oklch(24% 0.020 60 / 0.08);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft);">Occasion</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px; text-align: right;">{{ occasionDisplay }}</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px; border-bottom: 1px solid oklch(24% 0.020 60 / 0.08);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft);">Ensemble</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px; text-align: right;">{{ scaleDisplay }}</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px; border-bottom: 1px solid oklch(24% 0.020 60 / 0.08);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft);">Date</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px; text-align: right;">{{ dateDisplay }}</span></div>
+            <sc-if value="{{ hasLocation }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px; border-bottom: 1px solid oklch(24% 0.020 60 / 0.08);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft);">Location</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px; text-align: right;">{{ form.location }}</span></div></sc-if>
+            <sc-if value="{{ hasTime }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px; border-bottom: 1px solid oklch(24% 0.020 60 / 0.08);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft);">Time</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px; text-align: right;">{{ timeRange }}</span></div></sc-if>
+            <sc-if value="{{ hasAudience }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px; border-bottom: 1px solid oklch(24% 0.020 60 / 0.08);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft);">Audience</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px; text-align: right;">{{ form.audience }}</span></div></sc-if>
+            <div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px;"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft);">Interested in</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px; text-align: right; max-width: 60%;">{{ servicesDisplay }}</span></div>
+          </div>
+          <label style="display: block; margin-top: 16px;"><span style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft);">Anything else? <span style="text-transform: none; letter-spacing: 0; font-weight: 500;">(optional)</span></span><textarea class="bn-wz-field" rows="3" data-field="notes" value="{{ form.notes }}" onInput="{{ onField }}" placeholder="The room, the occasion, what you&rsquo;re hoping for&hellip;" style="resize: vertical;"></textarea></label>
+          <p style="margin: 16px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft);">Fees depend on ensemble size, set length, and travel &mdash; we&rsquo;ll follow back with a tailored quote and the right shape for your room. We love to travel; for dates outside NYC we ask hosts to help with the band&rsquo;s travel and stay.</p>
+        </sc-if>
+
+      </div>
+
+      <!-- footer -->
+      <div style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: clamp(14px, 2.5vw, 22px) clamp(20px, 4vw, 44px); border-top: 1px solid oklch(24% 0.020 60 / 0.10); background: var(--panel);">
+        <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ true }}">
+          <button type="button" onClick="{{ onClose }}" style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 14px; color: var(--ink-soft); background: none; border: none; cursor: pointer; padding: 8px 4px;">Cancel</button>
+        </sc-if>
+        <sc-if value="{{ showBack }}" hint-placeholder-val="{{ false }}">
+          <button type="button" onClick="{{ onBack }}" style="display: inline-flex; align-items: center; gap: 8px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 14px; color: var(--ink-soft); background: none; border: none; cursor: pointer; padding: 8px 4px;" style-hover="color: var(--ink);">&larr; Back</button>
+        </sc-if>
+        <sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+          <button type="button" onClick="{{ onSubmit }}" style="display: inline-flex; align-items: center; gap: 9px; padding: 13px 30px; border-radius: 999px; border: none; cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; background: var(--ink); color: var(--canvas); transition: transform 180ms, background 180ms;" style-hover="transform: translateY(-2px); background: var(--espresso);">Send inquiry &rarr;</button>
+        </sc-if>
+        <sc-if value="{{ showContinue }}" hint-placeholder-val="{{ true }}">
+          <button type="button" onClick="{{ onNext }}" style="{{ continueStyle }}">Continue &rarr;</button>
+        </sc-if>
+      </div>
+
+    </sc-if>
+
+    <!-- ===== SUCCESS ===== -->
+    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+      <div style="padding: clamp(36px, 6vw, 64px) clamp(24px, 5vw, 52px); text-align: center;">
+        <div style="display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; margin: 0 auto 22px; background: var(--terracotta); color: var(--canvas); font-size: 28px;">&#10003;</div>
+        <h2 style="margin: 0 0 12px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.2rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Thank you &mdash; your inquiry is in.</h2>
+        <p style="margin: 0 auto 28px; max-width: 46ch; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5; color: var(--ink-soft);">A real person will read every word and reply within a few days with a tailored quote and the right shape for your room.</p>
+        <button type="button" onClick="{{ onClose }}" style="display: inline-flex; align-items: center; gap: 9px; padding: 14px 32px; border-radius: 999px; border: none; cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; background: var(--terracotta); color: var(--canvas); transition: transform 180ms;" style-hover="transform: translateY(-2px);">Close</button>
+      </div>
+    </sc-if>
+
+  </div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 720}}">
+class Component extends DCLogic {
+  state = {
+    open: false, step: 1, occasion: '', project: '',
+    scale: '', services: {}, sent: false,
+    form: { name: '', email: '', date: '', location: '', start: '', end: '', audience: '', notes: '' },
+  };
+  root = React.createRef();
+
+  OCCASIONS = [
+    { key: 'Private event', desc: 'Celebrate your event with live music from our ensemble.', w: 'var(--terracotta)' },
+    { key: 'Gala', desc: 'Elevate the evening with the music of the nomads.', w: 'var(--ochre)' },
+    { key: 'Wedding', desc: 'Make your day unforgettable with our sound.', w: 'var(--purple)' },
+    { key: 'School event', desc: 'Bring cultural and artistic depth to students.', w: 'var(--olive)' },
+    { key: 'Festival', desc: 'Multicultural music rooted in Arabic tradition.', w: 'var(--green)' },
+    { key: 'Something else', desc: "Tell us what you have in mind \u2014 we'll shape it.", w: 'var(--ink-soft)' },
+  ];
+  SCALES = [
+    { key: 'Solo or duo', desc: 'Intimate rooms, ceremonies, close listening.' },
+    { key: 'Small ensemble', desc: 'Trio to quartet \u2014 our most-booked shape for concerts and galas.' },
+    { key: 'Full company', desc: 'Five or more with strings and voice \u2014 festivals and large halls.' },
+    { key: 'Not sure yet', desc: "Tell us the room and we'll recommend the right ensemble." },
+  ];
+  SERVICES = [
+    { key: 'Photography', desc: 'Documentation of the performance.' },
+    { key: 'Videography', desc: 'Filmed, edited capture of the night.' },
+    { key: 'Dancers', desc: 'Choreography to accompany the set.' },
+    { key: 'Workshop / talk', desc: 'A session or artist talk alongside the show.' },
+  ];
+
+  componentDidMount() {
+    this._onOpen = (e) => { const d = (e && e.detail) || {}; this.openWizard(d.occasion || '', d.project || ''); };
+    window.addEventListener('bn:open-booking', this._onOpen);
+    try {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('book') !== null || p.get('occasion')) this.openWizard(p.get('occasion') || '', p.get('project') || '');
+    } catch (_) {}
+  }
+  componentWillUnmount() { window.removeEventListener('bn:open-booking', this._onOpen); this.unlock(); }
+
+
+  lock() { try { document.documentElement.style.setProperty('overflow', 'hidden', 'important'); document.body.style.setProperty('overflow', 'hidden', 'important'); } catch (_) {} }
+  unlock() { try { document.documentElement.style.removeProperty('overflow'); document.body.style.removeProperty('overflow'); } catch (_) {} }
+  focusModal() {
+    setTimeout(() => {
+      try { const el = this.root.current && this.root.current.querySelector('[data-autofocus]'); if (el) el.focus(); } catch (_) {}
+    }, 30);
+  }
+
+  openWizard(occasion, project) {
+    this.setState({ open: true, occasion: occasion || '', project: project || '', step: occasion ? 2 : 1, sent: false });
+    this.lock();
+    this.focusModal();
+  }
+  closeWizard() { this.setState({ open: false }); this.unlock(); }
+  next() { if (this.canContinue()) this.setState(s => ({ step: Math.min(5, s.step + 1) })); }
+  back() { this.setState(s => ({ step: Math.max(1, s.step - 1) })); }
+
+  pickOccasion(k) { this.setState({ occasion: k }, () => this.setState(s => ({ step: Math.max(s.step, 2) }))); }
+  pickScale(k) { this.setState({ scale: k }); }
+  toggleService(k) { this.setState(s => { const sv = { ...s.services }; if (sv[k]) delete sv[k]; else sv[k] = true; return { services: sv }; }); }
+  setField(f, v) { this.setState(s => ({ form: { ...s.form, [f]: v } })); }
+  submit() { this.setState({ sent: true }); }
+
+  canContinue() {
+    const s = this.state;
+    if (s.step === 1) return !!s.occasion;
+    if (s.step === 2) return !!s.scale;
+    if (s.step === 3) return !!(s.form.name.trim() && s.form.email.trim() && s.form.date);
+    return true;
+  }
+
+  trapTab(e) {
+    if (e.key !== 'Tab') return;
+    const el = this.root.current; if (!el) return;
+    const f = el.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    const list = Array.prototype.filter.call(f, n => !n.disabled && n.offsetParent !== null);
+    if (!list.length) return;
+    const first = list[0], last = list[list.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  fmtDate(iso) {
+    if (!iso) return '\u2014';
+    try {
+      const d = new Date(iso + 'T00:00:00');
+      return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    } catch (_) { return iso; }
+  }
+  fmtTime(t) {
+    if (!t) return '';
+    const [h, m] = t.split(':').map(Number);
+    const ap = h >= 12 ? 'PM' : 'AM';
+    const hh = ((h + 11) % 12) + 1;
+    return hh + ':' + String(m).padStart(2, '0') + ' ' + ap;
+  }
+
+  renderVals() {
+    const st = this.state;
+    const labels = ['Occasion', 'Ensemble', 'Details', 'Services', 'Review'];
+    const dots = labels.map((label, i) => {
+      const n = i + 1, done = n < st.step, active = n === st.step;
+      const circleStyle = active
+        ? 'background: var(--terracotta); color: var(--canvas); box-shadow: 0 0 0 4px oklch(58% 0.130 45 / 0.18);'
+        : done ? 'background: var(--terracotta); color: var(--canvas);'
+        : 'background: oklch(88% 0.030 74); color: var(--ink-soft);';
+      const lineStyle = (n <= st.step)
+        ? 'background: var(--terracotta); opacity: 0.55;'
+        : 'background: oklch(80% 0.020 70); opacity: 0.7;';
+      return { n, label, notFirst: i > 0, circleStyle, lineStyle };
+    });
+
+    const occasions = this.OCCASIONS.map(o => {
+      const sel = st.occasion === o.key;
+      return {
+        ...o, sel,
+        style: 'text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 7px; padding: 17px 18px; border-radius: 12px; background: ' + (sel ? 'oklch(88% 0.040 60)' : 'var(--canvas)') + '; color: var(--ink); border: 1.5px solid ' + (sel ? 'var(--terracotta)' : 'oklch(24% 0.020 60 / 0.14)') + "; font-family: 'Newsreader', serif; transition: border-color 160ms, background 160ms, transform 160ms;",
+        dotStyle: 'background: ' + o.w + ';',
+        descStyle: 'color: var(--ink-soft);',
+      };
+    });
+
+    const scales = this.SCALES.map(s => {
+      const sel = st.scale === s.key;
+      return {
+        ...s, sel,
+        style: 'width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px; border-radius: 12px; background: ' + (sel ? 'oklch(88% 0.040 60)' : 'var(--canvas)') + '; color: var(--ink); border: 1.5px solid ' + (sel ? 'var(--terracotta)' : 'oklch(24% 0.020 60 / 0.14)') + "; font-family: 'Newsreader', serif; transition: border-color 160ms, background 160ms;",
+        descStyle: 'color: var(--ink-soft);',
+        markStyle: sel ? 'background: var(--terracotta); color: var(--canvas);' : 'background: transparent; color: transparent; border: 1.5px solid oklch(24% 0.020 60 / 0.25);',
+        mark: sel ? '\u2713' : '',
+      };
+    });
+
+    const services = this.SERVICES.map(s => {
+      const sel = !!st.services[s.key];
+      return {
+        ...s, sel,
+        style: 'width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 17px; border-radius: 12px; background: ' + (sel ? 'oklch(88% 0.040 60)' : 'var(--canvas)') + '; border: 1.5px solid ' + (sel ? 'var(--terracotta)' : 'oklch(24% 0.020 60 / 0.14)') + "; font-family: 'Newsreader', serif; transition: border-color 160ms, background 160ms;",
+        btnStyle: 'flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; font-weight: 700; font-family: ' + "'Baloo 2', sans-serif" + '; background: ' + (sel ? 'var(--terracotta)' : 'oklch(86% 0.050 60)') + '; color: ' + (sel ? 'var(--canvas)' : 'var(--terracotta)') + ';',
+        btnLabel: sel ? '\u2713' : '+',
+      };
+    });
+
+    const selectedServiceKeys = this.SERVICES.filter(s => st.services[s.key]).map(s => s.key);
+    const start = this.fmtTime(st.form.start), end = this.fmtTime(st.form.end);
+    const timeRange = (start || end) ? ((start || '\u2014') + ' \u2013 ' + (end || '\u2014')) : '';
+
+    const enabled = this.canContinue();
+    const continueStyle = 'display: inline-flex; align-items: center; gap: 9px; padding: 13px 30px; border-radius: 999px; border: none; font-family: ' + "'Baloo 2', sans-serif" + '; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; background: var(--terracotta); color: var(--canvas); cursor: ' + (enabled ? 'pointer' : 'not-allowed') + '; opacity: ' + (enabled ? '1' : '0.4') + '; transition: transform 180ms, opacity 180ms;';
+
+    const isReview = st.step === 5;
+
+    return {
+      rootRef: this.root,
+      open: st.open,
+      sent: st.sent,
+      notSent: !st.sent,
+      dots,
+      occasions, scales, services,
+      form: st.form,
+      isStep1: st.step === 1, isStep2: st.step === 2, isStep3: st.step === 3, isStep4: st.step === 4, isStep5: isReview,
+      isReview,
+      showContinue: !isReview,
+      showBack: st.step > 1,
+      continueStyle,
+      project: st.project,
+      hasProject: !!st.project,
+      occasionLabel: st.occasion ? st.occasion.toLowerCase() : 'event',
+      occasionDisplay: st.occasion || '\u2014',
+      scaleDisplay: st.scale || '\u2014',
+      dateDisplay: this.fmtDate(st.form.date),
+      timeRange, hasTime: !!timeRange,
+      hasLocation: !!st.form.location.trim(),
+      hasAudience: !!st.form.audience.trim(),
+      servicesDisplay: selectedServiceKeys.length ? selectedServiceKeys.join(', ') : 'Just the music',
+      onClose: () => this.closeWizard(),
+      onBack: () => this.back(),
+      onNext: () => this.next(),
+      onPickOccasion: (e) => this.pickOccasion(e.currentTarget.getAttribute('data-key')),
+      onPickScale: (e) => this.pickScale(e.currentTarget.getAttribute('data-key')),
+      onToggleService: (e) => this.toggleService(e.currentTarget.getAttribute('data-key')),
+      onField: (e) => this.setField(e.target.getAttribute('data-field'), e.target.value),
+      onSubmit: () => this.submit(),
+      onKeyDown: (e) => { if (e.key === 'Escape') this.closeWizard(); else this.trapTab(e); },
+    };
+  }
+}
+</script>
+</body>
+</html>

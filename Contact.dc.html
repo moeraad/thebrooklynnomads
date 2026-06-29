@@ -39,6 +39,7 @@
 
   <!-- ===================== STICKY NAV ===================== -->
   <dc-import name="Nav" active="Contact" hint-size="100%,68px"></dc-import>
+  <dc-import name="BookingWizard" hint-size="0,0"></dc-import>
 
   <!-- ===================== HERO ===================== -->
   <section style="padding: clamp(3.5rem, 3rem + 5vw, 7rem) clamp(18px, 5vw, 72px) clamp(2rem, 3vw, 3.5rem);">
@@ -47,8 +48,38 @@
     <p data-reveal="120" style="margin: clamp(20px, 3vw, 30px) 0 0; max-width: 56ch; font-size: clamp(17px, 1.4vw, 22px); line-height: 1.5; color: var(--ink-soft);">Tell us what you're imagining — a concert, a workshop, a school residency, a gathering. There's no form-letter here and no per-musician price list: one human reads every inquiry, and we'll suggest the right shape and ensemble for your room.</p>
   </section>
 
+  <!-- ===================== OCCASION GRID ===================== -->
+  <section style="padding: clamp(1rem, 2vw, 2rem) clamp(18px, 5vw, 72px) clamp(2.5rem, 4vw, 4rem);">
+    <h2 data-reveal="0" style="margin: 0 0 clamp(1.4rem, 3vw, 2.2rem); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">What's your next event?</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(14px, 1.8vw, 22px);">
+
+      <sc-for list="{{ occasions }}" as="o" hint-placeholder-count="5">
+        <div data-reveal="0" style="display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: var(--canvas-2); border: 1px solid oklch(24% 0.020 60 / 0.10);">
+          <div style="position: relative; aspect-ratio: 16 / 10; overflow: hidden;">
+            <div data-breathe="true" style="position: absolute; inset: -5%; animation: bn-breathe 28s ease-in-out infinite; background: {{ o.bg }}"></div>
+            <div style="position: absolute; inset: 0; background: linear-gradient(to top, oklch(17% 0.018 55 / 0.55), transparent 60%);"></div>
+            <div style="position: absolute; left: 14px; bottom: 12px; font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: 0.5px; color: oklch(96% 0.02 80 / 0.85);">{{ o.tag }}</div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: clamp(16px, 2vw, 22px);">
+            <h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem); letter-spacing: -0.4px;">{{ o.key }}</h3>
+            <p style="margin: 0 0 6px; font-size: 15px; line-height: 1.45; color: var(--ink-soft);">{{ o.desc }}</p>
+            <button type="button" data-occasion="{{ o.key }}" onClick="{{ onPickOccasion }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; border-radius: 999px; border: none; cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; background: var(--terracotta); color: var(--canvas); transition: transform 180ms;" style-hover="transform: translateY(-2px);">Select &rarr;</button>
+          </div>
+        </div>
+      </sc-for>
+
+      <div data-reveal="60" style="display: flex; flex-direction: column; justify-content: center; gap: 12px; border-radius: 10px; padding: clamp(20px, 3vw, 32px); background: var(--espresso); color: var(--canvas);">
+        <h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem); line-height: 1.05; letter-spacing: -0.4px;">Looking for something else?</h3>
+        <p style="margin: 0 0 6px; font-size: 15px; line-height: 1.45; color: oklch(90% 0.012 85 / 0.85);">Tell us what you have in mind and we'll shape it with you.</p>
+        <button type="button" data-occasion="Something else" onClick="{{ onPickOccasion }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 11px 26px; border-radius: 999px; border: none; cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; background: var(--canvas); color: var(--ink); transition: transform 180ms;" style-hover="transform: translateY(-2px);">Start an inquiry &rarr;</button>
+      </div>
+
+    </div>
+  </section>
+
   <!-- ===================== MAIN ===================== -->
   <section style="padding: clamp(1rem, 2vw, 2rem) clamp(18px, 5vw, 72px) clamp(4rem, 5vw, 8rem);">
+    <h2 data-reveal="0" style="margin: 0 0 clamp(1.6rem, 3vw, 2.4rem); padding-top: clamp(1.5rem, 3vw, 2.5rem); border-top: 1px solid oklch(24% 0.020 60 / 0.14); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Or write to us directly</h2>
     <div style="display: flex; flex-wrap: wrap; gap: clamp(2.5rem, 5vw, 5.5rem); align-items: flex-start;">
 
       <!-- LEFT RAIL -->
@@ -289,9 +320,21 @@ class Component extends DCLogic {
   }
 
   renderVals() {
+    const occasions = [
+      { key: 'Private event', desc: 'Celebrate your event with live music from our ensemble.', tag: '[ private event ]', bg: 'repeating-linear-gradient(135deg, oklch(48% 0.105 42) 0 16px, oklch(44% 0.100 41) 16px 32px);' },
+      { key: 'Gala', desc: 'Elevate the evening with the music of the nomads.', tag: '[ gala ]', bg: 'repeating-linear-gradient(135deg, oklch(52% 0.078 74) 0 16px, oklch(48% 0.074 72) 16px 32px);' },
+      { key: 'Wedding', desc: 'Make your day unforgettable with our sound.', tag: '[ wedding ]', bg: 'repeating-linear-gradient(135deg, oklch(44% 0.095 320) 0 16px, oklch(40% 0.090 320) 16px 32px);' },
+      { key: 'School event', desc: 'Bring cultural and artistic depth to students and faculty.', tag: '[ school event ]', bg: 'repeating-linear-gradient(135deg, oklch(48% 0.078 122) 0 16px, oklch(44% 0.074 122) 16px 32px);' },
+      { key: 'Festival', desc: 'Multicultural music rooted in Arabic tradition.', tag: '[ festival ]', bg: 'repeating-linear-gradient(135deg, oklch(50% 0.085 150) 0 16px, oklch(46% 0.080 150) 16px 32px);' },
+    ];
     return {
       rootRef: this.root,
       callRef: this.callRef,
+      occasions,
+      onPickOccasion: (e) => {
+        const occasion = e.currentTarget.getAttribute('data-occasion') || '';
+        try { window.dispatchEvent(new CustomEvent('bn:open-booking', { detail: { occasion } })); } catch (_) {}
+      },
       sent: this.state.sent,
       notSent: !this.state.sent,
       onSubmit: (e) => { e.preventDefault(); this.setState({ sent: true }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {} },

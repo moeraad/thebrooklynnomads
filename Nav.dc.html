@@ -35,7 +35,7 @@
         <a href="{{ link.href }}" class="bn-navlink" style="position: relative; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 180ms; white-space: nowrap;" style-hover="color: var(--ink);">{{ link.label }}</a>
       </sc-if>
     </sc-for>
-    <a href="Contact.dc.html" style="display: inline-flex; align-items: center; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.4px; text-transform: uppercase; padding: 9px 18px; border-radius: 999px; background: var(--ink); color: var(--canvas); text-decoration: none; transition: transform 180ms, background 180ms; white-space: nowrap;" style-hover="transform: translateY(-1px); background: var(--espresso);">Book Us</a>
+    <a href="Contact.dc.html" onClick="{{ onBook }}" style="display: inline-flex; align-items: center; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.4px; text-transform: uppercase; padding: 9px 18px; border-radius: 999px; background: var(--ink); color: var(--canvas); text-decoration: none; transition: transform 180ms, background 180ms; white-space: nowrap;" style-hover="transform: translateY(-1px); background: var(--espresso);">Book Us</a>
   </nav>
 </header>
 </x-dc>
@@ -57,6 +57,12 @@ class Component extends DCLogic {
         const isActive = it.label === active;
         return { ...it, active: isActive, inactive: !isActive };
       }),
+      onBook: (e) => {
+        try {
+          window.dispatchEvent(new CustomEvent('bn:open-booking', { detail: {} }));
+          e.preventDefault();
+        } catch (_) { /* allow default navigation to Contact as fallback */ }
+      },
     };
   }
 }

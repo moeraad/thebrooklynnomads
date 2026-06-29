@@ -31,6 +31,7 @@
 
   <!-- ===================== STICKY NAV ===================== -->
   <dc-import name="Nav" active="none" hint-size="100%,68px"></dc-import>
+  <dc-import name="BookingWizard" hint-size="0,0"></dc-import>
 
   <!-- ===================== HERO ===================== -->
   <section style="position: relative; overflow: hidden; background: var(--espresso); color: var(--canvas); padding: clamp(3.5rem, 3rem + 6vw, 8rem) clamp(18px, 5vw, 72px) clamp(3.5rem, 3rem + 5vw, 7rem);">
@@ -44,7 +45,7 @@
     <p data-reveal="140" style="position: relative; z-index: 2; margin: clamp(22px, 3vw, 34px) 0 clamp(28px, 4vw, 40px); max-width: 48ch; font-size: clamp(18px, 1.5vw, 24px); line-height: 1.45; color: oklch(92% 0.012 85);">{{ proj.tagline }}</p>
     <div data-reveal="200" style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 14px;">
       <a href="Shows.dc.html" style="display: inline-flex; align-items: center; gap: 10px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.6px; text-transform: uppercase; padding: 16px 30px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); text-decoration: none; transition: transform 200ms;" style-hover="transform: translateY(-2px);">See upcoming shows &rarr;</a>
-      <a href="Contact.dc.html" style="display: inline-flex; align-items: center; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.6px; text-transform: uppercase; padding: 16px 30px; border-radius: 999px; background: transparent; color: var(--canvas); border: 1.5px solid oklch(90% 0.012 85 / 0.4); text-decoration: none; transition: border-color 200ms;" style-hover="border-color: var(--canvas);">Invite this project</a>
+      <a href="Contact.dc.html" onClick="{{ onInvite }}" style="display: inline-flex; align-items: center; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.6px; text-transform: uppercase; padding: 16px 30px; border-radius: 999px; background: transparent; color: var(--canvas); border: 1.5px solid oklch(90% 0.012 85 / 0.4); text-decoration: none; transition: border-color 200ms;" style-hover="border-color: var(--canvas);">Invite this project</a>
     </div>
   </section>
 
@@ -159,7 +160,7 @@
       <h2 style="margin: 0 0 16px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2.2rem, 1.2rem + 4vw, 4.4rem); line-height: 0.96; letter-spacing: -1px;">Bring {{ proj.name }} to your room.</h2>
       <p style="margin: 0 0 28px; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; color: oklch(90% 0.012 85 / 0.85);">This project can be adapted for concerts, schools, festivals, cultural institutions, and community gatherings. One inquiry, one human reply.</p>
       <div style="display: flex; flex-wrap: wrap; gap: 14px;">
-        <a href="Contact.dc.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; border-radius: 999px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.6px; text-transform: uppercase; background: var(--accent); color: var(--accent-ink); text-decoration: none; transition: transform 200ms;" style-hover="transform: translateY(-2px);">Invite this project &rarr;</a>
+        <a href="Contact.dc.html" onClick="{{ onInvite }}" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; border-radius: 999px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.6px; text-transform: uppercase; background: var(--accent); color: var(--accent-ink); text-decoration: none; transition: transform 200ms;" style-hover="transform: translateY(-2px);">Invite this project &rarr;</a>
         <a href="Contact.dc.html" style="display: inline-flex; align-items: center; padding: 16px 32px; border-radius: 999px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.6px; text-transform: uppercase; background: transparent; color: var(--canvas); border: 1.5px solid oklch(90% 0.012 85 / 0.4); text-decoration: none; transition: border-color 200ms;" style-hover="border-color: var(--canvas);">Sponsor / support</a>
       </div>
     </div>
@@ -367,6 +368,9 @@ class Component extends DCLogic {
     return {
       rootRef: this.root,
       proj,
+      onInvite: (e) => {
+        try { window.dispatchEvent(new CustomEvent('bn:open-booking', { detail: { project: proj.name } })); e.preventDefault(); } catch (_) {}
+      },
       hasShows: shows.length > 0,
       noShows: shows.length === 0,
       hasPartners: partners.length > 0,
