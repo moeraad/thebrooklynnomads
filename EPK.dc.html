@@ -40,9 +40,66 @@
     <p data-reveal="120" style="margin: clamp(20px, 3vw, 30px) 0 0; max-width: 52ch; font-size: clamp(17px, 1.4vw, 22px); line-height: 1.5; color: var(--ink-soft);">Approved bios, photos, logos, and tech materials — built to save presenters, venues, schools, and press time. Reach out for anything you don't see here.</p>
   </section>
 
+  <!-- ===================== ONE-SHEET BAND ===================== -->
+  <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(2.5rem, 4vw, 4rem);">
+    <div data-reveal="0" style="position: relative; overflow: hidden; display: flex; flex-wrap: wrap; gap: clamp(22px, 4vw, 44px); align-items: center; justify-content: space-between; padding: clamp(26px, 3.5vw, 44px); border-radius: 12px; background: var(--espresso); color: var(--canvas);">
+      <div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(120% 140% at 85% 10%, oklch(70% 0.132 76 / 0.18), transparent 55%); pointer-events: none;"></div>
+      <div style="position: relative; flex: 1 1 420px;">
+        <div style="display: inline-flex; align-items: center; gap: 12px; margin-bottom: 14px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--ochre);"><span style="width: 28px; height: 1px; background: var(--ochre);"></span> The one-sheet</div>
+        <h2 style="margin: 0 0 clamp(18px, 3vw, 26px); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); line-height: 1.0; letter-spacing: -0.6px; max-width: 18ch;">Everything a presenter needs, on one page.</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px 36px;">
+          <sc-for list="{{ oneSheet }}" as="fact" hint-placeholder-count="5">
+            <div style="display: flex; flex-direction: column; gap: 3px;">
+              <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: oklch(70% 0.132 76);">{{ fact.label }}</span>
+              <span style="font-family: 'Newsreader', serif; font-size: clamp(15px, 1.2vw, 17px); color: oklch(94% 0.012 85 / 0.92);">{{ fact.value }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="position: relative; flex: none; display: flex; flex-direction: column; gap: 12px; min-width: 240px;">
+        <a href="#" download style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px; border-radius: 999px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; background: var(--ochre); color: var(--ink); text-decoration: none; box-shadow: 0 14px 36px oklch(70% 0.132 76 / 0.28); transition: transform 180ms;" style-hover="transform: translateY(-2px);">Download one-sheet <span style="font-size: 12px; opacity: 0.75;">PDF</span> <span style="font-size: 18px;">↓</span></a>
+        <a href="#" download style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 24px; border-radius: 999px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; background: transparent; color: var(--canvas); border: 1.5px solid oklch(70% 0.04 80 / 0.4); text-decoration: none; transition: border-color 180ms;" style-hover="border-color: var(--canvas);">Full press kit <span style="font-size: 12px; opacity: 0.6;">ZIP</span> <span style="font-size: 18px;">↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FORMATS & ENSEMBLES ===================== -->
+  <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(3rem, 4vw, 5rem);">
+    <div data-reveal="0" style="display: flex; align-items: center; gap: 14px; margin-bottom: clamp(0.8rem, 2vw, 1.2rem);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; color: var(--terracotta);">01</span><span style="width: 26px; height: 1px; background: var(--terracotta);"></span><h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Formats &amp; ensembles</h2></div>
+    <p data-reveal="0" style="margin: 0 0 clamp(1.6rem, 3vw, 2.4rem); max-width: 64ch; font-size: clamp(16px, 1.2vw, 19px); color: var(--ink-soft);">Pick the shape that fits your room. Every format below scales the same ensemble &mdash; fees scale with size, travel, and production, and we confirm a fee on inquiry.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: clamp(14px, 1.8vw, 20px);">
+      <sc-for list="{{ formats }}" as="f" hint-placeholder-count="4">
+        <div data-reveal="0" style="display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; background: var(--canvas-2); border: 1px solid oklch(24% 0.020 60 / 0.10); border-top: 3px solid {{ f.world }};">
+          <div style="display: flex; flex-direction: column; gap: 14px; padding: clamp(18px, 2vw, 24px); flex: 1;">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
+              <h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem); line-height: 1.0; letter-spacing: -0.4px;">{{ f.name }}</h3>
+              <span style="flex: none; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; padding: 5px 11px; border-radius: 999px; background: {{ f.world }}; color: var(--canvas); white-space: nowrap;">{{ f.size }} on stage</span>
+            </div>
+            <div>
+              <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px;">Best for</div>
+              <div style="font-size: 15px; line-height: 1.35; color: var(--ink);">{{ f.bestFor }}</div>
+            </div>
+            <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px;">
+              <sc-for list="{{ f.includes }}" as="inc" hint-placeholder-count="3">
+                <li style="display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.35; color: var(--ink-soft);"><span style="flex: none; margin-top: 8px; width: 5px; height: 5px; border-radius: 50%; background: {{ f.world }};"></span>{{ inc }}</li>
+              </sc-for>
+            </ul>
+            <div style="flex: 1;"></div>
+            <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid oklch(24% 0.020 60 / 0.12);">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13.5px;"><span style="color: var(--ink-soft);">Set length</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--ink);">{{ f.runtime }}</span></div>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13.5px;"><span style="color: var(--ink-soft);">Stage / space</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--ink);">{{ f.space }}</span></div>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13.5px;"><span style="color: var(--ink-soft);">Fee</span><span style="display: inline-flex; align-items: center; gap: 8px;"><span aria-hidden="true" style="font-size: 11px; letter-spacing: 1px; color: {{ f.world }};">{{ f.tierDots }}</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--ink);">On inquiry</span></span></div>
+            </div>
+            <button type="button" data-format="{{ f.name }}" onClick="{{ onPickFormat }}" style="margin-top: 4px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 999px; border: none; cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; background: var(--ink); color: var(--canvas); transition: transform 180ms, background 180ms;" style-hover="transform: translateY(-2px); background: var(--espresso);">Inquire about this format →</button>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
   <!-- ===================== BIOS ===================== -->
   <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(3rem, 4vw, 5rem);">
-    <div data-reveal="0" style="display: flex; align-items: center; gap: 14px; margin-bottom: clamp(1.4rem, 3vw, 2rem);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; color: var(--terracotta);">01</span><span style="width: 26px; height: 1px; background: var(--terracotta);"></span><h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Approved bios</h2></div>
+    <div data-reveal="0" style="display: flex; align-items: center; gap: 14px; margin-bottom: clamp(1.4rem, 3vw, 2rem);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; color: var(--terracotta);">02</span><span style="width: 26px; height: 1px; background: var(--terracotta);"></span><h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Approved bios</h2></div>
     <div style="columns: 2 320px; column-gap: clamp(20px, 3vw, 36px);">
       <div data-reveal="0" style="break-inside: avoid; margin-bottom: 22px; padding: 22px 24px; border-radius: 8px; background: var(--canvas-2); border: 1px solid oklch(24% 0.020 60 / 0.10);">
         <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px;"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--terracotta);">Short</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; color: var(--ink-soft);">50 words</span></div>
@@ -76,7 +133,7 @@
   <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(3rem, 4vw, 5rem);">
     <div style="display: flex; flex-wrap: wrap; gap: clamp(28px, 5vw, 64px);">
       <div style="flex: 1 1 360px;">
-    <div data-reveal="0" style="display: flex; align-items: center; gap: 14px; margin-bottom: clamp(1.4rem, 3vw, 2rem);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; color: var(--terracotta);">02</span><span style="width: 26px; height: 1px; background: var(--terracotta);"></span><h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Approved photos</h2></div>
+    <div data-reveal="0" style="display: flex; align-items: center; gap: 14px; margin-bottom: clamp(1.4rem, 3vw, 2rem);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; color: var(--terracotta);">03</span><span style="width: 26px; height: 1px; background: var(--terracotta);"></span><h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Approved photos</h2></div>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px;">
           <div style="aspect-ratio: 1; border-radius: 6px; overflow: hidden; position: relative;"><div data-breathe="true" style="position: absolute; inset: -6%; animation: bn-breathe 27s ease-in-out infinite; background: repeating-linear-gradient(135deg, oklch(48% 0.105 42) 0 12px, oklch(44% 0.100 41) 12px 24px);"></div></div>
           <div style="aspect-ratio: 1; border-radius: 6px; overflow: hidden; position: relative;"><div data-breathe="true" style="position: absolute; inset: -6%; animation: bn-breathe 29s ease-in-out infinite; background: repeating-linear-gradient(135deg, oklch(50% 0.080 122) 0 12px, oklch(46% 0.076 122) 12px 24px);"></div></div>
@@ -86,7 +143,7 @@
                 <a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: 6px; background: var(--canvas); border: 1px solid oklch(24% 0.020 60 / 0.12); text-decoration: none; color: inherit; transition: transform 180ms, border-color 180ms;" style-hover="transform: translateY(-2px); border-color: var(--terracotta);"><div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px;">Download photo pack</div><div style="font-size: 13px; color: var(--ink-soft);">ZIP · hi-res · with credits</div></div><span style="font-size: 20px; color: var(--terracotta);">↓</span></a>
       </div>
       <div style="flex: 1 1 280px;">
-    <div data-reveal="0" style="display: flex; align-items: center; gap: 14px; margin-bottom: clamp(1.4rem, 3vw, 2rem);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; color: var(--terracotta);">03</span><span style="width: 26px; height: 1px; background: var(--terracotta);"></span><h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Logos</h2></div>
+    <div data-reveal="0" style="display: flex; align-items: center; gap: 14px; margin-bottom: clamp(1.4rem, 3vw, 2rem);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; color: var(--terracotta);">04</span><span style="width: 26px; height: 1px; background: var(--terracotta);"></span><h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Logos</h2></div>
         <div style="display: flex; flex-direction: column; gap: 12px;">
         <a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: 6px; background: var(--canvas); border: 1px solid oklch(24% 0.020 60 / 0.12); text-decoration: none; color: inherit; transition: transform 180ms, border-color 180ms;" style-hover="transform: translateY(-2px); border-color: var(--terracotta);"><div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px;">Primary wordmark</div><div style="font-size: 13px; color: var(--ink-soft);">PNG + SVG</div></div><span style="font-size: 20px; color: var(--terracotta);">↓</span></a>
         <a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: 6px; background: var(--canvas); border: 1px solid oklch(24% 0.020 60 / 0.12); text-decoration: none; color: inherit; transition: transform 180ms, border-color 180ms;" style-hover="transform: translateY(-2px); border-color: var(--terracotta);"><div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px;">Black lockup</div><div style="font-size: 13px; color: var(--ink-soft);">PNG + SVG</div></div><span style="font-size: 20px; color: var(--terracotta);">↓</span></a>
@@ -99,7 +156,7 @@
 
   <!-- ===================== TECH ===================== -->
   <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(3rem, 4vw, 5rem);">
-    <div data-reveal="0" style="display: flex; align-items: center; gap: 14px; margin-bottom: clamp(1.4rem, 3vw, 2rem);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; color: var(--terracotta);">04</span><span style="width: 26px; height: 1px; background: var(--terracotta);"></span><h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Technical materials</h2></div>
+    <div data-reveal="0" style="display: flex; align-items: center; gap: 14px; margin-bottom: clamp(1.4rem, 3vw, 2rem);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; color: var(--terracotta);">05</span><span style="width: 26px; height: 1px; background: var(--terracotta);"></span><h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Technical materials</h2></div>
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px;">
         <a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: 6px; background: var(--canvas); border: 1px solid oklch(24% 0.020 60 / 0.12); text-decoration: none; color: inherit; transition: transform 180ms, border-color 180ms;" style-hover="transform: translateY(-2px); border-color: var(--terracotta);"><div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px;">General tech rider</div><div style="font-size: 13px; color: var(--ink-soft);">PDF · 180 KB</div></div><span style="font-size: 20px; color: var(--terracotta);">↓</span></a>
         <a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: 6px; background: var(--canvas); border: 1px solid oklch(24% 0.020 60 / 0.12); text-decoration: none; color: inherit; transition: transform 180ms, border-color 180ms;" style-hover="transform: translateY(-2px); border-color: var(--terracotta);"><div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px;">Stage plot</div><div style="font-size: 13px; color: var(--ink-soft);">PDF · 240 KB</div></div><span style="font-size: 20px; color: var(--terracotta);">↓</span></a>
@@ -113,7 +170,7 @@
   <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(3rem, 4vw, 5rem);">
     <div style="display: flex; flex-wrap: wrap; gap: clamp(28px, 5vw, 64px);">
       <div style="flex: 1 1 320px;">
-    <div data-reveal="0" style="display: flex; align-items: center; gap: 14px; margin-bottom: clamp(1.4rem, 3vw, 2rem);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; color: var(--terracotta);">05</span><span style="width: 26px; height: 1px; background: var(--terracotta);"></span><h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Selected performances</h2></div>
+    <div data-reveal="0" style="display: flex; align-items: center; gap: 14px; margin-bottom: clamp(1.4rem, 3vw, 2rem);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; color: var(--terracotta);">06</span><span style="width: 26px; height: 1px; background: var(--terracotta);"></span><h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Selected performances</h2></div>
         <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
           <li style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid oklch(24% 0.020 60 / 0.12);"><span style="flex: none; width: 52px; font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--ink-soft);">2025</span><span>Pioneer Works · Red Hook</span></li>
           <li style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid oklch(24% 0.020 60 / 0.12);"><span style="flex: none; width: 52px; font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--ink-soft);">2025</span><span>Roulette · Boerum Hill</span></li>
@@ -122,7 +179,7 @@
         </ul>
       </div>
       <div style="flex: 1 1 320px;">
-    <div data-reveal="0" style="display: flex; align-items: center; gap: 14px; margin-bottom: clamp(1.4rem, 3vw, 2rem);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; color: var(--terracotta);">06</span><span style="width: 26px; height: 1px; background: var(--terracotta);"></span><h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Press</h2></div>
+    <div data-reveal="0" style="display: flex; align-items: center; gap: 14px; margin-bottom: clamp(1.4rem, 3vw, 2rem);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; color: var(--terracotta);">07</span><span style="width: 26px; height: 1px; background: var(--terracotta);"></span><h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); letter-spacing: -0.6px;">Press</h2></div>
         <div style="display: flex; flex-direction: column; gap: 18px;">
           <blockquote style="margin: 0;"><p style="margin: 0 0 8px; font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem); line-height: 1.3;">"Hanzala doesn't perform grief so much as hold it up to the light."</p><cite style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--terracotta); font-style: normal;">The Brooklyn Rail</cite></blockquote>
           <blockquote style="margin: 0;"><p style="margin: 0 0 8px; font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem); line-height: 1.3;">"A living rehearsal room you're lucky to be let into."</p><cite style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--terracotta); font-style: normal;">Hyperallergic</cite></blockquote>
@@ -154,6 +211,11 @@
       <div data-reveal="0" style="flex: 1 1 380px; max-width: 480px;">
         <h2 style="margin: 0 0 14px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2rem, 1.2rem + 3.5vw, 3.8rem); line-height: 0.98; letter-spacing: -1px;">Join the circle</h2>
         <p style="margin: 0 0 28px; max-width: 40ch; font-size: clamp(16px, 1.2vw, 19px); color: oklch(90% 0.012 85 / 0.85);">A few times a season: new work, intimate shows, and early access. No noise.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px;">
+          <span style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; background: var(--ochre); color: var(--ink); font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.2px;"><span aria-hidden="true">✦</span> Unreleased live track on signup</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; background: transparent; border: 1px solid oklch(70% 0.04 80 / 0.3); color: oklch(92% 0.012 85 / 0.92); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13px;">Early ticket access</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; background: transparent; border: 1px solid oklch(70% 0.04 80 / 0.3); color: oklch(92% 0.012 85 / 0.92); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13px;">Subscriber-only nights</span>
+        </div>
         <form onSubmit="{{ onSubscribe }}" style="display: flex; flex-wrap: wrap; gap: 12px; max-width: 480px;">
           <input type="email" required placeholder="you@email.com" aria-label="Email address" style="flex: 1 1 220px; min-width: 0; padding: 15px 18px; border-radius: 999px; border: 1px solid oklch(70% 0.04 80 / 0.4); background: oklch(94% 0.020 80 / 0.06); color: var(--canvas); font-family: 'Newsreader', serif; font-size: 16px; outline: none;" style-focus="border-color: var(--ochre);" />
           <button type="submit" style="flex: none; padding: 15px 28px; border-radius: 999px; border: none; cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.6px; text-transform: uppercase; background: var(--ochre); color: var(--ink); transition: transform 200ms;" style-hover="transform: translateY(-2px);">Subscribe</button>
@@ -239,8 +301,32 @@ class Component extends DCLogic {
     if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
   }
   renderVals() {
+    const oneSheet = [
+      { label: 'Ensemble', value: '1\u20139 performers' },
+      { label: 'Formats', value: 'Concert \u00b7 Workshop \u00b7 Residency' },
+      { label: 'Languages', value: 'Arabic \u00b7 English' },
+      { label: 'Set length', value: '45\u201390 min' },
+      { label: 'Travels from', value: 'Brooklyn, NY' },
+    ];
+    const dots = (n) => '\u25cf'.repeat(n) + '\u25cb'.repeat(4 - n);
+    const formats = [
+      { name: 'Solo / Duo', size: '1\u20132', world: 'var(--terracotta)', bestFor: 'Salons, galleries, ceremonies & intimate rooms.',
+        includes: ['Oud & voice', 'Fully acoustic or minimal PA', 'One 45\u201360 min set'], runtime: '45\u201360 min', space: 'Any quiet room', tier: 1 },
+      { name: 'Trio', size: '3', world: 'var(--ochre)', bestFor: 'Clubs, libraries, school assemblies & house concerts.',
+        includes: ['Oud, percussion & strings', 'Basic PA + 3 inputs', 'One 60\u201375 min set'], runtime: '60\u201375 min', space: 'Small stage', tier: 2 },
+      { name: 'Ensemble', size: '5\u20137', world: 'var(--olive)', bestFor: 'Concert halls, festivals & museum stages.',
+        includes: ['Full band + guest soloists', 'Front-of-house + monitors', 'Programmable, up to 90 min'], runtime: '75\u201390 min', space: 'Full stage', tier: 3 },
+      { name: 'Immersive residency', size: '7\u20139 + team', world: 'var(--purple)', bestFor: 'Multi-day institutional residencies & commissions.',
+        includes: ['Performance + workshops + installation', 'Hanzala / Dar productions', 'Custom run, co-designed'], runtime: 'Custom', space: 'Full production', tier: 4 },
+    ].map(f => ({ ...f, tierDots: dots(f.tier) }));
     return {
       rootRef: this.root,
+      oneSheet,
+      formats,
+      onPickFormat: (e) => {
+        const format = e.currentTarget.getAttribute('data-format') || '';
+        try { window.dispatchEvent(new CustomEvent('bn:open-booking', { detail: { format } })); } catch (_) {}
+      },
       onSubscribe: (e) => { e.preventDefault(); e.currentTarget.reset && e.currentTarget.reset(); },
       onFilter: (e) => {
         const cat = e.currentTarget.getAttribute('data-filter');

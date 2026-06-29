@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+  @keyframes bn-eq { 0%,100% { transform: scaleY(0.32); } 50% { transform: scaleY(1); } }
+  @keyframes bn-pill { 0%,100% { box-shadow: 0 16px 40px oklch(17% 0.018 55 / 0.4), 0 0 0 0 oklch(70% 0.132 76 / 0.5); } 50% { box-shadow: 0 16px 40px oklch(17% 0.018 55 / 0.4), 0 0 0 10px oklch(70% 0.132 76 / 0); } }
+  @keyframes bn-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { .bn-pillpulse { animation: none !important; } .bn-eqbar { animation: none !important; } }
+</style>
+</helmet>
+<div ref="{{ rootRef }}" style="--canvas: oklch(94% 0.020 80); --ink: oklch(24% 0.020 60); --ink-soft: oklch(42% 0.022 60); --ochre: oklch(70% 0.132 76); --terracotta: oklch(58% 0.130 45); --espresso: oklch(22% 0.022 58); --espresso-2: oklch(27% 0.024 58); --accent: oklch(70% 0.132 76); --accent-ink: oklch(24% 0.020 60); position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; pointer-events: none; font-family: 'Baloo 2', sans-serif;">
+
+  <div style="max-width: 920px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 20px) clamp(12px, 2.5vw, 18px); display: flex; flex-direction: column; align-items: stretch; gap: 10px;">
+
+    <!-- ===== EXPANDED QUEUE ===== -->
+    <sc-if value="{{ expanded }}" hint-placeholder-val="{{ false }}">
+      <div style="pointer-events: auto; background: var(--espresso); color: var(--canvas); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 70px oklch(17% 0.018 55 / 0.5), 0 0 0 1px oklch(70% 0.04 80 / 0.16); animation: bn-rise 320ms cubic-bezier(0.16,1,0.3,1);">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px 12px;">
+          <span style="font-weight: 700; font-size: 12px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--ochre);">Up next · The room on tape</span>
+          <button type="button" onClick="{{ onToggleExpand }}" aria-label="Close queue" style="display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid oklch(70% 0.04 80 / 0.25); background: transparent; color: var(--canvas); cursor: pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+        </div>
+        <div style="max-height: min(46vh, 360px); overflow-y: auto; padding: 0 8px 8px;">
+          <sc-for list="{{ tracks }}" as="t" hint-placeholder-count="4">
+            <button type="button" onClick="{{ t.onPick }}" style="width: 100%; display: flex; align-items: center; gap: 14px; padding: 11px 12px; border: none; cursor: pointer; border-radius: 10px; background: {{ t.rowBg }}; color: inherit; text-align: left; font-family: 'Baloo 2', sans-serif; transition: background 160ms;">
+              <span style="position: relative; flex: none; width: 44px; height: 44px; border-radius: 7px; overflow: hidden; background: {{ t.art }};">
+                <span style="position: absolute; inset: 0; display: grid; place-items: center; color: var(--canvas); font-size: 13px;">{{ t.glyph }}</span>
+              </span>
+              <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+                <span style="font-weight: 700; font-size: 15px; letter-spacing: 0.1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{ t.titleColor }};">{{ t.title }}</span>
+                <span style="font-weight: 600; font-size: 10.5px; letter-spacing: 1.2px; text-transform: uppercase; color: {{ t.world }};">{{ t.project }}</span>
+              </span>
+              <span style="flex: none; font-family: 'Newsreader', serif; font-size: 13px; color: oklch(90% 0.012 85 / 0.6);">{{ t.durText }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===== DOCKED BAR ===== -->
+    <sc-if value="{{ active }}" hint-placeholder-val="{{ false }}">
+      <div ref="{{ barRef }}" style="pointer-events: auto; background: var(--espresso); color: var(--canvas); border-radius: 16px; box-shadow: 0 20px 60px oklch(17% 0.018 55 / 0.45), 0 0 0 1px oklch(70% 0.04 80 / 0.16); display: flex; align-items: center; gap: clamp(12px, 2vw, 18px); padding: 11px clamp(13px, 2vw, 18px); animation: bn-rise 360ms cubic-bezier(0.16,1,0.3,1);">
+
+        <!-- artwork -->
+        <button type="button" onClick="{{ onToggleExpand }}" aria-label="Show queue" style="position: relative; flex: none; width: clamp(48px, 7vw, 58px); height: clamp(48px, 7vw, 58px); border: none; padding: 0; cursor: pointer; border-radius: 9px; overflow: hidden; background: {{ artBg }};">
+          <span style="position: absolute; inset: 0; background: linear-gradient(160deg, transparent 40%, oklch(17% 0.018 55 / 0.55));"></span>
+          <span aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 7px; display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 18px;">
+            <span class="bn-eqbar" style="width: 3px; height: 100%; transform-origin: bottom; border-radius: 2px; background: {{ eqColor }}; animation: bn-eq 0.7s ease-in-out infinite; animation-play-state: {{ eqState }}; display: {{ eqDisplay }};"></span>
+            <span class="bn-eqbar" style="width: 3px; height: 100%; transform-origin: bottom; border-radius: 2px; background: {{ eqColor }}; animation: bn-eq 0.9s ease-in-out infinite 0.12s; animation-play-state: {{ eqState }}; display: {{ eqDisplay }};"></span>
+            <span class="bn-eqbar" style="width: 3px; height: 100%; transform-origin: bottom; border-radius: 2px; background: {{ eqColor }}; animation: bn-eq 0.6s ease-in-out infinite 0.05s; animation-play-state: {{ eqState }}; display: {{ eqDisplay }};"></span>
+            <span class="bn-eqbar" style="width: 3px; height: 100%; transform-origin: bottom; border-radius: 2px; background: {{ eqColor }}; animation: bn-eq 0.85s ease-in-out infinite 0.18s; animation-play-state: {{ eqState }}; display: {{ eqDisplay }};"></span>
+          </span>
+        </button>
+
+        <!-- title + project + scrub -->
+        <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 7px;">
+          <div style="display: flex; align-items: baseline; gap: 10px; min-width: 0;">
+            <span style="font-weight: 700; font-size: clamp(14px, 1.6vw, 16px); letter-spacing: 0.1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ title }}</span>
+            <span style="flex: none; font-weight: 600; font-size: 10px; letter-spacing: 1.3px; text-transform: uppercase; color: {{ worldColor }};">{{ project }}</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="flex: none; font-family: 'Newsreader', serif; font-size: 12px; font-variant-numeric: tabular-nums; color: oklch(90% 0.012 85 / 0.7); width: 34px;">{{ curTime }}</span>
+            <div onClick="{{ onSeek }}" role="slider" aria-label="Seek" style="position: relative; flex: 1 1 auto; height: 16px; display: flex; align-items: center; cursor: pointer;">
+              <span style="position: absolute; left: 0; right: 0; height: 4px; border-radius: 999px; background: oklch(70% 0.04 80 / 0.25);"></span>
+              <span style="position: absolute; left: 0; height: 4px; border-radius: 999px; background: var(--accent); width: {{ progressPct }};"></span>
+              <span style="position: absolute; top: 50%; transform: translate(-50%,-50%); left: {{ progressPct }}; width: 11px; height: 11px; border-radius: 50%; background: var(--canvas); box-shadow: 0 1px 4px oklch(17% 0.018 55 / 0.5);"></span>
+            </div>
+            <span style="flex: none; font-family: 'Newsreader', serif; font-size: 12px; font-variant-numeric: tabular-nums; color: oklch(90% 0.012 85 / 0.7); width: 34px; text-align: right;">{{ durTime }}</span>
+          </div>
+        </div>
+
+        <!-- transport -->
+        <div style="flex: none; display: flex; align-items: center; gap: clamp(4px, 1vw, 8px);">
+          <button type="button" onClick="{{ onPrev }}" aria-label="Previous" style="display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: none; background: transparent; color: var(--canvas); cursor: pointer; font-size: 16px;" style-hover="background: var(--espresso-2);">⏮</button>
+          <button type="button" onClick="{{ onTogglePlay }}" aria-label="{{ playLabel }}" style="display: grid; place-items: center; width: clamp(46px, 6vw, 52px); height: clamp(46px, 6vw, 52px); border-radius: 50%; border: none; background: var(--accent); color: var(--accent-ink); cursor: pointer; font-size: 18px; box-shadow: 0 8px 22px oklch(70% 0.132 76 / 0.35); transition: transform 160ms;" style-hover="transform: scale(1.05);">{{ playIcon }}</button>
+          <button type="button" onClick="{{ onNext }}" aria-label="Next" style="display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: none; background: transparent; color: var(--canvas); cursor: pointer; font-size: 16px;" style-hover="background: var(--espresso-2);">⏭</button>
+        </div>
+
+        <!-- close -->
+        <button type="button" onClick="{{ onClose }}" aria-label="Close player" style="flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid oklch(70% 0.04 80 / 0.22); background: transparent; color: oklch(90% 0.012 85 / 0.75); cursor: pointer; font-size: 13px;" style-hover="color: var(--canvas);">✕</button>
+      </div>
+    </sc-if>
+
+  </div>
+
+  <!-- ===== IDLE PILL · bottom-right, dim until hover ===== -->
+  <sc-if value="{{ idle }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; justify-content: flex-end; padding: 0 clamp(16px, 3vw, 28px) clamp(14px, 2.5vw, 20px);">
+      <button type="button" onClick="{{ onStart }}" class="bn-pillpulse" aria-label="Open the listening player" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px 12px 14px; border: none; cursor: pointer; border-radius: 999px; background: var(--espresso); color: var(--canvas); animation: bn-pill 3.4s ease-in-out infinite; font-family: 'Baloo 2', sans-serif; transition: transform 240ms ease;" style-hover="transform: translateY(-2px);">
+        <span style="display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ochre); color: var(--espresso); font-size: 14px; padding-left: 2px;">▶</span>
+        <span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05;">
+          <span style="font-weight: 700; font-size: 14px; letter-spacing: 0.2px;">{{ pillTitle }}</span>
+          <span style="font-weight: 600; font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase; color: oklch(70% 0.132 76); max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ pillSub }}</span>
+        </span>
+      </button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 180}, &quot;accentColor&quot;: {&quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;oklch(70% 0.132 76)&quot;, &quot;options&quot;: [&quot;oklch(70% 0.132 76)&quot;, &quot;oklch(58% 0.130 45)&quot;, &quot;oklch(80% 0.170 90)&quot;, &quot;oklch(54% 0.082 122)&quot;, &quot;oklch(50% 0.110 320)&quot;], &quot;tsType&quot;: &quot;string&quot;}, &quot;showEqualizer&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { idx: 0, playing: false, time: 0, started: false, expanded: false, hadSession: false };
+  root = React.createRef();
+  bar = React.createRef();
+
+  TRACKS = [
+    { id: 'hanzala-overture', title: 'Hanzala — Overture', project: 'Hanzala · Album', glyph: '♪', world: 'oklch(64% 0.140 45)', duration: 218,
+      art: 'repeating-linear-gradient(135deg, oklch(58% 0.130 45) 0 9px, oklch(52% 0.124 44) 9px 18px)' },
+    { id: 'dar-doorways', title: 'Doorways', project: 'Dar · Installation', glyph: '◴', world: 'oklch(62% 0.090 124)', duration: 252,
+      art: 'repeating-linear-gradient(135deg, oklch(54% 0.082 122) 0 9px, oklch(48% 0.078 122) 9px 18px)' },
+    { id: 'stoop-nostrand', title: 'Nostrand Ave, Golden Hour', project: 'Stoop Sessions · Live', glyph: '☼', world: 'oklch(74% 0.130 78)', duration: 184,
+      art: 'repeating-linear-gradient(135deg, oklch(60% 0.110 74) 0 9px, oklch(54% 0.104 72) 9px 18px)' },
+    { id: 'maqam-tuning', title: 'Tuning the Maqam', project: 'Rehearsal · 2024', glyph: '◍', world: 'oklch(62% 0.110 320)', duration: 161,
+      art: 'repeating-linear-gradient(135deg, oklch(50% 0.110 320) 0 9px, oklch(45% 0.104 320) 9px 18px)' },
+  ];
+
+  componentDidMount() {
+    this.restore();
+    this.applyAccent();
+    this._tick = setInterval(() => { if (this.state.playing) this.advance(1); }, 1000);
+    this._onPlay = (e) => { const id = e && e.detail && e.detail.id; this.startTrack(id); };
+    window.addEventListener('bn:play', this._onPlay);
+  }
+  componentDidUpdate() { this.applyAccent(); this.persist(); }
+  componentWillUnmount() {
+    clearInterval(this._tick);
+    window.removeEventListener('bn:play', this._onPlay);
+  }
+
+  applyAccent() {
+    const el = this.root.current; if (!el) return;
+    const a = this.props.accentColor; if (!a) return;
+    el.style.setProperty('--accent', a);
+    const m = /oklch\(\s*([\d.]+)%/.exec(a);
+    const L = m ? parseFloat(m[1]) : 100;
+    el.style.setProperty('--accent-ink', L >= 64 ? 'oklch(22% 0.022 58)' : 'oklch(94% 0.020 80)');
+  }
+
+  restore() {
+    try {
+      const raw = localStorage.getItem('bn:player');
+      if (!raw) return;
+      const s = JSON.parse(raw);
+      if (!s || typeof s !== 'object') return;
+      const idx = Math.min(Math.max(0, s.idx | 0), this.TRACKS.length - 1);
+      // Always start minimized on load; keep track + position so the pill can offer "Resume".
+      this.setState({ idx, time: Math.max(0, +s.time || 0), started: false, playing: false, expanded: false, hadSession: !!s.started || (+s.time || 0) > 0 });
+    } catch (_) {}
+  }
+  persist() {
+    try {
+      const { idx, time, started, playing, expanded } = this.state;
+      localStorage.setItem('bn:player', JSON.stringify({ idx, time, started, playing, expanded }));
+    } catch (_) {}
+  }
+
+  cur() { return this.TRACKS[this.state.idx] || this.TRACKS[0]; }
+  advance(d) {
+    const t = this.state.time + d;
+    if (t >= this.cur().duration) this.next(true);
+    else this.setState({ time: t });
+  }
+  next() { const n = (this.state.idx + 1) % this.TRACKS.length; this.setState({ idx: n, time: 0, playing: true, started: true }); }
+  prev() {
+    if (this.state.time > 3) { this.setState({ time: 0 }); return; }
+    const p = (this.state.idx - 1 + this.TRACKS.length) % this.TRACKS.length;
+    this.setState({ idx: p, time: 0 });
+  }
+  togglePlay() { this.setState(s => ({ playing: !s.playing, started: true })); }
+  startTrack(id) {
+    let i = this.state.idx;
+    if (id) { const f = this.TRACKS.findIndex(t => t.id === id); if (f >= 0) i = f; }
+    this.setState({ idx: i, time: 0, playing: true, started: true, expanded: false });
+  }
+
+  fmt(s) {
+    s = Math.max(0, Math.floor(s));
+    const m = Math.floor(s / 60), r = s % 60;
+    return m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  renderVals() {
+    const c = this.cur();
+    const pct = Math.min(100, (this.state.time / c.duration) * 100);
+    const showEq = this.props.showEqualizer !== false;
+    return {
+      rootRef: this.root,
+      barRef: this.bar,
+      idle: !this.state.started,
+      active: this.state.started,
+      expanded: this.state.started && this.state.expanded,
+      title: c.title,
+      project: c.project,
+      worldColor: c.world,
+      artBg: c.art,
+      eqColor: 'var(--accent)',
+      eqState: this.state.playing ? 'running' : 'paused',
+      eqDisplay: showEq ? 'block' : 'none',
+      progressPct: pct.toFixed(2) + '%',
+      curTime: this.fmt(this.state.time),
+      durTime: this.fmt(c.duration),
+      playIcon: this.state.playing ? '❚❚' : '▶',
+      playLabel: this.state.playing ? 'Pause' : 'Play',
+      tracks: this.TRACKS.map((t, i) => ({
+        ...t,
+        durText: this.fmt(t.duration),
+        titleColor: i === this.state.idx ? 'var(--accent)' : 'var(--canvas)',
+        rowBg: i === this.state.idx ? 'oklch(70% 0.04 80 / 0.10)' : 'transparent',
+        onPick: () => this.setState({ idx: i, time: 0, playing: true, started: true }),
+      })),
+      onStart: () => this.setState({ started: true, playing: true, hadSession: false }),
+      pillTitle: this.state.hadSession ? 'Resume' : 'Listen now',
+      pillSub: this.state.hadSession ? c.title : '4 tracks · the room on tape',
+      onTogglePlay: () => this.togglePlay(),
+      onNext: () => this.next(),
+      onPrev: () => this.prev(),
+      onToggleExpand: () => this.setState(s => ({ expanded: !s.expanded })),
+      onClose: () => this.setState({ started: false, playing: false, expanded: false }),
+      onSeek: (e) => {
+        const rail = e.currentTarget.getBoundingClientRect();
+        const r = Math.min(1, Math.max(0, (e.clientX - rail.left) / rail.width));
+        this.setState({ time: r * this.cur().duration });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -19,28 +19,78 @@
     transition: transform 240ms cubic-bezier(.2,.8,.2,1);
   }
   .bn-navlink:hover::after, .bn-navlink:focus-visible::after { transform: scaleX(1); }
-  @media (prefers-reduced-motion: reduce) { .bn-navlink::after { transition: none !important; } }
+  @keyframes bn-menu { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { .bn-navlink::after { transition: none !important; } .bn-menupanel { animation: none !important; } .bn-burger { transition: none !important; } }
 </style>
 </helmet>
-<header style="position: sticky; top: 0; z-index: 80; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px clamp(18px, 5vw, 72px); background: oklch(94% 0.020 80 / 0.82); backdrop-filter: blur(12px) saturate(1.1); -webkit-backdrop-filter: blur(12px) saturate(1.1); border-bottom: 1px solid oklch(24% 0.020 60 / 0.12);">
-  <a href="Home.dc.html" style="display: flex; align-items: center; text-decoration: none; color: inherit; flex: none;">
-    <img src="assets/wordmark.png" alt="The Brooklyn Nomads" style="display: block; height: clamp(28px, 3.2vw, 40px); width: auto;" />
-  </a>
-  <nav style="display: flex; align-items: center; gap: clamp(10px, 1.4vw, 22px); flex-wrap: wrap; justify-content: flex-end;">
-    <sc-for list="{{ links }}" as="link" hint-placeholder-count="7">
-      <sc-if value="{{ link.active }}" hint-placeholder-val="{{ false }}">
-        <a href="{{ link.href }}" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--terracotta); padding-bottom: 2px; white-space: nowrap;">{{ link.label }}</a>
-      </sc-if>
-      <sc-if value="{{ link.inactive }}" hint-placeholder-val="{{ true }}">
-        <a href="{{ link.href }}" class="bn-navlink" style="position: relative; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 180ms; white-space: nowrap;" style-hover="color: var(--ink);">{{ link.label }}</a>
-      </sc-if>
-    </sc-for>
-    <a href="Contact.dc.html" onClick="{{ onBook }}" style="display: inline-flex; align-items: center; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.4px; text-transform: uppercase; padding: 9px 18px; border-radius: 999px; background: var(--ink); color: var(--canvas); text-decoration: none; transition: transform 180ms, background 180ms; white-space: nowrap;" style-hover="transform: translateY(-1px); background: var(--espresso);">Book Us</a>
-  </nav>
+<header style="position: sticky; top: 0; z-index: 100; background: oklch(94% 0.020 80 / 0.82); backdrop-filter: blur(12px) saturate(1.1); -webkit-backdrop-filter: blur(12px) saturate(1.1); border-bottom: 1px solid oklch(24% 0.020 60 / 0.12);">
+  <div style="position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px clamp(18px, 5vw, 72px);">
+    <a href="Home.dc.html" style="display: flex; align-items: center; text-decoration: none; color: inherit; flex: none;">
+      <img src="assets/wordmark.png" alt="The Brooklyn Nomads" style="display: block; height: clamp(28px, 3.2vw, 40px); width: auto;" />
+    </a>
+
+    <sc-if value="{{ showDesktop }}" hint-placeholder-val="{{ true }}">
+      <nav style="display: flex; align-items: center; gap: clamp(10px, 1.4vw, 22px); flex-wrap: wrap; justify-content: flex-end;">
+        <sc-for list="{{ links }}" as="link" hint-placeholder-count="7">
+          <sc-if value="{{ link.active }}" hint-placeholder-val="{{ false }}">
+            <a href="{{ link.href }}" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--terracotta); padding-bottom: 2px; white-space: nowrap;">{{ link.label }}</a>
+          </sc-if>
+          <sc-if value="{{ link.inactive }}" hint-placeholder-val="{{ true }}">
+            <a href="{{ link.href }}" class="bn-navlink" style="position: relative; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 180ms; white-space: nowrap;" style-hover="color: var(--ink);">{{ link.label }}</a>
+          </sc-if>
+        </sc-for>
+        <a href="Contact.dc.html" onClick="{{ onBook }}" style="display: inline-flex; align-items: center; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.4px; text-transform: uppercase; padding: 9px 18px; border-radius: 999px; background: var(--ink); color: var(--canvas); text-decoration: none; transition: transform 180ms, background 180ms; white-space: nowrap;" style-hover="transform: translateY(-1px); background: var(--espresso);">Book Us</a>
+      </nav>
+    </sc-if>
+
+    <sc-if value="{{ showMobile }}" hint-placeholder-val="{{ false }}">
+      <button type="button" onClick="{{ onToggle }}" aria-label="Toggle menu" aria-expanded="{{ ariaExpanded }}" style="flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; border: 1px solid oklch(24% 0.020 60 / 0.16); background: oklch(94% 0.020 80 / 0.5); color: var(--ink); cursor: pointer;">
+        <span style="position: relative; display: block; width: 20px; height: 14px;">
+          <span class="bn-burger" style="position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 2px; background: currentColor; transform-origin: center; transition: transform 300ms cubic-bezier(.2,.8,.2,1); transform: {{ barTop }};"></span>
+          <span class="bn-burger" style="position: absolute; left: 0; right: 0; top: 6px; height: 2px; border-radius: 2px; background: currentColor; transition: opacity 160ms ease; opacity: {{ barMid }};"></span>
+          <span class="bn-burger" style="position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: currentColor; transform-origin: center; transition: transform 300ms cubic-bezier(.2,.8,.2,1); transform: {{ barBot }};"></span>
+        </span>
+      </button>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ onCloseMenu }}" aria-hidden="true" style="position: fixed; inset: 0; z-index: 0; background: oklch(22% 0.022 58 / 0.4);"></div>
+    <nav class="bn-menupanel" style="position: absolute; top: 100%; left: 0; right: 0; z-index: 1; background: var(--canvas); border-bottom: 1px solid oklch(24% 0.020 60 / 0.14); box-shadow: 0 26px 54px oklch(22% 0.022 58 / 0.20); padding: 8px clamp(18px, 5vw, 72px) 22px; display: flex; flex-direction: column; animation: bn-menu 240ms cubic-bezier(0.16,1,0.3,1);">
+      <sc-for list="{{ links }}" as="link" hint-placeholder-count="7">
+        <sc-if value="{{ link.active }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ link.href }}" onClick="{{ onCloseMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 4px; border-bottom: 1px solid oklch(24% 0.020 60 / 0.10); text-decoration: none; color: var(--terracotta); font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 0.2px;">{{ link.label }}<span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: var(--terracotta);"></span></a>
+        </sc-if>
+        <sc-if value="{{ link.inactive }}" hint-placeholder-val="{{ true }}">
+          <a href="{{ link.href }}" onClick="{{ onCloseMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 4px; border-bottom: 1px solid oklch(24% 0.020 60 / 0.10); text-decoration: none; color: var(--ink); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: 0.2px;">{{ link.label }}<span aria-hidden="true" style="color: var(--ink-soft); font-size: 18px;">→</span></a>
+        </sc-if>
+      </sc-for>
+      <a href="Contact.dc.html" onClick="{{ onBook }}" style="margin-top: 18px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 24px; border-radius: 999px; background: var(--ink); color: var(--canvas); text-decoration: none; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.6px; text-transform: uppercase;">Book Us →</a>
+    </nav>
+  </sc-if>
 </header>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:68},&quot;active&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Home&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;Home&quot;,&quot;Shows&quot;,&quot;Projects&quot;,&quot;About&quot;,&quot;Watch &amp; Listen&quot;,&quot;Merch&quot;,&quot;Contact&quot;]}}">
 class Component extends DCLogic {
+  state = { open: false, mobile: false };
+
+  componentDidMount() {
+    if (window.matchMedia) {
+      this._mq = window.matchMedia('(max-width: 760px)');
+      this._upd = () => this.setState({ mobile: this._mq.matches, open: this._mq.matches ? this.state.open : false });
+      this._upd();
+      if (this._mq.addEventListener) this._mq.addEventListener('change', this._upd);
+      else if (this._mq.addListener) this._mq.addListener(this._upd);
+    }
+  }
+
+  componentWillUnmount() {
+    if (this._mq) {
+      if (this._mq.removeEventListener) this._mq.removeEventListener('change', this._upd);
+      else if (this._mq.removeListener) this._mq.removeListener(this._upd);
+    }
+  }
+
   renderVals() {
     const active = this.props.active ?? "Home";
     const items = [
@@ -57,7 +107,17 @@ class Component extends DCLogic {
         const isActive = it.label === active;
         return { ...it, active: isActive, inactive: !isActive };
       }),
+      showDesktop: !this.state.mobile,
+      showMobile: this.state.mobile,
+      menuOpen: this.state.mobile && this.state.open,
+      ariaExpanded: this.state.open ? 'true' : 'false',
+      barTop: this.state.open ? 'translateY(6px) rotate(45deg)' : 'translateY(0) rotate(0deg)',
+      barBot: this.state.open ? 'translateY(-6px) rotate(-45deg)' : 'translateY(0) rotate(0deg)',
+      barMid: this.state.open ? '0' : '1',
+      onToggle: () => this.setState(s => ({ open: !s.open })),
+      onCloseMenu: () => this.setState({ open: false }),
       onBook: (e) => {
+        this.setState({ open: false });
         try {
           window.dispatchEvent(new CustomEvent('bn:open-booking', { detail: {} }));
           e.preventDefault();
