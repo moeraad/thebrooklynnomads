@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
   html, body { margin: 0; padding: 0; }
-  body { background: oklch(94% 0.020 80); }
+  body { background: oklch(93.5% 0.028 68); }
   ::selection { background: oklch(72% 0.130 75); color: oklch(24% 0.020 60); }
   @keyframes bn-breathe { 0%, 100% { transform: scale(1.02); } 50% { transform: scale(1.07); } }
   @keyframes bn-live { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(0.6); } }
@@ -22,12 +22,11 @@
   .bn-navlink:hover::after, .bn-navlink:focus-visible::after { transform: scaleX(1); }
   @media (prefers-reduced-motion: reduce) { .bn-navlink::after { transition: none !important; } }
 </style>
-<script src="mesh-wallpaper.js"></script>
 </helmet>
-<div ref="{{ rootRef }}" style="--canvas: oklch(94% 0.020 80); --canvas-2: oklch(90% 0.028 75); --ink: oklch(24% 0.020 60); --ink-soft: oklch(42% 0.022 60); --olive: oklch(54% 0.082 122); --ochre: oklch(70% 0.132 76); --terracotta: oklch(58% 0.130 45); --green: oklch(56% 0.095 150); --purple: oklch(50% 0.110 320); --accent: oklch(97% 0.018 92); --accent-ink: oklch(24% 0.020 60); --espresso: oklch(22% 0.022 58); position: relative; isolation: isolate; background: var(--canvas); color: var(--ink); font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.55; overflow-x: hidden; min-height: 100vh;">
+<div ref="{{ rootRef }}" style="--canvas: oklch(93.5% 0.028 68); --canvas-2: oklch(89% 0.038 62); --ink: oklch(24% 0.020 60); --ink-soft: oklch(42% 0.022 60); --olive: oklch(54% 0.082 122); --ochre: oklch(70% 0.132 76); --terracotta: oklch(58% 0.130 45); --green: oklch(56% 0.095 150); --purple: oklch(50% 0.110 320); --accent: oklch(97% 0.018 92); --accent-ink: oklch(24% 0.020 60); --espresso: oklch(22% 0.022 58); position: relative; isolation: isolate; background: var(--canvas); color: var(--ink); font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.55; overflow-x: hidden; min-height: 100vh;">
 
   <!-- grain overlay -->
-  <mesh-wallpaper variant="drift" aria-hidden="true" style="position: fixed; inset: 0; z-index: -1; pointer-events: none;"></mesh-wallpaper>
+  <div aria-hidden="true" style="position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(75% 55% at 12% 0%, oklch(93% 0.046 62 / 0.85), transparent 60%), radial-gradient(62% 52% at 92% 16%, oklch(90% 0.052 42 / 0.55), transparent 55%), radial-gradient(85% 66% at 50% 103%, oklch(90% 0.046 74 / 0.7), transparent 62%), var(--canvas);"></div>
 
   <div aria-hidden="true" style="position: fixed; inset: 0; z-index: 90; pointer-events: none; mix-blend-mode: multiply; opacity: 0.06; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"></div>
 

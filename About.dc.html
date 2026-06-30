@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
   html, body { margin: 0; padding: 0; }
-  body { background: oklch(94% 0.020 80); }
+  body { background: oklch(93.5% 0.028 68); }
   ::selection { background: oklch(72% 0.130 75); color: oklch(24% 0.020 60); }
   @keyframes bn-breathe { 0%, 100% { transform: scale(1.01); } 50% { transform: scale(1.06); } }
   @media (prefers-reduced-motion: reduce) { [data-breathe] { animation: none !important; } }
@@ -21,12 +21,11 @@
   .bn-navlink:hover::after, .bn-navlink:focus-visible::after { transform: scaleX(1); }
   @media (prefers-reduced-motion: reduce) { .bn-navlink::after { transition: none !important; } }
 </style>
-<script src="mesh-wallpaper.js"></script>
 </helmet>
-<div ref="{{ rootRef }}" style="--canvas: oklch(94% 0.020 80); --canvas-2: oklch(90% 0.028 75); --ink: oklch(24% 0.020 60); --ink-soft: oklch(42% 0.022 60); --olive: oklch(54% 0.082 122); --ochre: oklch(70% 0.132 76); --terracotta: oklch(58% 0.130 45); --accent: oklch(97% 0.018 92); --accent-ink: oklch(24% 0.020 60); --espresso: oklch(22% 0.022 58); position: relative; isolation: isolate; background: var(--canvas); color: var(--ink); font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.55; overflow-x: hidden; min-height: 100vh;">
+<div ref="{{ rootRef }}" style="--canvas: oklch(93.5% 0.028 68); --canvas-2: oklch(89% 0.038 62); --ink: oklch(24% 0.020 60); --ink-soft: oklch(42% 0.022 60); --olive: oklch(54% 0.082 122); --ochre: oklch(70% 0.132 76); --terracotta: oklch(58% 0.130 45); --accent: oklch(97% 0.018 92); --accent-ink: oklch(24% 0.020 60); --espresso: oklch(22% 0.022 58); position: relative; isolation: isolate; background: var(--canvas); color: var(--ink); font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.55; overflow-x: hidden; min-height: 100vh;">
 
   <!-- grain overlay -->
-  <mesh-wallpaper variant="drift" aria-hidden="true" style="position: fixed; inset: 0; z-index: -1; pointer-events: none;"></mesh-wallpaper>
+  <div aria-hidden="true" style="position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(75% 55% at 12% 0%, oklch(93% 0.046 62 / 0.85), transparent 60%), radial-gradient(62% 52% at 92% 16%, oklch(90% 0.052 42 / 0.55), transparent 55%), radial-gradient(85% 66% at 50% 103%, oklch(90% 0.046 74 / 0.7), transparent 62%), var(--canvas);"></div>
 
   <div aria-hidden="true" style="position: fixed; inset: 0; z-index: 90; pointer-events: none; mix-blend-mode: multiply; opacity: 0.06; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"></div>
 
@@ -41,8 +40,8 @@
         <div data-reveal="0" style="display: inline-flex; align-items: center; gap: 12px; margin-bottom: clamp(20px, 3vw, 34px); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--terracotta);">
           <span style="width: 34px; height: 1px; background: var(--terracotta);"></span> Who we are
         </div>
-        <h1 data-reveal="60" style="margin: 0 0 clamp(20px, 3vw, 32px); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2.6rem, 1rem + 7vw, 6.4rem); line-height: 0.93; letter-spacing: -1.5px; max-width: 16ch;">A living rehearsal room for two homes at once.</h1>
-        <p data-reveal="140" style="margin: 0; max-width: 52ch; font-size: clamp(18px, 1.4vw, 23px); line-height: 1.5; color: var(--ink-soft);">The Brooklyn Nomads began in 2014 on a Bed-Stuy stoop — an oud, a borrowed amp, and a handful of musicians who carried the Levant in their hands and Brooklyn under their feet. We make intercultural music as a way of belonging to both places at once: rooted, woven, and always in progress.</p>
+        <h1 data-reveal="60" style="margin: 0 0 clamp(20px, 3vw, 32px); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2.6rem, 1rem + 7vw, 6.4rem); line-height: 0.93; letter-spacing: -1.5px; max-width: 16ch;">A longing for home, made into music.</h1>
+        <p data-reveal="140" style="margin: 0; max-width: 52ch; font-size: clamp(18px, 1.4vw, 23px); line-height: 1.5; color: var(--ink-soft);">The Brooklyn Nomads began with a longing for home — not just a place, but a feeling: the warmth of a room, the memory inside a song, the joy of being surrounded by people who understand. Since 2014, from a Bed-Stuy stoop with an oud and a borrowed amp, every show has been an invitation to gather, listen, and feel at home with one another.</p>
       </div>
       <div data-reveal="120" style="flex: 1 1 360px; position: relative; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; background: repeating-linear-gradient(135deg, var(--canvas-2) 0 14px, oklch(87% 0.030 74) 14px 28px); box-shadow: 0 30px 70px oklch(22% 0.022 58 / 0.18);">
         <div data-breathe="true" style="position: absolute; inset: -4%; animation: bn-breathe 26s ease-in-out infinite; background: radial-gradient(110% 90% at 70% 20%, oklch(80% 0.060 70 / 0.5), transparent 60%);"></div>
@@ -238,8 +237,8 @@
 
     <div style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: clamp(2.5rem, 5vw, 6rem); justify-content: space-between; align-items: flex-start;">
       <div data-reveal="0" style="flex: 1 1 380px; max-width: 560px;">
-        <h2 style="margin: 0 0 14px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2rem, 1.2rem + 3.5vw, 3.8rem); line-height: 0.98; letter-spacing: -1px;">Stay in the room</h2>
-        <p style="margin: 0 0 28px; max-width: 40ch; font-size: clamp(16px, 1.2vw, 19px); color: oklch(90% 0.012 85 / 0.85);">A few times a season: new work, intimate shows, and the line-art we can't stop drawing. No noise.</p>
+        <h2 style="margin: 0 0 14px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2rem, 1.2rem + 3.5vw, 3.8rem); line-height: 0.98; letter-spacing: -1px;">Stay Close</h2>
+        <p style="margin: 0 0 28px; max-width: 40ch; font-size: clamp(16px, 1.2vw, 19px); color: oklch(90% 0.012 85 / 0.85);">Get upcoming shows, new projects, music, and community updates.</p>
 
         <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
           <form onSubmit="{{ onSubmit }}" style="display: flex; flex-wrap: wrap; gap: 12px; max-width: 480px;">
