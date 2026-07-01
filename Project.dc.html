@@ -33,7 +33,7 @@
   <dc-import name="BookingWizard" hint-size="0,0"></dc-import>
 
   <!-- ===================== HERO ===================== -->
-  <section style="position: relative; overflow: hidden; background: var(--espresso); color: var(--canvas); padding: clamp(3.5rem, 3rem + 6vw, 8rem) clamp(18px, 5vw, 72px) clamp(3.5rem, 3rem + 5vw, 7rem);">
+  <section style="position: relative; overflow: hidden; background: var(--espresso); color: var(--canvas); padding: clamp(2rem, 1.4rem + 3.2vw, 4.6rem) clamp(18px, 5vw, 72px) clamp(2rem, 1.4rem + 3vw, 4.2rem);">
     <div data-breathe="true" aria-hidden="true" style="position: absolute; inset: -6%; animation: bn-breathe 30s ease-in-out infinite; background: radial-gradient(110% 90% at 30% 80%, color-mix(in oklch, var(--accent) 45%, var(--espresso)) 0%, var(--espresso) 62%);"></div>
     <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to top, oklch(18% 0.02 60 / 0.55), transparent 60%);"></div>
     <a href="Projects.dc.html" data-reveal="0" style="position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 10px; margin-bottom: clamp(24px, 4vw, 44px); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: oklch(90% 0.012 85 / 0.8); text-decoration: none;" style-hover="color: var(--canvas);">&larr; All projects</a>
@@ -49,7 +49,7 @@
   </section>
 
   <!-- ===================== OVERVIEW ===================== -->
-  <section style="padding: clamp(3.5rem, 3rem + 4vw, 7rem) clamp(18px, 5vw, 72px);">
+  <section style="padding: clamp(2.4rem, 1.8rem + 2.6vw, 4.4rem) clamp(18px, 5vw, 72px);">
     <div style="display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 88px);">
       <h2 data-reveal="0" style="flex: 1 1 280px; margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 1.2rem + 3vw, 3.4rem); line-height: 1.02; letter-spacing: -1px; max-width: 15ch; align-self: flex-start;">{{ proj.overviewHeading }}</h2>
       <div data-reveal="80" style="flex: 1.4 1 360px; font-size: clamp(18px, 1.3vw, 21px); line-height: 1.62; color: var(--ink-soft);">
@@ -136,19 +136,58 @@
   </section>
   </sc-if>
 
-  <!-- ===================== PRESS ===================== -->
-  <sc-if value="{{ hasPress }}" hint-placeholder-val="{{ false }}">
-  <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(3rem, 4vw, 5rem);">
-    <div style="display: flex; flex-wrap: wrap; gap: clamp(28px, 5vw, 64px);">
-      <sc-for list="{{ proj.pressQuotes }}" as="q" hint-placeholder-count="2">
-        <blockquote style="flex: 1 1 320px; margin: 0;"><p style="margin: 0 0 12px; font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(1.3rem, 1rem + 1.6vw, 2rem); line-height: 1.3;">{{ q.quote }}</p><cite style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent); font-style: normal;">{{ q.source }}</cite></blockquote>
+  <!-- ===================== TESTIMONIALS ===================== -->
+  <sc-if value="{{ hasTestimonials }}" hint-placeholder-val="{{ false }}">
+  <section style="padding: clamp(1rem, 2vw, 2rem) clamp(18px, 5vw, 72px) clamp(2.4rem, 3.5vw, 4rem);">
+    <div data-reveal="0" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: clamp(18px, 2.5vw, 26px);">Testimonials</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(16px, 2vw, 24px);">
+      <sc-for list="{{ proj.testimonials }}" as="t" hint-placeholder-count="2">
+        <figure data-reveal="0" style="margin: 0; display: flex; flex-direction: column; gap: 16px; padding: clamp(24px, 3vw, 36px); border-radius: 12px; background: var(--canvas-2); border: 1px solid oklch(24% 0.020 60 / 0.10);">
+          <span aria-hidden="true" style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 46px; line-height: 0.4; height: 22px; color: var(--accent);">“</span>
+          <blockquote style="margin: 0; font-family: 'Newsreader', serif; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4;">{{ t.quote }}</blockquote>
+          <figcaption style="margin-top: auto; padding-top: 6px; display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px;">{{ t.name }}</span>
+            <span style="font-size: 14px; color: var(--ink-soft);">{{ t.role }}</span>
+          </figcaption>
+        </figure>
       </sc-for>
     </div>
   </section>
   </sc-if>
 
+  <!-- ===================== PRESS ===================== -->
+  <sc-if value="{{ hasPress }}" hint-placeholder-val="{{ false }}">
+  <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(2.4rem, 3.5vw, 4rem);">
+    <div data-reveal="0" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: clamp(18px, 2.5vw, 26px);">Press</div>
+    <div style="display: flex; flex-wrap: wrap; gap: clamp(20px, 3vw, 40px);">
+      <sc-for list="{{ proj.press }}" as="p" hint-placeholder-count="2">
+        <blockquote data-reveal="0" style="flex: 1 1 320px; margin: 0; padding: clamp(4px, 1vw, 10px) 0 clamp(4px, 1vw, 10px) clamp(20px, 2.5vw, 28px); border-left: 2px solid var(--accent);">
+          <p style="margin: 0 0 14px; font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(1.3rem, 1rem + 1.6vw, 2rem); line-height: 1.3;">{{ p.quote }}</p>
+          <cite style="display: flex; align-items: center; gap: 12px; font-style: normal;">
+            <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent);">{{ p.outlet }}</span>
+            <a href="{{ p.link }}" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid oklch(24% 0.020 60 / 0.3);">Read →</a>
+          </cite>
+        </blockquote>
+      </sc-for>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- ===================== PODCAST (reserved slot) ===================== -->
+  <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(2.8rem, 4vw, 4.5rem);">
+    <div data-reveal="0" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: clamp(18px, 2.5vw, 26px);">Podcast</div>
+    <div data-reveal="40" style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(18px, 3vw, 32px); padding: clamp(22px, 3vw, 34px); border-radius: 12px; background: var(--canvas-2); border: 1px dashed oklch(24% 0.020 60 / 0.24);">
+      <div aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: oklch(24% 0.020 60 / 0.05); border: 1px solid oklch(24% 0.020 60 / 0.16); color: var(--ink-soft); font-size: 22px; padding-left: 3px;">▶</div>
+      <div style="flex: 1 1 260px;">
+        <h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.2rem, 1rem + 1vw, 1.65rem); line-height: 1.1; letter-spacing: -0.3px;">Listen to the story behind {{ proj.name }}</h3>
+        <p style="margin: 7px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-soft); max-width: 54ch;">An in-the-room conversation about how this project was made — coming soon to the Brooklyn Nomads podcast.</p>
+      </div>
+      <span style="flex: none; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft); padding: 9px 18px; border-radius: 999px; border: 1px solid oklch(24% 0.020 60 / 0.2);">Episode coming soon</span>
+    </div>
+  </section>
+
   <!-- ===================== INVITE + SUPPORT ===================== -->
-  <section style="position: relative; overflow: hidden; background: var(--espresso); color: var(--canvas); padding: clamp(4rem, 3rem + 5vw, 8rem) clamp(18px, 5vw, 72px);">
+  <section style="position: relative; overflow: hidden; background: var(--espresso); color: var(--canvas); padding: clamp(2.6rem, 2rem + 3vw, 5rem) clamp(18px, 5vw, 72px);">
     <div data-parallax="0.1" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: -30px; height: 64%; opacity: 0.16; will-change: transform;">
       <svg width="100%" height="100%" viewBox="0 0 1400 420" preserveAspectRatio="xMidYMax slice" fill="none" stroke="var(--accent)" stroke-width="3">
         <defs><pattern id="archProj" width="200" height="320" patternUnits="userSpaceOnUse"><path d="M22 320 V150 a78 78 0 0 1 156 0 V320" /><path d="M100 320 V206 a8 8 0 0 1 16 0 V320" /></pattern></defs>
@@ -166,7 +205,7 @@
   </section>
 
   <!-- ===================== FOOTER ===================== -->
-  <footer style="position: relative; overflow: hidden; background: var(--espresso); color: var(--canvas); padding: clamp(3rem, 2rem + 4vw, 6rem) clamp(18px, 5vw, 72px) clamp(2rem, 3vw, 3.5rem); border-top: 1px solid oklch(70% 0.04 80 / 0.16);">
+  <footer style="position: relative; overflow: hidden; background: var(--espresso); color: var(--canvas); padding: clamp(2.2rem, 1.6rem + 2.6vw, 4rem) clamp(18px, 5vw, 72px) clamp(2rem, 3vw, 3.5rem); border-top: 1px solid oklch(70% 0.04 80 / 0.16);">
     <div style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: clamp(2rem, 4vw, 4.5rem);">
       <div style="display: flex; flex-direction: column; gap: 12px;">
         <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: oklch(70% 0.132 76);">Explore</span>
@@ -213,7 +252,7 @@ const PROJECTS = {
     team: [ {name:'Hadi Eldebek', role:'Oud, composition'}, {name:'Mohamad Eldebek', role:'Percussion'}, {name:'Layla Haddad', role:'Violin'}, {name:'Samir Nasr', role:'Cello'}, {name:'Nadia Karam', role:'Voice'} ],
     partnersLabel: 'Presented with', partners: ['Roulette Intermedium', 'Hunter College'], partnersNote: 'Developed with support from presenting partners committed to new intercultural work.',
     merch: { name: 'Hanzala \u2014 Vinyl LP', blurb: 'The full score pressed to warm red wax, with a fold-out of Hanzala line-art.', price: '$28' },
-    pressQuotes: [ {quote:'\u201CHanzala doesn\u2019t perform grief so much as hold it up to the light.\u201D', source:'The Brooklyn Rail'}, {quote:'\u201COur students were still talking about it a week later.\u201D', source:'Hunter College'} ],
+    testimonials: [ {quote:'Our students were still talking about it a week later \u2014 it opened a real conversation about witness and exile.', name:'Dr. Amina Rslan', role:'Hunter College \u00b7 Presenting partner'} ], press: [ {quote:'\u201CHanzala doesn\u2019t perform grief so much as hold it up to the light.\u201D', outlet:'The Brooklyn Rail', link:'#'} ],
   },
   'dar': {
     name: 'Dar', kind: 'Sound installation · 2023', accent: 'oklch(54% 0.082 122)',
@@ -229,7 +268,7 @@ const PROJECTS = {
     team: [ {name:'Hadi Eldebek', role:'Concept, oud'}, {name:'Mohamad Eldebek', role:'Field recordings'}, {name:'Noor Khalil', role:'Strings, spatial score'}, {name:'Studio Mafraj', role:'Installation design'} ],
     partnersLabel: 'In partnership with', partners: ['Pioneer Works', "Arab American Nat'l Museum"], partnersNote: 'Presented in partnership with institutions committed to diasporic and immigrant storytelling.',
     merch: { name: 'Dar \u2014 Risograph Print', blurb: 'A two-color riso of the doorway motif, numbered run of 100.', price: '$35' },
-    pressQuotes: [],
+    testimonials: [ {quote:'I walked in a skeptic and stood in that room for forty minutes. I did not want to leave.', name:'Yasmin Ortega', role:'Visitor \u00b7 Pioneer Works'} ], press: [],
   },
   'stoop-sessions': {
     name: 'Stoop Sessions', kind: 'Live series · ongoing', accent: 'oklch(70% 0.132 76)',
@@ -242,7 +281,7 @@ const PROJECTS = {
     team: [ {name:'Hadi Eldebek', role:'Oud'}, {name:'Dré Williams', role:'Bass, beats'}, {name:'The collective', role:'Rotating guests'} ],
     partnersLabel: '', partners: [], partnersNote: '',
     merch: { name: 'Stoop Sessions \u2014 Cassette', blurb: 'Summer on the block, dubbed to tape with a hand-stamped j-card.', price: '$12' },
-    pressQuotes: [],
+    testimonials: [], press: [],
   },
   'maqam-lab': {
     name: 'Maqam Lab', kind: 'Education · workshops', accent: 'oklch(56% 0.095 150)',
@@ -255,7 +294,7 @@ const PROJECTS = {
     team: [ {name:'Hadi Eldebek', role:'Lead'}, {name:'Noor Khalil', role:'Strings'}, {name:'Guest educators', role:'Per session'} ],
     partnersLabel: 'In partnership with', partners: ['Brooklyn Public Library'], partnersNote: 'Offered free with library and school partners across the city.',
     merch: null,
-    pressQuotes: [],
+    testimonials: [], press: [],
   },
   'brownstone-tapes': {
     name: 'Brownstone Tapes', kind: 'Immersive · 2022', accent: 'oklch(50% 0.110 320)',
@@ -268,7 +307,7 @@ const PROJECTS = {
     team: [ {name:'Mohamad Eldebek', role:'Recordings, edit'}, {name:'Hadi Eldebek', role:'Score'}, {name:'Dré Williams', role:'Low end'} ],
     partnersLabel: '', partners: [], partnersNote: '',
     merch: null,
-    pressQuotes: [],
+    testimonials: [], press: [],
   },
   'open-stoop': {
     name: 'The Open Stoop', kind: 'Education · community', accent: 'oklch(74% 0.130 85)',
@@ -281,7 +320,7 @@ const PROJECTS = {
     team: [ {name:'The collective', role:'Hosts'}, {name:'You', role:'Guest'} ],
     partnersLabel: '', partners: [], partnersNote: '',
     merch: null,
-    pressQuotes: [],
+    testimonials: [], press: [],
   },
   'threadwork': {
     name: 'Threadwork', kind: 'Performance · 2025', accent: 'oklch(58% 0.130 45)',
@@ -294,7 +333,7 @@ const PROJECTS = {
     team: [ {name:'Hadi Eldebek', role:'Music'}, {name:'Noor Khalil', role:'Strings'}, {name:'Atelier guests', role:'Textile'} ],
     partnersLabel: '', partners: [], partnersNote: '',
     merch: null,
-    pressQuotes: [],
+    testimonials: [], press: [],
   },
 };
 
@@ -348,6 +387,7 @@ class Component extends DCLogic {
       entries.forEach(e => { if (e.isIntersecting) { const d = parseFloat(e.target.getAttribute('data-reveal')) || 0; e.target.style.transitionDelay = d + 'ms'; e.target.style.opacity = '1'; e.target.style.transform = 'none'; io.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: '0px 0px -7% 0px' });
     reveals.forEach(r => io.observe(r)); this._io = io;
+    requestAnimationFrame(() => { const vh = window.innerHeight || 800; reveals.forEach(r => { if (r.getBoundingClientRect().top < vh * 0.92) { r.style.transitionDelay = (parseFloat(r.getAttribute('data-reveal')) || 0) + 'ms'; r.style.opacity = '1'; r.style.transform = 'none'; if (this._io) this._io.unobserve(r); } }); });
     const layers = el.querySelectorAll('[data-parallax]');
     let ticking = false;
     const apply = () => { const y = window.scrollY || 0; layers.forEach(l => { const s = parseFloat(l.getAttribute('data-parallax')) || 0.1; const rect = l.getBoundingClientRect(); const ref = rect.top + y; l.style.transform = 'translate3d(0,' + ((y - ref) * s) + 'px,0)'; }); ticking = false; };
@@ -374,7 +414,8 @@ class Component extends DCLogic {
       noShows: shows.length === 0,
       hasPartners: partners.length > 0,
       hasMerch: !!proj.merch,
-      hasPress: (proj.pressQuotes || []).length > 0,
+      hasTestimonials: (proj.testimonials || []).length > 0,
+      hasPress: (proj.press || []).length > 0,
     };
   }
 }

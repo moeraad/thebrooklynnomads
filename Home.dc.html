@@ -43,7 +43,7 @@
   <dc-import name="MiniPlayer" hint-size="0,0"></dc-import>
 
   <!-- ===================== HERO ===================== -->
-  <section id="top" style="position: relative; min-height: calc(100svh - 67px); display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: var(--espresso); color: var(--canvas);">
+  <section id="top" style="position: relative; min-height: calc(100svh - 67px); display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: var(--espresso); color: var(--canvas);">
     <!-- media placeholder (cinematic film) -->
     <div data-breathe="true" style="position: absolute; inset: -6%; animation: bn-breathe 22s ease-in-out infinite; background: radial-gradient(120% 90% at 70% 20%, oklch(34% 0.040 60) 0%, oklch(22% 0.022 58) 55%, oklch(17% 0.018 55) 100%);"></div>
     <!-- arch line-art parallax layer -->
@@ -60,26 +60,31 @@
     <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to top, oklch(17% 0.018 55 / 0.85) 0%, oklch(17% 0.018 55 / 0.25) 42%, oklch(17% 0.018 55 / 0.45) 100%);"></div>
 
     <!-- hero content -->
-    <div style="position: relative; z-index: 2; padding: 0 clamp(18px, 5vw, 72px) clamp(40px, 7vh, 92px); width: 100%; box-sizing: border-box;">
-      <div data-reveal="0" style="display: inline-flex; align-items: center; gap: 12px; margin-bottom: clamp(20px, 4vh, 40px); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: oklch(70% 0.132 76);">
-        <span style="width: 34px; height: 1px; background: oklch(70% 0.132 76);"></span>
-        Est. 2014 · Brooklyn, NY
-      </div>
-      <img src="assets/wordmark.png" alt="The Brooklyn Nomads" data-reveal="80" style="display: block; width: min(760px, 82%); height: auto; filter: invert(1) sepia(0.22) saturate(0.55) brightness(1.06); margin-bottom: clamp(22px, 4vh, 40px);" />
-      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px;">
-        <p data-reveal="160" style="margin: 0; max-width: 32ch; font-size: clamp(20px, 2.4vw, 30px); line-height: 1.4; font-weight: 400; color: oklch(92% 0.012 85);">Music rooted in Arab traditions, shaped by Brooklyn, and shared across cultures.</p>
-        <div data-reveal="240" style="display: flex; flex-wrap: wrap; gap: 14px; flex: none; max-width: 100%;">
+    <div style="position: relative; z-index: 2; width: 100%; box-sizing: border-box; padding: clamp(24px, 4vh, 56px) clamp(18px, 5vw, 72px); display: flex; flex-wrap: wrap; align-items: center; gap: clamp(24px, 4vw, 56px);">
+      <!-- left: wordmark, tagline, actions -->
+      <div style="flex: 1 1 440px; min-width: 0;">
+        <div data-reveal="0" style="display: inline-flex; align-items: center; gap: 12px; margin-bottom: clamp(12px, 2vh, 22px); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: oklch(70% 0.132 76);">
+          <span style="width: 34px; height: 1px; background: oklch(70% 0.132 76);"></span>
+          Est. 2014 · Brooklyn, NY
+        </div>
+        <img src="assets/wordmark.png" alt="The Brooklyn Nomads" data-reveal="70" style="display: block; width: min(560px, 100%); height: auto; filter: invert(1) sepia(0.22) saturate(0.55) brightness(1.06); margin-bottom: clamp(16px, 2.6vh, 28px);" />
+        <p data-reveal="140" style="margin: 0 0 clamp(20px, 3vh, 30px); max-width: 40ch; font-size: clamp(18px, 1.5vw, 24px); line-height: 1.42; font-weight: 400; color: oklch(92% 0.012 85);">Music rooted in Arab traditions, shaped by Brooklyn, and shared across cultures.</p>
+        <div data-reveal="200" style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
           <a href="Shows.dc.html" style="display: inline-flex; align-items: center; gap: 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.6px; text-transform: uppercase; padding: 16px 26px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); text-decoration: none; box-shadow: 0 14px 40px oklch(58% 0.130 45 / 0.30), 0 0 0 1px oklch(97% 0.018 92 / 0.4); transition: transform 220ms cubic-bezier(0.16,1,0.3,1), box-shadow 220ms;" style-hover="transform: translateY(-2px); box-shadow: 0 20px 54px oklch(58% 0.130 45 / 0.42), 0 0 0 1px oklch(97% 0.018 92 / 0.6);">See upcoming shows <span style="font-size: 18px; line-height: 1;">→</span></a>
           <a href="Projects.dc.html" style="display: inline-flex; align-items: center; gap: 10px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.6px; text-transform: uppercase; padding: 16px 26px; border-radius: 999px; background: transparent; color: var(--canvas); border: 1.5px solid oklch(94% 0.020 80 / 0.5); text-decoration: none; transition: border-color 220ms;" style-hover="border-color: var(--canvas);">Explore projects</a>
         </div>
       </div>
+      <!-- right: hero illustration -->
+      <div data-reveal="120" style="flex: 1 1 340px; min-width: 0; max-width: 500px; margin-left: auto;">
+        <div data-parallax="0.05" style="will-change: transform;">
+          <img src="assets/hero-oud-brownstone-transparent.png" alt="The Brooklyn Nomads — an oud woven into Brooklyn brownstones and Arab geometric pattern" style="display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 60px oklch(12% 0.02 55 / 0.5));" />
+        </div>
+      </div>
     </div>
-    <!-- scroll cue -->
-    <div aria-hidden="true" style="position: absolute; top: clamp(24px, 5vh, 48px); right: clamp(18px, 5vw, 72px); z-index: 2; writing-mode: vertical-rl; font-family: 'Baloo 2', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: oklch(92% 0.012 85 / 0.6);">Scroll to enter</div>
   </section>
 
   <!-- ===================== NEXT UP ===================== -->
-  <section id="next-up" style="padding: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(18px, 5vw, 72px) clamp(2rem, 2vw, 3rem);">
+  <section id="next-up" style="padding: clamp(2.2rem, 1.6rem + 2.6vw, 3.8rem) clamp(18px, 5vw, 72px) clamp(2rem, 2vw, 3rem);">
     <div data-reveal="0" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 14px; padding-bottom: 20px; margin-bottom: clamp(1.6rem, 3vw, 2.4rem); border-bottom: 1.5px solid oklch(24% 0.020 60 / 0.18);">
       <h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2rem, 1.2rem + 3.5vw, 3.6rem); line-height: 0.95; letter-spacing: -0.8px;">Next Up</h2>
       <a href="Shows.dc.html" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 180ms;" style-hover="color: var(--ink);">All shows →</a>
@@ -141,7 +146,7 @@
   </section>
 
   <!-- ===================== FEATURED PROJECTS ===================== -->
-  <section id="work" style="padding: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(18px, 5vw, 72px) clamp(2.5rem, 2rem + 3vw, 4.5rem);">
+  <section id="work" style="padding: clamp(2.2rem, 1.6rem + 2.6vw, 3.8rem) clamp(18px, 5vw, 72px) clamp(2.5rem, 2rem + 3vw, 4.5rem);">
     <div data-reveal="0" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 20px; margin-bottom: clamp(1.8rem, 3vw, 2.8rem); border-bottom: 1.5px solid oklch(24% 0.020 60 / 0.18);">
       <h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2rem, 1.2rem + 3.5vw, 3.6rem); line-height: 0.95; letter-spacing: -0.8px;">Featured Projects</h2>
       <a href="Projects.dc.html" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 180ms;" style-hover="color: var(--ink);">All projects →</a>
@@ -217,7 +222,7 @@
   </section>
 
   <!-- ===================== WATCH PREVIEW ===================== -->
-  <section style="padding: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(18px, 5vw, 72px) clamp(1.5rem, 2vw, 2.5rem);">
+  <section style="padding: clamp(2.2rem, 1.6rem + 2.6vw, 3.8rem) clamp(18px, 5vw, 72px) clamp(1.5rem, 2vw, 2.5rem);">
     <div data-reveal="0" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 14px; padding-bottom: 22px; margin-bottom: clamp(1.5rem, 3vw, 2.4rem); border-bottom: 1.5px solid oklch(24% 0.020 60 / 0.18);">
       <h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2rem, 1.2rem + 3.5vw, 3.6rem); line-height: 0.95; letter-spacing: -0.8px;">Watch &amp; Listen</h2>
       <a href="WatchListen.dc.html" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 180ms;" style-hover="color: var(--ink);">Watch more →</a>
@@ -231,7 +236,7 @@
   </section>
 
   <!-- ===================== SINCE 2014 / STATS + RECOGNITION ===================== -->
-  <section id="proof" style="padding: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(18px, 5vw, 72px);">
+  <section id="proof" style="padding: clamp(2.2rem, 1.6rem + 2.6vw, 3.8rem) clamp(18px, 5vw, 72px);">
     <div data-reveal="0" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 20px; margin-bottom: clamp(1.8rem, 3vw, 2.6rem); border-bottom: 1.5px solid oklch(24% 0.020 60 / 0.18);">
       <h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2rem, 1.2rem + 3.5vw, 3.6rem); line-height: 0.95; letter-spacing: -0.8px;">Since 2014</h2>
       <p style="margin: 0 0 4px; max-width: 34ch; font-size: clamp(15px, 1.1vw, 18px); color: var(--ink-soft);">A decade of gathering rooms across New York and beyond.</p>
@@ -266,7 +271,7 @@
   </section>
 
   <!-- ===================== ABOUT PREVIEW ===================== -->
-  <section id="about" style="padding: clamp(3rem, 2.5rem + 4vw, 6rem) clamp(18px, 5vw, 72px); text-align: center;">
+  <section id="about" style="padding: clamp(2.2rem, 1.8rem + 2.6vw, 4rem) clamp(18px, 5vw, 72px); text-align: center;">
     <!-- arch divider -->
     <div data-reveal="0" aria-hidden="true" style="margin: 0 auto clamp(2.5rem, 5vw, 4rem); max-width: 560px; height: 64px; opacity: 0.5;">
       <svg width="100%" height="64" viewBox="0 0 560 64" fill="none" stroke="var(--terracotta)" stroke-width="2.5" preserveAspectRatio="xMidYMid meet">
@@ -283,7 +288,7 @@
   </section>
 
   <!-- ===================== BOOK US BAND ===================== -->
-  <section style="padding: clamp(2.5rem, 3vw, 4rem) clamp(18px, 5vw, 72px) clamp(1rem, 2vw, 2rem);">
+  <section style="padding: clamp(1.8rem, 2.2vw, 3rem) clamp(18px, 5vw, 72px) clamp(1rem, 2vw, 2rem);">
     <div data-reveal="0" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(28px, 4vw, 52px); border-radius: 10px; background: var(--canvas-2); border: 1px solid oklch(24% 0.020 60 / 0.10);">
       <div style="flex: 1 1 320px;">
         <h2 style="margin: 0 0 8px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.6rem, 1rem + 2.5vw, 2.8rem); line-height: 1.05; letter-spacing: -0.6px;">Bring The Brooklyn Nomads to your stage, school, festival, or gathering.</h2>
@@ -428,6 +433,18 @@ class Component extends DCLogic {
     }, { threshold: 0.12, rootMargin: '0px 0px -7% 0px' });
     reveals.forEach(r => io.observe(r));
     this._io = io;
+
+    // Failsafe: reveal anything already in view (covers embeds where IO fires late)
+    requestAnimationFrame(() => {
+      const vh = window.innerHeight || 800;
+      reveals.forEach(r => {
+        if (r.getBoundingClientRect().top < vh * 0.92) {
+          r.style.transitionDelay = (parseFloat(r.getAttribute('data-reveal')) || 0) + 'ms';
+          r.style.opacity = '1'; r.style.transform = 'none';
+          if (this._io) this._io.unobserve(r);
+        }
+      });
+    });
 
     const layers = el.querySelectorAll('[data-parallax]');
     let ticking = false;
