@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: oklch(93.5% 0.028 68); }
+  ::selection { background: oklch(72% 0.130 75); color: oklch(24% 0.020 60); }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb { background: oklch(24% 0.020 60 / 0.22); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+  *::-webkit-scrollbar-thumb:hover { background: oklch(24% 0.020 60 / 0.38); background-clip: padding-box; }
+  a { color: var(--terracotta); }
+  a:hover { color: var(--espresso); }
+  [data-admin-burger] { display: none; }
+  [data-admin-scrim] { display: none; }
+  @media (max-width: 900px) {
+    [data-admin-shell] { grid-template-columns: 1fr !important; }
+    [data-admin-aside] { position: fixed !important; top: 0; left: 0; height: 100vh; width: 262px; z-index: 130; transform: translateX(-100%); transition: transform 280ms cubic-bezier(.2,.8,.2,1); box-shadow: 0 30px 90px oklch(17% 0.018 55 / 0.55); }
+    [data-admin-shell][data-drawer="open"] [data-admin-aside] { transform: translateX(0); }
+    [data-admin-scrim] { display: block !important; }
+    [data-admin-burger] { display: grid !important; }
+    [data-admin-search] { display: none !important; }
+    [data-stack] { grid-template-columns: 1fr !important; }
+  }
+</style>
+</helmet>
+<div data-admin-shell data-drawer="closed" style="--canvas: oklch(93.5% 0.028 68); --canvas-2: oklch(89% 0.038 62); --panel: oklch(97.5% 0.012 74); --ink: oklch(24% 0.020 60); --ink-soft: oklch(45% 0.022 60); --ink-faint: oklch(60% 0.020 60); --line: oklch(24% 0.020 60 / 0.12); --olive: oklch(54% 0.082 122); --ochre: oklch(70% 0.132 76); --terracotta: oklch(58% 0.130 45); --accent: oklch(70% 0.132 76); --espresso: oklch(22% 0.022 58); --green: oklch(58% 0.095 150); --amber: oklch(72% 0.140 72); --red: oklch(56% 0.150 28); display: grid; grid-template-columns: 264px 1fr; min-height: 100vh; background: var(--canvas); color: var(--ink); font-family: 'Newsreader', Georgia, serif; font-size: 15px; line-height: 1.5;">
+
+  <dc-import name="AdminSidebar" active="Subscribers" hint-size="264px,100vh"></dc-import>
+
+  <!-- ==================== MAIN ==================== -->
+  <div style="display: flex; flex-direction: column; min-width: 0;">
+    <dc-import name="AdminHeader" section="Audience" title="Subscribers" search="Search by email or name…" action="Add subscriber" actionicon="＋" hint-size="100%,72px"></dc-import>
+
+    <!-- ============ CONTENT ============ -->
+    <main style="flex: 1 1 auto; padding: clamp(20px, 2.6vw, 34px); display: flex; flex-direction: column; gap: 22px; max-width: 1400px; width: 100%; box-sizing: border-box;">
+
+      <!-- stat strip -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px;">
+        <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+          <div style="padding: 18px 20px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06);">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+              <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft);">{{ s.label }}</span>
+              <span aria-hidden="true" style="display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: {{ s.tint }}; color: {{ s.color }}; font-size: 15px;">{{ s.icon }}</span>
+            </div>
+            <div style="margin-top: 10px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 30px; line-height: 1; letter-spacing: -1.2px;">{{ s.value }}</div>
+            <div style="margin-top: 6px; font-size: 13px; color: var(--ink-faint);"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; color: {{ s.deltaColor }};">{{ s.delta }}</span> {{ s.sub }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- growth + sources -->
+      <div data-stack style="display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px; align-items: start;">
+        <!-- growth chart -->
+        <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); padding: 20px;">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px;">
+            <h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.4px;">List growth</h3>
+            <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; color: var(--green);">▲ 8.4% this month</span>
+          </div>
+          <p style="margin: 0 0 6px; font-size: 13px; color: var(--ink-faint);">Net new subscribers · last 8 months</p>
+          <div style="display: flex; align-items: flex-end; gap: clamp(6px, 1.5vw, 16px); height: 180px; padding: 16px 4px 0;">
+            <sc-for list="{{ chart }}" as="c" hint-placeholder-count="8">
+              <div style="flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end;">
+                <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; color: var(--ink-soft);">{{ c.value }}</span>
+                <div style="width: 100%; max-width: 40px; border-radius: 7px 7px 3px 3px; background: {{ c.color }}; height: {{ c.h }};"></div>
+                <span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-faint);">{{ c.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+        <!-- sources -->
+        <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); padding: 20px;">
+          <h3 style="margin: 0 0 4px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.4px;">Sign-up sources</h3>
+          <p style="margin: 0 0 16px; font-size: 13px; color: var(--ink-faint);">Where subscribers came from</p>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <sc-for list="{{ sources }}" as="src" hint-placeholder-count="4">
+              <div>
+                <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 5px;">
+                  <span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13.5px;">{{ src.name }}</span>
+                  <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; color: var(--ink-soft);">{{ src.pct }}</span>
+                </div>
+                <div style="height: 8px; border-radius: 999px; background: var(--canvas-2); overflow: hidden;"><div style="height: 100%; width: {{ src.pct }}; background: {{ src.color }};"></div></div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+
+      <!-- toolbar -->
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between;">
+        <div style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line);">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+            <button type="button" onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}<span style="{{ t.countStyle }}">{{ t.count }}</span></button>
+          </sc-for>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button type="button" style="display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="background: var(--canvas-2);">⤓ Export CSV</button>
+          <button type="button" style="display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 10px; border: none; background: var(--ink); color: var(--canvas); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="background: var(--espresso);">✉ New campaign</button>
+        </div>
+      </div>
+
+      <!-- bulk bar -->
+      <sc-if value="{{ hasSelection }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-radius: 12px; background: var(--espresso); color: var(--canvas);">
+          <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13.5px;">{{ selectedCount }} selected</span>
+          <div style="width: 1px; height: 20px; background: oklch(70% 0.04 80 / 0.3);"></div>
+          <button type="button" style="padding: 7px 14px; border-radius: 8px; border: 1px solid oklch(70% 0.04 80 / 0.3); background: transparent; color: var(--canvas); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12.5px;" style-hover="background: oklch(70% 0.04 80 / 0.1);">Add tag</button>
+          <button type="button" style="padding: 7px 14px; border-radius: 8px; border: 1px solid oklch(70% 0.04 80 / 0.3); background: transparent; color: var(--canvas); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12.5px;" style-hover="background: oklch(70% 0.04 80 / 0.1);">Export</button>
+          <button type="button" style="padding: 7px 14px; border-radius: 8px; border: 1px solid oklch(56% 0.150 28 / 0.6); background: transparent; color: oklch(80% 0.12 28); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12.5px;" style-hover="background: oklch(56% 0.150 28 / 0.15);">Unsubscribe</button>
+          <button type="button" onClick="{{ onClearSel }}" style="margin-left: auto; padding: 7px 12px; border-radius: 8px; border: none; background: transparent; color: oklch(90% 0.012 85 / 0.7); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12.5px;">Clear</button>
+        </div>
+      </sc-if>
+
+      <!-- subscribers table -->
+      <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); overflow: hidden;">
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+            <thead>
+              <tr style="text-align: left; background: var(--canvas-2);">
+                <th style="padding: 12px 20px; width: 20px;"><input type="checkbox" onChange="{{ onToggleAll }}" checked="{{ allChecked }}" style="accent-color: var(--terracotta);" /></th>
+                <th style="padding: 12px 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Subscriber</th>
+                <th style="padding: 12px 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Status</th>
+                <th style="padding: 12px 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Source</th>
+                <th style="padding: 12px 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Joined</th>
+                <th style="padding: 12px 20px; width: 40px;"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{ subscribers }}" as="sub" hint-placeholder-count="8">
+                <tr style="{{ sub.trStyle }}" style-hover="background: var(--canvas-2);">
+                  <td style="padding: 13px 20px;"><input type="checkbox" onChange="{{ sub.onToggle }}" checked="{{ sub.checked }}" style="accent-color: var(--terracotta);" /></td>
+                  <td style="padding: 13px 12px;">
+                    <div style="display: flex; align-items: center; gap: 11px;">
+                      <span style="flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: {{ sub.tint }}; color: {{ sub.color }}; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px;">{{ sub.initials }}</span>
+                      <div style="min-width: 0;">
+                        <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px;">{{ sub.name }}</div>
+                        <div style="font-size: 12.5px; color: var(--ink-faint);">{{ sub.email }}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="padding: 13px 12px;"><span style="{{ sub.statusStyle }}">{{ sub.status }}</span></td>
+                  <td style="padding: 13px 12px; color: var(--ink-soft);">{{ sub.source }}</td>
+                  <td style="padding: 13px 12px; white-space: nowrap; color: var(--ink-soft);">{{ sub.joined }}</td>
+                  <td style="padding: 13px 20px; text-align: right;"><button type="button" style="width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer;" style-hover="background: var(--canvas);">⋯</button></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-top: 1px solid var(--line);">
+          <span style="font-size: 13.5px; color: var(--ink-faint);">Showing 1–8 of 3,482 subscribers</span>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <button type="button" style="width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-faint); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700;">‹</button>
+            <button type="button" style="width: 34px; height: 34px; border-radius: 9px; border: none; background: var(--ink); color: var(--canvas); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700;">1</button>
+            <button type="button" style="width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700;" style-hover="background: var(--canvas-2);">2</button>
+            <button type="button" style="width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700;" style-hover="background: var(--canvas-2);">3</button>
+            <button type="button" style="width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700;" style-hover="background: var(--canvas-2);">›</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== ADD SUBSCRIBER MODAL ==================== -->
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ onCloseModal }}" style="position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; background: oklch(22% 0.022 58 / 0.5); backdrop-filter: blur(3px);">
+      <div onClick="{{ stop }}" style="width: min(480px, 100%); background: var(--panel); border-radius: 18px; box-shadow: 0 40px 90px oklch(22% 0.022 58 / 0.4); overflow: hidden;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px; border-bottom: 1px solid var(--line);">
+          <div style="display: flex; align-items: center; gap: 12px;"><span aria-hidden="true" style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: oklch(58% 0.130 45 / 0.14); color: var(--terracotta); font-size: 18px;">✉</span><h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.4px;">Add subscriber</h3></div>
+          <button type="button" onClick="{{ onCloseModal }}" style="display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer; font-size: 16px;" style-hover="background: var(--canvas-2);">✕</button>
+        </div>
+        <div style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+            <div style="flex: 1 1 140px;"><label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">First name</label><input type="text" placeholder="Sarah" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 15px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" /></div>
+            <div style="flex: 1 1 140px;"><label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Last name</label><input type="text" placeholder="Whitman" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 15px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" /></div>
+          </div>
+          <div><label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Email</label><input type="email" placeholder="you@email.com" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 15px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" /></div>
+          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" checked style="accent-color: var(--terracotta);" /><span style="font-size: 14px;">Send double opt-in confirmation email</span></label>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; padding: 18px 24px; border-top: 1px solid var(--line); background: var(--canvas-2);">
+          <button type="button" onClick="{{ onCloseModal }}" style="padding: 11px 20px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="background: var(--canvas);">Cancel</button>
+          <button type="button" onClick="{{ onCloseModal }}" style="padding: 11px 22px; border-radius: 10px; border: none; background: var(--terracotta); color: var(--canvas); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="filter: brightness(1.05);">Add subscriber</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 1200}}">
+class Component extends DCLogic {
+  state = { tab: 'All', modalOpen: false, selected: {} };
+
+  componentDidMount() {
+    this._adminAction = () => this.setState({ modalOpen: true });
+    window.addEventListener('bn:admin-action', this._adminAction);
+  }
+  componentWillUnmount() {
+    if (this._adminAction) window.removeEventListener('bn:admin-action', this._adminAction);
+  }
+
+  tabConf = [
+    { label: 'All', key: 'All', count: '3,482' },
+    { label: 'Subscribed', key: 'Subscribed', count: '3,301' },
+    { label: 'Unconfirmed', key: 'Unconfirmed', count: '142' },
+    { label: 'Unsubscribed', key: 'Unsub', count: '39' },
+  ];
+
+  pill(bg, color) {
+    return 'display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.3px; background: ' + bg + '; color: ' + color + ';';
+  }
+  statusPill(k) {
+    const m = {
+      Subscribed: this.pill('oklch(58% 0.095 150 / 0.16)', 'var(--green)'),
+      Unconfirmed: this.pill('oklch(72% 0.140 72 / 0.18)', 'oklch(52% 0.130 60)'),
+      Unsubscribed: this.pill('oklch(56% 0.150 28 / 0.14)', 'var(--red)'),
+    };
+    return m[k] || this.pill('var(--canvas-2)', 'var(--ink-soft)');
+  }
+  tabStyle(a) {
+    return 'display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 9px; border: none; cursor: pointer; font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 13px; background: ' + (a ? 'var(--ink)' : 'transparent') + '; color: ' + (a ? 'var(--canvas)' : 'var(--ink-soft)') + ';';
+  }
+  tabCount(a) {
+    return 'font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 10.5px; padding: 1px 7px; border-radius: 999px; background: ' + (a ? 'oklch(90% 0.012 85 / 0.2)' : 'var(--canvas-2)') + '; color: ' + (a ? 'var(--canvas)' : 'var(--ink-faint)') + ';';
+  }
+
+  renderVals() {
+    const s = this.state;
+
+    const stats = [
+      { label: 'Total subscribers', value: '3,482', icon: '✉', color: 'var(--terracotta)', tint: 'oklch(58% 0.130 45 / 0.14)', delta: '↑ 271', deltaColor: 'var(--green)', sub: 'this month' },
+      { label: 'Open rate', value: '48%', icon: '◔', color: 'var(--olive)', tint: 'oklch(54% 0.082 122 / 0.16)', delta: '↑ 3.1%', deltaColor: 'var(--green)', sub: 'vs last blast' },
+      { label: 'Click rate', value: '12%', icon: '↗', color: 'oklch(52% 0.130 60)', tint: 'oklch(70% 0.132 76 / 0.18)', delta: '↑ 0.8%', deltaColor: 'var(--green)', sub: 'vs last blast' },
+      { label: 'Unsub rate', value: '0.4%', icon: '↘', color: 'var(--amber)', tint: 'oklch(72% 0.140 72 / 0.18)', delta: '↓ 0.1%', deltaColor: 'var(--green)', sub: 'this month' },
+    ];
+
+    const chartRaw = [
+      { label: 'Dec', v: 120 }, { label: 'Jan', v: 165 }, { label: 'Feb', v: 140 },
+      { label: 'Mar', v: 210 }, { label: 'Apr', v: 190 }, { label: 'May', v: 240 },
+      { label: 'Jun', v: 225 }, { label: 'Jul', v: 271 },
+    ];
+    const maxV = Math.max(...chartRaw.map(c => c.v));
+    const chart = chartRaw.map((c, i) => ({
+      label: c.label, value: c.v,
+      h: Math.round((c.v / maxV) * 100) + '%',
+      color: i === chartRaw.length - 1 ? 'var(--terracotta)' : 'oklch(70% 0.132 76 / 0.55)',
+    }));
+
+    const sources = [
+      { name: 'Website footer', pct: '54%', color: 'var(--terracotta)' },
+      { name: 'Show sign-up sheet', pct: '24%', color: 'var(--olive)' },
+      { name: 'Shows page', pct: '15%', color: 'var(--ochre)' },
+      { name: 'Manual / import', pct: '7%', color: 'var(--ink-faint)' },
+    ];
+
+    const tabs = this.tabConf.map(t => {
+      const a = t.key === s.tab;
+      return { ...t, style: this.tabStyle(a), countStyle: this.tabCount(a), onClick: () => this.setState({ tab: t.key }) };
+    });
+
+    const raw = [
+      { id: 'u1', name: 'Sarah Whitman', email: 'sarah.w@email.com', initials: 'SW', status: 'Subscribed', source: 'Website footer', joined: 'Jul 8, 2026', color: 'var(--canvas)', tint: 'var(--terracotta)' },
+      { id: 'u2', name: 'Marcus Lee', email: 'marcus.lee@email.com', initials: 'ML', status: 'Subscribed', source: 'Show sign-up', joined: 'Jul 6, 2026', color: 'var(--canvas)', tint: 'var(--olive)' },
+      { id: 'u3', name: 'Dena Haddad', email: 'dena.h@email.com', initials: 'DH', status: 'Unconfirmed', source: 'Shows page', joined: 'Jul 5, 2026', color: 'var(--canvas)', tint: 'oklch(52% 0.130 60)' },
+      { id: 'u4', name: 'Theo Brandt', email: 'theo.b@email.com', initials: 'TB', status: 'Subscribed', source: 'Website footer', joined: 'Jul 3, 2026', color: 'var(--canvas)', tint: 'var(--green)' },
+      { id: 'u5', name: 'Amira Fadel', email: 'amira.f@email.com', initials: 'AF', status: 'Subscribed', source: 'Show sign-up', joined: 'Jul 1, 2026', color: 'var(--canvas)', tint: 'var(--terracotta)' },
+      { id: 'u6', name: 'Jonah Reyes', email: 'jonah.r@email.com', initials: 'JR', status: 'Unsubscribed', source: 'Website footer', joined: 'Jun 28, 2026', color: 'var(--canvas)', tint: 'var(--ink-faint)' },
+      { id: 'u7', name: 'Priya Nair', email: 'priya.n@email.com', initials: 'PN', status: 'Subscribed', source: 'Manual / import', joined: 'Jun 25, 2026', color: 'var(--canvas)', tint: 'var(--olive)' },
+      { id: 'u8', name: 'Sam Okoro', email: 'sam.o@email.com', initials: 'SO', status: 'Unconfirmed', source: 'Shows page', joined: 'Jun 22, 2026', color: 'var(--canvas)', tint: 'oklch(52% 0.130 60)' },
+    ];
+
+    const statusMap = { Subscribed: 'Subscribed', Unconfirmed: 'Unconfirmed', Unsub: 'Unsubscribed' };
+    let list = raw;
+    if (statusMap[s.tab]) list = raw.filter(u => u.status === statusMap[s.tab]);
+
+    const subscribers = list.map(u => {
+      const checked = !!s.selected[u.id];
+      return {
+        ...u,
+        checked,
+        trStyle: 'border-top: 1px solid var(--line); transition: background 140ms; ' + (checked ? 'background: oklch(58% 0.130 45 / 0.06);' : ''),
+        statusStyle: this.statusPill(u.status),
+        onToggle: () => this.setState(st => ({ selected: { ...st.selected, [u.id]: !st.selected[u.id] } })),
+      };
+    });
+
+    const selectedCount = Object.values(s.selected).filter(Boolean).length;
+    const allChecked = selectedCount === list.length && selectedCount > 0;
+
+    return {
+      stats, chart, sources, tabs, subscribers,
+      hasSelection: selectedCount > 0,
+      selectedCount, allChecked,
+      onClearSel: () => this.setState({ selected: {} }),
+      onToggleAll: () => {
+        const sel = {};
+        if (!allChecked) list.forEach(u => { sel[u.id] = true; });
+        this.setState({ selected: sel });
+      },
+      modalOpen: s.modalOpen,
+      onCloseModal: () => this.setState({ modalOpen: false }),
+      stop: (e) => e.stopPropagation(),
+    };
+  }
+}
+</script>
+</body>
+</html>

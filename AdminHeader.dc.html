@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500&display=swap" rel="stylesheet">
+</helmet>
+<header style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 18px; padding: 14px clamp(18px, 3vw, 34px); background: oklch(94% 0.020 80 / 0.85); backdrop-filter: blur(12px) saturate(1.1); -webkit-backdrop-filter: blur(12px) saturate(1.1); border-bottom: 1px solid var(--line, oklch(24% 0.020 60 / 0.12)); font-family: 'Newsreader', Georgia, serif;">
+  <button type="button" data-admin-burger onClick="{{ onToggleDrawer }}" aria-label="Open menu" style="flex: none; place-items: center; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line, oklch(24% 0.020 60 / 0.12)); background: var(--panel, oklch(97.5% 0.012 74)); color: var(--ink, oklch(24% 0.020 60)); cursor: pointer; font-size: 18px;">☰</button>
+  <div style="min-width: 0; flex: none;">
+    <div style="display: flex; align-items: center; gap: 8px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-faint, oklch(60% 0.020 60));">
+      <span>{{ section }}</span><span style="opacity: 0.5;">/</span><span style="color: var(--terracotta, oklch(58% 0.130 45));">{{ title }}</span>
+    </div>
+    <h1 style="margin: 2px 0 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.6px; line-height: 1; color: var(--ink, oklch(24% 0.020 60));">{{ title }}</h1>
+  </div>
+  <div data-admin-search style="flex: 1 1 auto; max-width: 420px; margin-left: 8px; display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 999px; background: var(--panel, oklch(97.5% 0.012 74)); border: 1px solid var(--line, oklch(24% 0.020 60 / 0.12));">
+    <span aria-hidden="true" style="color: var(--ink-faint, oklch(60% 0.020 60)); font-size: 14px;">⌕</span>
+    <input type="text" placeholder="{{ search }}" style="flex: 1 1 auto; min-width: 0; border: none; background: transparent; outline: none; font-family: 'Newsreader', serif; font-size: 14px; color: var(--ink, oklch(24% 0.020 60));" />
+  </div>
+  <div style="flex: none; display: flex; align-items: center; gap: 10px; margin-left: auto;">
+    <button type="button" aria-label="Notifications" style="position: relative; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line, oklch(24% 0.020 60 / 0.12)); background: var(--panel, oklch(97.5% 0.012 74)); color: var(--ink, oklch(24% 0.020 60)); cursor: pointer; font-size: 17px;" style-hover="background: var(--canvas-2, oklch(89% 0.038 62));">◔<span style="position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--terracotta, oklch(58% 0.130 45)); border: 2px solid var(--panel, oklch(97.5% 0.012 74));"></span></button>
+    <sc-if value="{{ hasAction }}" hint-placeholder-val="{{ false }}">
+      <button type="button" onClick="{{ onAction }}" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px; border: none; cursor: pointer; background: var(--terracotta, oklch(58% 0.130 45)); color: var(--canvas, oklch(93.5% 0.028 68)); font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.4px; text-transform: uppercase; box-shadow: 0 10px 26px oklch(58% 0.130 45 / 0.28); transition: transform 160ms;" style-hover="transform: translateY(-1px);">{{ actionicon }} {{ action }}</button>
+    </sc-if>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 72}, &quot;section&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Content&quot;, &quot;tsType&quot;: &quot;string&quot;}, &quot;title&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Dashboard&quot;, &quot;tsType&quot;: &quot;string&quot;}, &quot;search&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Search…&quot;, &quot;tsType&quot;: &quot;string&quot;}, &quot;action&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;&quot;, &quot;tsType&quot;: &quot;string&quot;}, &quot;actionicon&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;＋&quot;, &quot;tsType&quot;: &quot;string&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const action = this.props.action ?? '';
+    return {
+      section: this.props.section ?? 'Control Panel',
+      title: this.props.title ?? 'Dashboard',
+      search: this.props.search ?? 'Search…',
+      action,
+      actionicon: this.props.actionicon ?? '＋',
+      hasAction: !!action,
+      onToggleDrawer: () => { const el = document.querySelector('[data-admin-shell]'); if (el) el.setAttribute('data-drawer', el.getAttribute('data-drawer') === 'open' ? 'closed' : 'open'); },
+      onAction: () => { try { window.dispatchEvent(new CustomEvent('bn:admin-action')); } catch (_) {} const el = document.querySelector('[data-admin-shell]'); if (el) el.setAttribute('data-drawer', 'closed'); },
+    };
+  }
+}
+</script>
+</body>
+</html>

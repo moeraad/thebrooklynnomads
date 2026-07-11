@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: oklch(93.5% 0.028 68); }
+  ::selection { background: oklch(72% 0.130 75); color: oklch(24% 0.020 60); }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb { background: oklch(24% 0.020 60 / 0.22); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+  *::-webkit-scrollbar-thumb:hover { background: oklch(24% 0.020 60 / 0.38); background-clip: padding-box; }
+  a { color: var(--terracotta); }
+  a:hover { color: var(--espresso); }
+  [data-admin-burger] { display: none; }
+  [data-admin-scrim] { display: none; }
+  @media (max-width: 900px) {
+    [data-admin-shell] { grid-template-columns: 1fr !important; }
+    [data-admin-aside] { position: fixed !important; top: 0; left: 0; height: 100vh; width: 262px; z-index: 130; transform: translateX(-100%); transition: transform 280ms cubic-bezier(.2,.8,.2,1); box-shadow: 0 30px 90px oklch(17% 0.018 55 / 0.55); }
+    [data-admin-shell][data-drawer="open"] [data-admin-aside] { transform: translateX(0); }
+    [data-admin-scrim] { display: block !important; }
+    [data-admin-burger] { display: grid !important; }
+    [data-stack] { grid-template-columns: 1fr !important; }
+    [data-editor-actions] { display: none !important; }
+  }
+</style>
+</helmet>
+<div data-admin-shell data-drawer="closed" style="--canvas: oklch(93.5% 0.028 68); --canvas-2: oklch(89% 0.038 62); --panel: oklch(97.5% 0.012 74); --ink: oklch(24% 0.020 60); --ink-soft: oklch(45% 0.022 60); --ink-faint: oklch(60% 0.020 60); --line: oklch(24% 0.020 60 / 0.12); --olive: oklch(54% 0.082 122); --ochre: oklch(70% 0.132 76); --terracotta: oklch(58% 0.130 45); --accent: oklch(70% 0.132 76); --espresso: oklch(22% 0.022 58); --green: oklch(58% 0.095 150); --amber: oklch(72% 0.140 72); --red: oklch(56% 0.150 28); display: grid; grid-template-columns: 264px 1fr; min-height: 100vh; background: var(--canvas); color: var(--ink); font-family: 'Newsreader', Georgia, serif; font-size: 15px; line-height: 1.5;">
+
+  <!-- ==================== SIDEBAR ==================== -->
+  <dc-import name="AdminSidebar" active="Pages" hint-size="264px,100vh"></dc-import>
+
+  <!-- ==================== MAIN ==================== -->
+  <div style="display: flex; flex-direction: column; min-width: 0;">
+
+    <!-- ============ BESPOKE EDITOR HEADER ============ -->
+    <header style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 16px; padding: 14px clamp(18px, 3vw, 34px); background: oklch(94% 0.020 80 / 0.85); backdrop-filter: blur(12px) saturate(1.1); -webkit-backdrop-filter: blur(12px) saturate(1.1); border-bottom: 1px solid var(--line);">
+      <button type="button" data-admin-burger onClick="{{ onToggleDrawer }}" aria-label="Open menu" style="flex: none; place-items: center; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font-size: 18px;">☰</button>
+      <a href="PagesAdmin.dc.html" aria-label="Back to Pages" style="flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); text-decoration: none; font-size: 18px;" style-hover="background: var(--canvas-2);">←</a>
+      <div style="min-width: 0; flex: 1 1 auto;">
+        <div style="display: flex; align-items: center; gap: 8px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-faint);">
+          <a href="PagesAdmin.dc.html" style="text-decoration: none; color: var(--ink-faint);" style-hover="color: var(--ink);">Pages</a><span style="opacity: 0.5;">/</span><span style="color: var(--terracotta);">{{ page.title }}</span>
+        </div>
+        <h1 style="margin: 2px 0 0; display: flex; align-items: center; gap: 10px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.6px; line-height: 1;">Editing {{ page.title }}<span style="font-family: ui-monospace, monospace; font-weight: 400; font-size: 13px; letter-spacing: 0; color: var(--ink-faint);">{{ page.path }}</span></h1>
+      </div>
+      <div data-editor-actions style="flex: none; display: flex; align-items: center; gap: 10px;">
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12.5px; color: var(--ink-faint);"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{ page.statusDot }};"></span>{{ page.statusLabel }}</span>
+        <a href="{{ page.href }}" target="_blank" style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); text-decoration: none; font-size: 16px;" style-hover="background: var(--canvas-2);" title="Preview live page">↗</a>
+        <a href="PagesAdmin.dc.html" style="padding: 11px 18px; border-radius: 11px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer; text-decoration: none; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="background: var(--canvas-2);">Cancel</a>
+        <button type="button" style="padding: 11px 20px; border-radius: 11px; border: none; background: var(--terracotta); color: var(--canvas); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.3px; box-shadow: 0 10px 26px oklch(58% 0.130 45 / 0.28);" style-hover="filter: brightness(1.05);">Save changes</button>
+      </div>
+    </header>
+
+    <!-- ============ EDITOR BODY ============ -->
+    <main style="flex: 1 1 auto; padding: clamp(20px, 2.6vw, 34px); max-width: 1240px; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px;">
+
+      <!-- page switcher -->
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between;">
+        <div style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line);">
+          <sc-for list="{{ switcher }}" as="w" hint-placeholder-count="4">
+            <button type="button" onClick="{{ w.onClick }}" style="{{ w.style }}"><span aria-hidden="true" style="font-size: 14px;">{{ w.icon }}</span>{{ w.label }}</button>
+          </sc-for>
+        </div>
+        <span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12.5px; color: var(--ink-faint);">Last edited {{ page.edited }} · by Rami S.</span>
+      </div>
+
+      <div data-stack style="display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start;">
+
+        <!-- ===== LEFT: sections ===== -->
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.4px;">Page sections</h2>
+              <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; padding: 2px 9px; border-radius: 999px; background: var(--canvas-2); color: var(--ink-soft);">{{ visibleCount }} of {{ sectionCount }} shown</span>
+            </div>
+            <span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11.5px; color: var(--ink-faint);">Drag ⠿ to reorder</span>
+          </div>
+
+          <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="5">
+            <section style="{{ sec.cardStyle }}">
+              <!-- section header row -->
+              <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px;">
+                <span aria-hidden="true" style="flex: none; color: var(--ink-faint); cursor: grab; font-size: 16px;">⠿</span>
+                <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: {{ sec.tint }}; color: {{ sec.color }}; font-size: 15px;">{{ sec.icon }}</span>
+                <button type="button" onClick="{{ sec.onExpand }}" style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; border: none; background: none; cursor: pointer; text-align: left; padding: 0;">
+                  <span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 15.5px; color: var(--ink); letter-spacing: -0.2px;">{{ sec.name }}</span>
+                  <span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11.5px; color: var(--ink-faint);">{{ sec.summary }}</span>
+                </button>
+                <button type="button" onClick="{{ sec.onToggle }}" role="switch" aria-checked="{{ sec.aria }}" aria-label="Show section" style="flex: none; position: relative; width: 44px; height: 25px; border-radius: 999px; border: none; cursor: pointer; background: {{ sec.trackBg }}; transition: background 200ms;"><span style="position: absolute; top: 3px; left: {{ sec.knobLeft }}; width: 19px; height: 19px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px oklch(22% 0.022 58 / 0.35); transition: left 200ms cubic-bezier(0.16,1,0.3,1);"></span></button>
+                <button type="button" onClick="{{ sec.onExpand }}" aria-label="Expand" style="flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer; font-size: 12px; transform: {{ sec.chevron }}; transition: transform 200ms;" style-hover="background: var(--canvas-2);">▾</button>
+              </div>
+
+              <!-- expanded editor -->
+              <sc-if value="{{ sec.isOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="padding: 4px 16px 18px 62px; display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--line);">
+
+                  <sc-if value="{{ sec.hasHeadline }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top: 14px;">
+                      <label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11.5px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Headline</label>
+                      <input type="text" value="{{ sec.headline }}" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 16px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" />
+                    </div>
+                  </sc-if>
+
+                  <sc-if value="{{ sec.hasBody }}" hint-placeholder-val="{{ false }}">
+                    <div>
+                      <label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11.5px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Body text</label>
+                      <textarea rows="3" value="{{ sec.body }}" placeholder="Copy shown in this section…" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 15px; line-height: 1.5; color: var(--ink); outline: none; resize: vertical;" style-focus="border-color: var(--terracotta);"></textarea>
+                    </div>
+                  </sc-if>
+
+                  <sc-if value="{{ sec.hasImage }}" hint-placeholder-val="{{ false }}">
+                    <div>
+                      <label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11.5px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">{{ sec.imageLabel }}</label>
+                      <div style="display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 11px; border: 1.5px dashed oklch(24% 0.020 60 / 0.25); background: var(--canvas);" style-hover="border-color: var(--terracotta);">
+                        <div style="flex: none; width: 84px; height: 60px; border-radius: 9px; background: repeating-linear-gradient(135deg, {{ sec.tint }} 0 10px, var(--canvas-2) 10px 20px);"></div>
+                        <div style="flex: 1 1 auto; min-width: 0;">
+                          <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; color: var(--ink);">Drop or click to replace</div>
+                          <div style="font-family: ui-monospace, monospace; font-size: 11px; color: var(--ink-faint);">JPG / PNG · 1600px wide+</div>
+                        </div>
+                        <button type="button" style="flex: none; padding: 8px 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px;" style-hover="background: var(--canvas-2);">Upload</button>
+                      </div>
+                    </div>
+                  </sc-if>
+
+                  <sc-if value="{{ sec.hasCta }}" hint-placeholder-val="{{ false }}">
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                      <div style="flex: 1 1 160px;">
+                        <label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11.5px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Button label</label>
+                        <input type="text" value="{{ sec.ctaLabel }}" style="width: 100%; box-sizing: border-box; padding: 10px 13px; border-radius: 9px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 14px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" />
+                      </div>
+                      <div style="flex: 1 1 160px;">
+                        <label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11.5px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Links to</label>
+                        <input type="text" value="{{ sec.ctaLink }}" style="width: 100%; box-sizing: border-box; padding: 10px 13px; border-radius: 9px; border: 1px solid var(--line); background: var(--canvas); font-family: ui-monospace, monospace; font-size: 13px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" />
+                      </div>
+                    </div>
+                  </sc-if>
+
+                  <!-- EPK downloads manager -->
+                  <sc-if value="{{ sec.isDownloads }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px;">
+                      <div style="display: grid; grid-template-columns: 1fr 1.3fr 90px 40px; gap: 10px; padding: 0 2px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--ink-faint);">
+                        <span>Label</span><span>File</span><span>Size</span><span></span>
+                      </div>
+                      <sc-for list="{{ downloads }}" as="d" hint-placeholder-count="3">
+                        <div style="display: grid; grid-template-columns: 1fr 1.3fr 90px 40px; gap: 10px; align-items: center;">
+                          <input type="text" value="{{ d.label }}" placeholder="Press photo (hi-res)" style="min-width: 0; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 14px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" />
+                          <div style="display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--canvas);">
+                            <span aria-hidden="true" style="flex: none; color: {{ d.color }}; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 10px; padding: 2px 6px; border-radius: 5px; background: {{ d.tint }};">{{ d.ext }}</span>
+                            <span style="flex: 1 1 auto; min-width: 0; font-family: ui-monospace, monospace; font-size: 12px; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ d.file }}</span>
+                          </div>
+                          <input type="text" value="{{ d.size }}" placeholder="2.4 MB" style="min-width: 0; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--canvas); font-family: ui-monospace, monospace; font-size: 12px; color: var(--ink-soft); outline: none; text-align: center;" style-focus="border-color: var(--terracotta);" />
+                          <button type="button" onClick="{{ d.onRemove }}" aria-label="Remove file" style="display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-faint); cursor: pointer; font-size: 14px;" style-hover="background: oklch(56% 0.150 28 / 0.10); color: var(--red); border-color: oklch(56% 0.150 28 / 0.3);">✕</button>
+                        </div>
+                      </sc-for>
+                      <button type="button" onClick="{{ onAddDownload }}" style="align-self: flex-start; margin-top: 2px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1.5px dashed oklch(24% 0.020 60 / 0.25); background: transparent; color: var(--ink-soft); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="border-color: var(--terracotta); color: var(--terracotta);"><span style="font-size: 16px; line-height: 1;">⬆</span>Add downloadable file</button>
+                    </div>
+                  </sc-if>
+
+                </div>
+              </sc-if>
+            </section>
+          </sc-for>
+
+          <button type="button" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px; border-radius: 12px; border: 1.5px dashed oklch(24% 0.020 60 / 0.25); background: transparent; color: var(--ink-soft); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13.5px;" style-hover="border-color: var(--terracotta); color: var(--terracotta);"><span style="font-size: 17px; line-height: 1;">＋</span>Add a section</button>
+        </div>
+
+        <!-- ===== RIGHT: hero, SEO, slug, publish ===== -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+
+          <!-- hero image -->
+          <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06);">
+            <div style="padding: 16px 20px; border-bottom: 1px solid var(--line); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 15px;">Hero image</div>
+            <div style="padding: 18px 20px;">
+              <div style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; aspect-ratio: 16 / 9; border-radius: 12px; border: 2px dashed oklch(24% 0.020 60 / 0.22); background: repeating-linear-gradient(135deg, {{ page.tint }} 0 12px, var(--canvas) 12px 24px); color: var(--ink-faint); cursor: pointer; overflow: hidden;" style-hover="border-color: var(--terracotta);">
+                <span style="font-size: 26px;">⤒</span>
+                <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; color: var(--ink-soft);">Replace hero image</span>
+                <span style="font-family: ui-monospace, monospace; font-size: 11px;">2400×1350 recommended</span>
+              </div>
+              <div style="margin-top: 12px;">
+                <label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11.5px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Alt text</label>
+                <input type="text" value="{{ page.heroAlt }}" style="width: 100%; box-sizing: border-box; padding: 10px 13px; border-radius: 9px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 14px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" />
+              </div>
+            </div>
+          </section>
+
+          <!-- SEO -->
+          <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06);">
+            <div style="padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+              <span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 15px;">Search &amp; social</span>
+              <span style="{{ seoBadgeStyle }}">{{ seoBadge }}</span>
+            </div>
+            <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 16px;">
+              <div>
+                <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px;">
+                  <label style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11.5px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">SEO title</label>
+                  <span style="{{ titleCountStyle }}">{{ titleCount }} / 60</span>
+                </div>
+                <input type="text" value="{{ seoTitle }}" onInput="{{ onTitleInput }}" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 15px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" />
+              </div>
+              <div>
+                <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px;">
+                  <label style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11.5px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Meta description</label>
+                  <span style="{{ descCountStyle }}">{{ descCount }} / 160</span>
+                </div>
+                <textarea rows="3" value="{{ seoDesc }}" onInput="{{ onDescInput }}" placeholder="One or two sentences shown under the title in search results…" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 14px; line-height: 1.5; color: var(--ink); outline: none; resize: vertical;" style-focus="border-color: var(--terracotta);"></textarea>
+              </div>
+
+              <!-- social preview card -->
+              <div>
+                <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 8px;">Social preview</div>
+                <div style="border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--canvas);">
+                  <div style="height: 92px; background: repeating-linear-gradient(135deg, {{ page.accent }} 0 14px, {{ page.accent2 }} 14px 28px); position: relative;">
+                    <span aria-hidden="true" style="position: absolute; left: 12px; bottom: 10px; font-size: 22px; opacity: 0.9; filter: drop-shadow(0 2px 5px oklch(17% 0.018 55 / 0.5));">{{ page.icon }}</span>
+                  </div>
+                  <div style="padding: 11px 13px 13px;">
+                    <div style="font-family: ui-monospace, monospace; font-size: 11px; color: var(--ink-faint); text-transform: lowercase;">brooklynnomads.com{{ page.path }}</div>
+                    <div style="margin-top: 3px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; color: var(--ink); line-height: 1.25;">{{ socialTitle }}</div>
+                    <div style="margin-top: 3px; font-size: 13px; color: var(--ink-soft); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">{{ socialDesc }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- URL slug -->
+          <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06);">
+            <div style="padding: 16px 20px; border-bottom: 1px solid var(--line); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 15px;">URL slug</div>
+            <div style="padding: 18px 20px;">
+              <div style="display: flex; align-items: center; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); overflow: hidden;">
+                <span style="padding: 11px 2px 11px 14px; font-family: ui-monospace, monospace; font-size: 13px; color: var(--ink-faint);">/</span>
+                <input type="text" value="{{ page.slug }}" style="flex: 1 1 auto; min-width: 0; padding: 11px 14px 11px 2px; border: none; background: transparent; font-family: ui-monospace, monospace; font-size: 13px; color: var(--ink); outline: none;" />
+              </div>
+              <div style="margin-top: 7px; font-family: 'Baloo 2', sans-serif; font-size: 11.5px; color: var(--ink-faint);">Changing the slug will break existing links unless a redirect is added.</div>
+            </div>
+          </section>
+
+          <!-- publish -->
+          <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06);">
+            <div style="padding: 16px 20px; border-bottom: 1px solid var(--line); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 15px;">Publish status</div>
+            <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;">
+              <div style="display: flex; gap: 8px;">
+                <sc-for list="{{ statusOptions }}" as="o" hint-placeholder-count="3">
+                  <button type="button" onClick="{{ o.onClick }}" style="{{ o.style }}">{{ o.label }}</button>
+                </sc-for>
+              </div>
+              <div>
+                <label style="display: block; margin-bottom: 7px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11.5px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Visible in navigation</label>
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="checkbox" checked style="accent-color: var(--terracotta); width: 16px; height: 16px;" /><span style="font-size: 14px; color: var(--ink-soft);">Show a link to this page in the header menu</span></label>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--canvas-2);">
+                <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: {{ page.statusDot }}; color: #fff; font-weight: 800; font-size: 13px;">{{ page.statusGlyph }}</span>
+                <div style="min-width: 0;"><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;">{{ page.statusLabel }}</div><div style="font-size: 12px; color: var(--ink-faint);">Last edited {{ page.edited }}</div></div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 1200}}">
+class Component extends DCLogic {
+  state = {
+    drawerOpen: false,
+    pageKey: 'home',
+    expanded: 0,
+    hidden: {},
+    status: null,
+    seoTitle: null,
+    seoDesc: null,
+    downloads: null,
+  };
+
+  componentDidMount() {
+    try {
+      const p = new URLSearchParams(window.location.search).get('page');
+      if (p && this.pages[p]) this.setState({ pageKey: p });
+    } catch (_) {}
+  }
+
+  defaultDownloads = [
+    { label: 'Press photo — Rooftop (hi-res)', file: 'bn-rooftop-2400.jpg', size: '4.8 MB', ext: 'JPG' },
+    { label: 'Logo pack (light + dark)', file: 'brooklyn-nomads-logos.zip', size: '1.2 MB', ext: 'ZIP' },
+    { label: 'Tech rider & stage plot', file: 'bn-tech-rider-2026.pdf', size: '820 KB', ext: 'PDF' },
+    { label: 'One-sheet bio', file: 'bn-one-sheet.pdf', size: '410 KB', ext: 'PDF' },
+  ];
+
+  pages = {
+    home: {
+      title: 'Home', path: '/', href: 'Home.dc.html', slug: '', icon: '⌂', edited: '2h ago',
+      status: 'Published', seo: true,
+      seoTitle: 'The Brooklyn Nomads — Arab-rooted music from Brooklyn',
+      seoDesc: 'Music rooted in Arab traditions, shaped by Brooklyn. Live shows, records and installations since 2014.',
+      heroAlt: 'The Brooklyn Nomads performing on a rooftop at dusk',
+      accent: 'oklch(58% 0.130 45)', accent2: 'oklch(54% 0.128 44)', tint: 'oklch(58% 0.130 45 / 0.16)',
+      sections: [
+        { name: 'Hero', icon: '✦', fields: ['headline', 'body', 'image', 'cta'], headline: 'The Brooklyn Nomads', body: 'Oud, strings and rhythm — music rooted in Arab traditions, shaped by the streets of Brooklyn.', cta: 'Listen now / #watch' },
+        { name: 'Next Up', icon: '♪', fields: ['headline', 'body', 'cta'], headline: 'Next up on stage', body: 'The two nearest shows, pulled live from Shows & Events.', cta: 'All shows / /shows' },
+        { name: 'Featured Projects', icon: '◈', fields: ['headline', 'body', 'cta'], headline: 'Worlds we\u2019ve built', body: 'A curated set of albums and installations shown as large cards.', cta: 'See all projects / /projects' },
+        { name: 'Watch & Listen', icon: '▶', fields: ['headline', 'body', 'image'], headline: 'Watch & listen', body: 'A featured video with the latest sessions and releases below.' },
+        { name: 'Since 2014', icon: '◔', fields: ['headline', 'body'], headline: 'Since 2014', body: 'A short band of stats — years together, shows played, cities visited.' },
+        { name: 'Book Us', icon: '◇', fields: ['headline', 'body', 'image', 'cta'], headline: 'Bring us to your stage', body: 'Festivals, halls, private events and cultural programs.', cta: 'Start a booking / /contact' },
+        { name: 'Newsletter', icon: '✉', fields: ['headline', 'body', 'cta'], headline: 'Stay close to the music', body: 'New records, shows and stories — no more than once a month.', cta: 'Subscribe / #subscribe' },
+      ],
+    },
+    about: {
+      title: 'About', path: '/about', href: 'About.dc.html', slug: 'about', icon: '❋', edited: '5 days ago',
+      status: 'Published', seo: true,
+      seoTitle: 'About The Brooklyn Nomads',
+      seoDesc: 'The story of The Brooklyn Nomads — a collective of musicians reimagining Arab musical traditions in New York since 2014.',
+      heroAlt: 'The full ensemble in the studio',
+      accent: 'oklch(54% 0.082 122)', accent2: 'oklch(50% 0.080 122)', tint: 'oklch(54% 0.082 122 / 0.16)',
+      sections: [
+        { name: 'Intro', icon: '✦', fields: ['headline', 'body', 'image'], headline: 'Our story', body: 'A short editorial opening that sets the tone for the page.' },
+        { name: 'The Band', icon: '☺', fields: ['headline', 'body'], headline: 'The people', body: 'Member cards pulled from the Team section, with roles and instruments.' },
+        { name: 'Timeline', icon: '◔', fields: ['headline', 'body'], headline: 'A decade on the road', body: 'Milestones from 2014 to today, shown as a vertical timeline.' },
+        { name: 'Values', icon: '❋', fields: ['headline', 'body'], headline: 'What we hold onto', body: 'Three or four short statements about the band\u2019s approach.' },
+        { name: 'Press', icon: '❝', fields: ['headline', 'body', 'cta'], headline: 'In the press', body: 'Selected quotes and links to coverage.', cta: 'Download EPK / /epk' },
+      ],
+    },
+    epk: {
+      title: 'EPK', path: '/epk', href: 'EPK.dc.html', slug: 'epk', icon: '◲', edited: '3 weeks ago',
+      status: 'Draft', seo: false,
+      seoTitle: '',
+      seoDesc: '',
+      heroAlt: 'Press portrait of the ensemble',
+      accent: 'oklch(70% 0.132 76)', accent2: 'oklch(66% 0.128 74)', tint: 'oklch(70% 0.132 76 / 0.20)',
+      sections: [
+        { name: 'Short Bio', icon: '✦', fields: ['headline', 'body'], headline: 'Short bio (50 words)', body: 'A tight paragraph presenters can drop straight into a program.' },
+        { name: 'Long Bio', icon: '❝', fields: ['headline', 'body'], headline: 'Full biography', body: 'The complete band biography for features and grant applications.' },
+        { name: 'Tech Rider', icon: '⚙', fields: ['headline', 'body'], headline: 'Technical rider', body: 'Input list, monitoring and backline requirements.' },
+        { name: 'Stage Plot', icon: '▦', fields: ['headline', 'body', 'image'], headline: 'Stage plot', body: 'A labelled diagram of on-stage positions.', imageLabel: 'Stage plot diagram' },
+        { name: 'Photos', icon: '⬚', fields: ['headline', 'body', 'image'], headline: 'Press photos', body: 'Approved hi-res images, credited to the photographer.', imageLabel: 'Press photo grid' },
+        { name: 'Downloads', icon: '⬇', fields: ['downloads'] },
+      ],
+    },
+    contact: {
+      title: 'Contact', path: '/contact', href: 'Contact.dc.html', slug: 'contact', icon: '✉', edited: '1 week ago',
+      status: 'Published', seo: true,
+      seoTitle: 'Contact & booking — The Brooklyn Nomads',
+      seoDesc: 'Book The Brooklyn Nomads for your venue, festival or private event. Get in touch about performances and collaborations.',
+      heroAlt: 'The band loading in at a venue',
+      accent: 'oklch(50% 0.110 320)', accent2: 'oklch(46% 0.105 320)', tint: 'oklch(50% 0.110 320 / 0.16)',
+      sections: [
+        { name: 'Intro', icon: '✦', fields: ['headline', 'body'], headline: 'Get in touch', body: 'A warm opening inviting bookings and messages.' },
+        { name: 'Booking Form', icon: '◇', fields: ['headline', 'body', 'cta'], headline: 'Tell us about your event', body: 'The fields shown in the booking request form.', cta: 'Send request / #submit' },
+        { name: 'Details & Map', icon: '◈', fields: ['headline', 'body'], headline: 'Where to find us', body: 'Management contact, email and a map of the home base.' },
+      ],
+    },
+  };
+
+  pageOrder = ['home', 'about', 'epk', 'contact'];
+
+  iconTint(i) {
+    const tints = [
+      ['oklch(58% 0.130 45 / 0.14)', 'var(--terracotta)'],
+      ['oklch(54% 0.082 122 / 0.16)', 'var(--olive)'],
+      ['oklch(70% 0.132 76 / 0.20)', 'oklch(50% 0.10 74)'],
+      ['oklch(50% 0.110 320 / 0.14)', 'oklch(50% 0.110 320)'],
+    ];
+    return tints[i % tints.length];
+  }
+
+  fileMeta(ext) {
+    const m = {
+      PDF: ['oklch(56% 0.150 28 / 0.16)', 'var(--red)'],
+      JPG: ['oklch(54% 0.082 122 / 0.18)', 'var(--olive)'],
+      PNG: ['oklch(54% 0.082 122 / 0.18)', 'var(--olive)'],
+      ZIP: ['oklch(70% 0.132 76 / 0.22)', 'oklch(48% 0.10 74)'],
+    };
+    return m[ext] || ['var(--canvas-2)', 'var(--ink-soft)'];
+  }
+
+  renderVals() {
+    const s = this.state;
+    const key = s.pageKey;
+    const p = this.pages[key];
+
+    // switcher
+    const switcher = this.pageOrder.map(k => {
+      const pg = this.pages[k];
+      const on = k === key;
+      return {
+        label: pg.title, icon: pg.icon,
+        style: 'display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 9px; border: none; cursor: pointer; font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 13px; transition: all 140ms; background: ' + (on ? 'var(--ink)' : 'transparent') + '; color: ' + (on ? 'var(--canvas)' : 'var(--ink-soft)') + ';',
+        onClick: () => {
+          try { const u = new URL(window.location.href); u.searchParams.set('page', k); window.history.replaceState({}, '', u); } catch (_) {}
+          this.setState({ pageKey: k, expanded: 0, hidden: {}, status: null, seoTitle: null, seoDesc: null, downloads: null });
+        },
+      };
+    });
+
+    // status
+    const status = s.status || p.status;
+    const statusMap = {
+      Published: { dot: 'var(--green)', label: 'Published · live', glyph: '✓' },
+      Draft: { dot: 'var(--amber)', label: 'Draft · not live', glyph: '✎' },
+      Scheduled: { dot: 'var(--ochre)', label: 'Scheduled', glyph: '◷' },
+    };
+    const sm = statusMap[status] || statusMap.Draft;
+
+    const statusOptions = ['Draft', 'Scheduled', 'Published'].map(label => {
+      const on = label === status;
+      return {
+        label,
+        style: 'flex: 1 1 0; padding: 9px 6px; border-radius: 9px; cursor: pointer; font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 12.5px; transition: all 140ms; ' + (on ? 'border: 1.5px solid var(--terracotta); background: oklch(58% 0.130 45 / 0.10); color: var(--terracotta);' : 'border: 1.5px solid var(--line); background: var(--canvas); color: var(--ink-soft);'),
+        onClick: () => this.setState({ status: label }),
+      };
+    });
+
+    // sections
+    let visible = 0;
+    const sections = p.sections.map((sec, i) => {
+      const on = s.hidden[sec.name] !== true;
+      if (on) visible++;
+      const isOpen = s.expanded === i;
+      const [tint, color] = this.iconTint(i);
+      const fields = sec.fields || [];
+      const isDownloads = fields.indexOf('downloads') >= 0;
+      const summary = isDownloads
+        ? (this.effectiveDownloads().length + ' files')
+        : fields.filter(f => f !== 'downloads').map(f => ({ headline: 'Headline', body: 'Body', image: 'Image', cta: 'Button' }[f])).join(' · ');
+      const ctaParts = (sec.cta || ' / ').split('/');
+      return {
+        name: sec.name, icon: sec.icon, tint, color, summary,
+        isOpen,
+        cardStyle: 'border-radius: 14px; background: var(--panel); border: 1px solid ' + (isOpen ? 'oklch(58% 0.130 45 / 0.4)' : 'var(--line)') + '; box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); overflow: hidden; opacity: ' + (on ? '1' : '0.6') + '; transition: border-color 160ms, opacity 160ms;',
+        aria: on ? 'true' : 'false',
+        trackBg: on ? 'var(--terracotta)' : 'oklch(24% 0.020 60 / 0.2)',
+        knobLeft: on ? '22px' : '3px',
+        chevron: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+        onToggle: () => this.setState(st => ({ hidden: { ...st.hidden, [sec.name]: st.hidden[sec.name] !== true } })),
+        onExpand: () => this.setState(st => ({ expanded: st.expanded === i ? -1 : i })),
+        hasHeadline: fields.indexOf('headline') >= 0,
+        hasBody: fields.indexOf('body') >= 0,
+        hasImage: fields.indexOf('image') >= 0,
+        hasCta: fields.indexOf('cta') >= 0,
+        isDownloads,
+        headline: sec.headline || '',
+        body: sec.body || '',
+        imageLabel: sec.imageLabel || 'Section image',
+        ctaLabel: (ctaParts[0] || '').trim(),
+        ctaLink: (ctaParts[1] || '').trim(),
+      };
+    });
+
+    // downloads
+    const downloads = this.effectiveDownloads().map((d, i) => {
+      const [tint, color] = this.fileMeta(d.ext);
+      return {
+        ...d, tint, color,
+        onRemove: () => this.setState(st => ({ downloads: this.effectiveDownloads().filter((_, j) => j !== i) })),
+      };
+    });
+
+    // SEO
+    const seoTitle = s.seoTitle != null ? s.seoTitle : p.seoTitle;
+    const seoDesc = s.seoDesc != null ? s.seoDesc : p.seoDesc;
+    const titleLen = seoTitle.length;
+    const descLen = seoDesc.length;
+    const countStyle = (len, max) => 'font-family: ui-monospace, monospace; font-size: 11px; color: ' + (len > max ? 'var(--red)' : (len > max * 0.9 ? 'oklch(52% 0.130 60)' : 'var(--ink-faint)')) + ';';
+    const seoComplete = titleLen > 0 && descLen > 0;
+
+    return {
+      drawerState: s.drawerOpen ? 'open' : 'closed',
+      onToggleDrawer: () => { const el = document.querySelector('[data-admin-shell]'); if (el) el.setAttribute('data-drawer', el.getAttribute('data-drawer') === 'open' ? 'closed' : 'open'); },
+      onCloseDrawer: () => { const el = document.querySelector('[data-admin-shell]'); if (el) el.setAttribute('data-drawer', 'closed'); },
+      switcher,
+      page: {
+        title: p.title, path: p.path, href: p.href, slug: p.slug, icon: p.icon, edited: p.edited,
+        accent: p.accent, accent2: p.accent2, tint: p.tint, heroAlt: p.heroAlt,
+        statusDot: sm.dot, statusLabel: sm.label, statusGlyph: sm.glyph,
+      },
+      sectionCount: p.sections.length,
+      visibleCount: visible,
+      sections,
+      downloads,
+      onAddDownload: () => this.setState(st => ({ downloads: [...this.effectiveDownloads(), { label: '', file: 'new-file.pdf', size: '', ext: 'PDF' }] })),
+      seoTitle, seoDesc,
+      titleCount: titleLen, descCount: descLen,
+      titleCountStyle: countStyle(titleLen, 60),
+      descCountStyle: countStyle(descLen, 160),
+      onTitleInput: (e) => this.setState({ seoTitle: e.target.value }),
+      onDescInput: (e) => this.setState({ seoDesc: e.target.value }),
+      seoBadge: seoComplete ? '✓ Complete' : '! Incomplete',
+      seoBadgeStyle: 'display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.3px; ' + (seoComplete ? 'background: oklch(58% 0.095 150 / 0.16); color: var(--green);' : 'background: oklch(72% 0.140 72 / 0.18); color: oklch(52% 0.130 60);'),
+      socialTitle: seoTitle || (p.title + ' — The Brooklyn Nomads'),
+      socialDesc: seoDesc || 'Add a meta description to control how this page appears when shared.',
+      statusOptions,
+    };
+  }
+
+  effectiveDownloads() {
+    if (this.state.downloads != null) return this.state.downloads;
+    if (this.state.pageKey === 'epk') return this.defaultDownloads;
+    return [];
+  }
+}
+</script>
+</body>
+</html>

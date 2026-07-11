@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: oklch(93.5% 0.028 68); }
+  ::selection { background: oklch(72% 0.130 75); color: oklch(24% 0.020 60); }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb { background: oklch(24% 0.020 60 / 0.22); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+  *::-webkit-scrollbar-thumb:hover { background: oklch(24% 0.020 60 / 0.38); background-clip: padding-box; }
+  a { color: var(--terracotta); }
+  a:hover { color: var(--espresso); }
+  [data-admin-burger] { display: none; }
+  [data-admin-scrim] { display: none; }
+  @media (max-width: 900px) {
+    [data-admin-shell] { grid-template-columns: 1fr !important; }
+    [data-admin-aside] { position: fixed !important; top: 0; left: 0; height: 100vh; width: 262px; z-index: 130; transform: translateX(-100%); transition: transform 280ms cubic-bezier(.2,.8,.2,1); box-shadow: 0 30px 90px oklch(17% 0.018 55 / 0.55); }
+    [data-admin-shell][data-drawer="open"] [data-admin-aside] { transform: translateX(0); }
+    [data-admin-scrim] { display: block !important; }
+    [data-admin-burger] { display: grid !important; }
+    [data-admin-search] { display: none !important; }
+    [data-stack] { grid-template-columns: 1fr !important; }
+  }
+</style>
+</helmet>
+<div data-admin-shell data-drawer="closed" style="--canvas: oklch(93.5% 0.028 68); --canvas-2: oklch(89% 0.038 62); --panel: oklch(97.5% 0.012 74); --ink: oklch(24% 0.020 60); --ink-soft: oklch(45% 0.022 60); --ink-faint: oklch(60% 0.020 60); --line: oklch(24% 0.020 60 / 0.12); --olive: oklch(54% 0.082 122); --ochre: oklch(70% 0.132 76); --terracotta: oklch(58% 0.130 45); --accent: oklch(70% 0.132 76); --espresso: oklch(22% 0.022 58); --green: oklch(58% 0.095 150); --amber: oklch(72% 0.140 72); --red: oklch(56% 0.150 28); display: grid; grid-template-columns: 264px 1fr; min-height: 100vh; background: var(--canvas); color: var(--ink); font-family: 'Newsreader', Georgia, serif; font-size: 15px; line-height: 1.5;">
+
+  <!-- ==================== SIDEBAR ==================== -->
+  <dc-import name="AdminSidebar" active="Pages" hint-size="264px,100vh"></dc-import>
+
+  <!-- ==================== MAIN ==================== -->
+  <div style="display: flex; flex-direction: column; min-width: 0;">
+    <!-- header -->
+    <dc-import name="AdminHeader" section="Content" title="Pages" search="Search pages…" hint-size="100%,72px"></dc-import>
+
+    <!-- ============ CONTENT ============ -->
+    <main style="flex: 1 1 auto; padding: clamp(20px, 2.6vw, 34px); display: flex; flex-direction: column; gap: 22px; max-width: 1400px; width: 100%; box-sizing: border-box;">
+
+      <!-- explainer -->
+      <div style="display: flex; align-items: flex-start; gap: 14px; padding: 16px 18px; border-radius: 12px; background: oklch(70% 0.132 76 / 0.12); border: 1px solid oklch(70% 0.132 76 / 0.35);">
+        <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--ochre); color: var(--espresso); font-weight: 800;">❏</span>
+        <div style="min-width: 0;">
+          <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px;">These are your site's standalone pages</div>
+          <div style="font-size: 14px; color: var(--ink-soft); margin-top: 2px; line-height: 1.45;">Unlike Shows, Projects or Merch (which are lists of items), each page here is a single editorial layout. Edit its sections, hero, copy and SEO — or toggle whole sections on and off.</div>
+        </div>
+      </div>
+
+      <!-- pages grid -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 18px;">
+        <sc-for list="{{ pages }}" as="p" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06);">
+            <!-- mini preview -->
+            <div style="position: relative; height: 120px; background: repeating-linear-gradient(135deg, {{ p.accent }} 0 16px, {{ p.accent2 }} 16px 32px); overflow: hidden;">
+              <div style="position: absolute; inset: 0; background: linear-gradient(to top, oklch(17% 0.018 55 / 0.5), transparent 60%);"></div>
+              <span style="position: absolute; top: 12px; left: 12px; {{ p.statusStyle }}">{{ p.status }}</span>
+              <span aria-hidden="true" style="position: absolute; left: 14px; bottom: 12px; font-size: 30px; opacity: 0.85; filter: drop-shadow(0 2px 6px oklch(17% 0.018 55 / 0.5));">{{ p.icon }}</span>
+              <span style="position: absolute; right: 12px; bottom: 12px; font-family: ui-monospace, monospace; font-size: 11px; color: oklch(96% 0.02 80 / 0.85);">{{ p.path }}</span>
+            </div>
+            <div style="display: flex; flex-direction: column; flex: 1; padding: 16px 18px;">
+              <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px;">
+                <h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.3px;">{{ p.title }}</h3>
+                <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; color: var(--ink-faint);">{{ p.sections }} sections</span>
+              </div>
+              <p style="margin: 6px 0 14px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.4;">{{ p.desc }}</p>
+              <!-- meta chips -->
+              <div style="display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px;">
+                <span style="{{ p.seoStyle }}">{{ p.seoLabel }}</span>
+                <span style="display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11px; color: var(--ink-soft); background: var(--canvas-2);">Edited {{ p.edited }}</span>
+              </div>
+              <div style="margin-top: auto; display: flex; gap: 8px;">
+                <button type="button" onClick="{{ p.onEdit }}" style="flex: 1 1 auto; text-align: center; padding: 10px; border-radius: 10px; border: none; background: var(--ink); color: var(--canvas); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="background: var(--espresso);">Edit page</button>
+                <a href="{{ p.href }}" style="flex: none; display: grid; place-items: center; width: 42px; padding: 10px 0; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); text-decoration: none;" style-hover="background: var(--canvas-2);" title="View live">↗</a>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- global bits -->
+      <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); overflow: hidden;">
+        <div style="padding: 18px 20px; border-bottom: 1px solid var(--line); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 16px;">Shared across every page</div>
+        <sc-for list="{{ globals }}" as="g" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 14px; padding: 15px 20px; border-bottom: 1px solid var(--line);">
+            <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: {{ g.tint }}; color: {{ g.color }}; font-size: 16px;">{{ g.icon }}</span>
+            <div style="flex: 1 1 auto; min-width: 0;"><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14.5px;">{{ g.title }}</div><div style="font-size: 13px; color: var(--ink-faint);">{{ g.desc }}</div></div>
+            <button type="button" style="flex: none; padding: 8px 16px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12.5px;" style-hover="background: var(--canvas-2);">Edit</button>
+          </div>
+        </sc-for>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== PAGE EDITOR DRAWER ==================== -->
+  <sc-if value="{{ editorOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ onCloseEditor }}" style="position: fixed; inset: 0; z-index: 200; display: flex; justify-content: flex-end; background: oklch(22% 0.022 58 / 0.5); backdrop-filter: blur(3px);">
+      <div onClick="{{ stop }}" style="width: min(560px, 100%); height: 100%; overflow-y: auto; background: var(--panel); box-shadow: -30px 0 90px oklch(22% 0.022 58 / 0.4); display: flex; flex-direction: column;">
+        <div style="position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--line); background: var(--panel);">
+          <div style="min-width: 0;">
+            <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-faint);">Editing page</div>
+            <h3 style="margin: 2px 0 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.4px;">{{ editing.title }}</h3>
+          </div>
+          <button type="button" onClick="{{ onCloseEditor }}" style="flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer; font-size: 16px;" style-hover="background: var(--canvas-2);">✕</button>
+        </div>
+        <div style="flex: 1 1 auto; padding: 22px; display: flex; flex-direction: column; gap: 22px;">
+          <!-- SEO -->
+          <div>
+            <div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 14px; margin-bottom: 12px;">Hero &amp; SEO</div>
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div><label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Headline</label><input type="text" value="{{ editing.headline }}" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 15px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" /></div>
+              <div><label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">SEO description</label><textarea rows="2" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 14px; line-height: 1.4; color: var(--ink); outline: none; resize: vertical;" style-focus="border-color: var(--terracotta);">{{ editing.seo }}</textarea></div>
+            </div>
+          </div>
+          <!-- sections list -->
+          <div>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+              <div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 14px;">Sections</div>
+              <span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11.5px; color: var(--ink-faint);">Drag to reorder · toggle to show/hide</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <sc-for list="{{ editing.sectionList }}" as="sec" hint-placeholder-count="4">
+                <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 11px; border: 1px solid var(--line); background: var(--canvas);">
+                  <span aria-hidden="true" style="flex: none; color: var(--ink-faint); cursor: grab; font-size: 15px;">⠿</span>
+                  <span style="flex: 1 1 auto; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px;">{{ sec.name }}</span>
+                  <button type="button" onClick="{{ sec.onToggle }}" role="switch" aria-checked="{{ sec.aria }}" style="flex: none; position: relative; width: 44px; height: 25px; border-radius: 999px; border: none; cursor: pointer; background: {{ sec.trackBg }}; transition: background 200ms;"><span style="position: absolute; top: 3px; left: {{ sec.knobLeft }}; width: 19px; height: 19px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px oklch(22% 0.022 58 / 0.35); transition: left 200ms cubic-bezier(0.16,1,0.3,1);"></span></button>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: 10px; padding: 16px 22px; border-top: 1px solid var(--line); background: var(--canvas-2);">
+          <button type="button" onClick="{{ onCloseEditor }}" style="padding: 11px 20px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="background: var(--canvas);">Cancel</button>
+          <button type="button" onClick="{{ onCloseEditor }}" style="padding: 11px 22px; border-radius: 10px; border: none; background: var(--terracotta); color: var(--canvas); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="filter: brightness(1.05);">Save page</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 1100}}">
+class Component extends DCLogic {
+  state = { drawerOpen: false, editorKey: null, sections: {} };
+
+  navConf = [
+    { title: 'Overview', items: [
+      { label: 'Dashboard', icon: '▦', href: 'Dashboard.dc.html' },
+      { label: 'Analytics', icon: '◔', href: '#' },
+    ]},
+    { title: 'Content', items: [
+      { label: 'Shows & Events', icon: '♪', href: 'ShowsAdmin.dc.html', badge: '2' },
+      { label: 'Projects', icon: '◈', href: 'ProjectsAdmin.dc.html' },
+      { label: 'Watch & Listen', icon: '▶', href: 'WatchListenAdmin.dc.html' },
+      { label: 'Merch', icon: '⬡', href: 'MerchAdmin.dc.html' },
+      { label: 'Pages', icon: '❏', href: 'PagesAdmin.dc.html', active: true },
+      { label: 'Media library', icon: '⬚', href: '#' },
+    ]},
+    { title: 'Audience', items: [
+      { label: 'Subscribers', icon: '✉', href: '#' },
+      { label: 'Booking requests', icon: '◇', href: '#', badge: '3' },
+      { label: 'Messages', icon: '❝', href: '#', badge: '5' },
+    ]},
+    { title: 'System', items: [
+      { label: 'Team', icon: '☺', href: '#' },
+      { label: 'Settings', icon: '⚙', href: 'Settings.dc.html' },
+    ]},
+  ];
+
+  pageDefs = [
+    { key: 'home', title: 'Home', path: '/', href: 'Home.dc.html', icon: '⌂', sections: 7, desc: 'Hero, Next Up, featured projects, watch, stats, book us, newsletter.', status: 'Published', seo: true, edited: '2h ago', accent: 'oklch(58% 0.130 45)', accent2: 'oklch(54% 0.128 44)', headline: 'The Brooklyn Nomads', seoText: 'Music rooted in Arab traditions, shaped by Brooklyn.', secList: ['Hero', 'Next Up', 'Featured Projects', 'Watch & Listen', 'Since 2014', 'Book Us', 'Newsletter'] },
+    { key: 'about', title: 'About', path: '/about', href: 'About.dc.html', icon: '❋', sections: 5, desc: 'Story, members, timeline, values and press.', status: 'Published', seo: true, edited: '5 days ago', accent: 'oklch(54% 0.082 122)', accent2: 'oklch(50% 0.080 122)', headline: 'Our story', seoText: 'The story of The Brooklyn Nomads, since 2014.', secList: ['Intro', 'The Band', 'Timeline', 'Values', 'Press'] },
+    { key: 'epk', title: 'EPK / For Presenters', path: '/epk', href: 'EPK.dc.html', icon: '◲', sections: 6, desc: 'Bio, tech rider, stage plot, photos and downloads.', status: 'Draft', seo: false, edited: '3 weeks ago', accent: 'oklch(70% 0.132 76)', accent2: 'oklch(66% 0.128 74)', headline: 'Electronic Press Kit', seoText: '', secList: ['Short Bio', 'Long Bio', 'Tech Rider', 'Stage Plot', 'Photos', 'Downloads'] },
+    { key: 'contact', title: 'Contact', path: '/contact', href: 'Contact.dc.html', icon: '✉', sections: 3, desc: 'Booking form, contact details and map.', status: 'Published', seo: true, edited: '1 week ago', accent: 'oklch(50% 0.110 320)', accent2: 'oklch(46% 0.105 320)', headline: 'Get in touch', seoText: 'Book The Brooklyn Nomads for your venue or event.', secList: ['Intro', 'Booking Form', 'Details & Map'] },
+  ];
+
+  globalDefs = [
+    { key: 'nav', title: 'Navigation menu', desc: 'Header links shown on every page.', icon: '☰', color: 'var(--terracotta)', tint: 'oklch(58% 0.130 45 / 0.14)' },
+    { key: 'footer', title: 'Footer', desc: 'Newsletter, link columns and social icons.', icon: '▤', color: 'var(--olive)', tint: 'oklch(54% 0.082 122 / 0.16)' },
+    { key: 'social', title: 'Social links', desc: 'Instagram, YouTube and Bandcamp URLs.', icon: '◈', color: 'oklch(52% 0.130 60)', tint: 'oklch(70% 0.132 76 / 0.18)' },
+  ];
+
+  pill(bg, color) {
+    return 'display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.3px; background: ' + bg + '; color: ' + color + ';';
+  }
+
+  renderVals() {
+    const s = this.state;
+    const navSections = this.navConf.map(sec => ({
+      title: sec.title,
+      items: sec.items.map(it => ({
+        ...it,
+        style: 'display: flex; align-items: center; gap: 12px; padding: 9px 12px; margin-bottom: 2px; border-radius: 10px; text-decoration: none; transition: background 140ms, color 140ms; ' + (it.active ? 'background: oklch(70% 0.132 76 / 0.16); color: var(--canvas);' : 'background: transparent; color: oklch(90% 0.012 85 / 0.72);'),
+        hoverStyle: it.active ? '' : 'background: oklch(70% 0.04 80 / 0.08); color: var(--canvas);',
+        badge: it.badge || null,
+      })),
+    }));
+
+    const pages = this.pageDefs.map(p => ({
+      ...p,
+      statusStyle: p.status === 'Published'
+        ? this.pill('oklch(58% 0.095 150 / 0.9)', '#fff')
+        : this.pill('oklch(72% 0.140 72 / 0.95)', 'oklch(30% 0.05 60)'),
+      seoLabel: p.seo ? '✓ SEO set' : '! SEO missing',
+      seoStyle: p.seo
+        ? this.pill('oklch(58% 0.095 150 / 0.16)', 'var(--green)')
+        : this.pill('oklch(72% 0.140 72 / 0.18)', 'oklch(52% 0.130 60)'),
+      onEdit: () => { window.location.href = 'PageEditor.dc.html?page=' + p.key; },
+    }));
+
+    const globals = this.globalDefs;
+
+    // editor drawer
+    const ed = this.pageDefs.find(p => p.key === s.editorKey);
+    let editing = { title: '', headline: '', seo: '', sectionList: [] };
+    if (ed) {
+      editing = {
+        title: ed.title,
+        headline: ed.headline,
+        seo: ed.seoText,
+        sectionList: ed.secList.map((name, i) => {
+          const on = s.sections[name] !== false;
+          return {
+            name,
+            aria: on ? 'true' : 'false',
+            trackBg: on ? 'var(--terracotta)' : 'oklch(24% 0.020 60 / 0.2)',
+            knobLeft: on ? '22px' : '3px',
+            onToggle: () => this.setState(st => ({ sections: { ...st.sections, [name]: st.sections[name] === false } })),
+          };
+        }),
+      };
+    }
+
+    return {
+      drawerState: s.drawerOpen ? 'open' : 'closed',
+      onToggleDrawer: () => { const el = document.querySelector('[data-admin-shell]'); if (el) el.setAttribute('data-drawer', el.getAttribute('data-drawer') === 'open' ? 'closed' : 'open'); },
+      onCloseDrawer: () => { const el = document.querySelector('[data-admin-shell]'); if (el) el.setAttribute('data-drawer', 'closed'); },
+      navSections, pages, globals,
+      editorOpen: !!ed,
+      editing,
+      onCloseEditor: () => this.setState({ editorKey: null }),
+      stop: (e) => e.stopPropagation(),
+    };
+  }
+}
+</script>
+</body>
+</html>

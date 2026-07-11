@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: oklch(93.5% 0.028 68); }
+  ::selection { background: oklch(72% 0.130 75); color: oklch(24% 0.020 60); }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb { background: oklch(24% 0.020 60 / 0.22); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+  *::-webkit-scrollbar-thumb:hover { background: oklch(24% 0.020 60 / 0.38); background-clip: padding-box; }
+  a { color: var(--terracotta); }
+  a:hover { color: var(--espresso); }
+  [data-admin-burger] { display: none; }
+  [data-admin-scrim] { display: none; }
+  @media (max-width: 900px) {
+    [data-admin-shell] { grid-template-columns: 1fr !important; }
+    [data-admin-aside] { position: fixed !important; top: 0; left: 0; height: 100vh; width: 262px; z-index: 130; transform: translateX(-100%); transition: transform 280ms cubic-bezier(.2,.8,.2,1); box-shadow: 0 30px 90px oklch(17% 0.018 55 / 0.55); }
+    [data-admin-shell][data-drawer="open"] [data-admin-aside] { transform: translateX(0); }
+    [data-admin-scrim] { display: block !important; }
+    [data-admin-burger] { display: grid !important; }
+    [data-admin-search] { display: none !important; }
+    [data-stack] { grid-template-columns: 1fr !important; }
+  }
+</style>
+</helmet>
+<div data-admin-shell data-drawer="closed" style="--canvas: oklch(93.5% 0.028 68); --canvas-2: oklch(89% 0.038 62); --panel: oklch(97.5% 0.012 74); --ink: oklch(24% 0.020 60); --ink-soft: oklch(45% 0.022 60); --ink-faint: oklch(60% 0.020 60); --line: oklch(24% 0.020 60 / 0.12); --olive: oklch(54% 0.082 122); --ochre: oklch(70% 0.132 76); --terracotta: oklch(58% 0.130 45); --accent: oklch(70% 0.132 76); --espresso: oklch(22% 0.022 58); --green: oklch(58% 0.095 150); --amber: oklch(72% 0.140 72); --red: oklch(56% 0.150 28); display: grid; grid-template-columns: 264px 1fr; min-height: 100vh; background: var(--canvas); color: var(--ink); font-family: 'Newsreader', Georgia, serif; font-size: 15px; line-height: 1.5;">
+
+  <dc-import name="AdminSidebar" active="Global elements" hint-size="264px,100vh"></dc-import>
+
+  <!-- ==================== MAIN ==================== -->
+  <div style="display: flex; flex-direction: column; min-width: 0;">
+    <dc-import name="AdminHeader" section="System" title="Global elements" search="" action="Save changes" actionicon="✓" hint-size="100%,72px"></dc-import>
+
+    <!-- ============ CONTENT ============ -->
+    <main style="flex: 1 1 auto; padding: clamp(20px, 2.6vw, 34px); display: flex; flex-direction: column; gap: 22px; max-width: 1180px; width: 100%; box-sizing: border-box;">
+
+      <p style="margin: -2px 0 0; font-size: 15px; color: var(--ink-soft); max-width: 720px;">These blocks appear on every public page. Edits here update the header navigation, the site footer and the social links everywhere at once.</p>
+
+      <!-- ============ 1. NAVIGATION MENU ============ -->
+      <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); overflow: hidden;">
+        <div style="display: flex; align-items: center; gap: 13px; padding: 18px 20px; border-bottom: 1px solid var(--line);">
+          <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: oklch(58% 0.130 45 / 0.14); color: var(--terracotta); font-size: 16px;">☰</span>
+          <div style="flex: 1 1 auto; min-width: 0;">
+            <h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: -0.3px;">Navigation menu</h3>
+            <p style="margin: 1px 0 0; font-size: 13px; color: var(--ink-faint);">Header links, in order. Drag the handle to reorder.</p>
+          </div>
+        </div>
+
+        <div style="padding: 16px 20px; display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: grid; grid-template-columns: 22px minmax(0, 1fr) minmax(0, 1.3fr) auto auto; gap: 12px; align-items: center; padding: 0 4px 2px;">
+            <span></span>
+            <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Label</span>
+            <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">URL / page</span>
+            <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint); text-align: center;">Visible</span>
+            <span></span>
+          </div>
+
+          <sc-for list="{{ navRows }}" as="row" hint-placeholder-count="6">
+            <div draggable="true" onDragStart="{{ row.onDragStart }}" onDragOver="{{ row.onDragOver }}" onDrop="{{ row.onDrop }}" onDragEnd="{{ row.onDragEnd }}" style="{{ row.wrapStyle }}">
+              <span aria-hidden="true" title="Drag to reorder" style="flex: none; display: grid; place-items: center; width: 22px; height: 34px; color: var(--ink-faint); cursor: grab; font-size: 15px; line-height: 1; letter-spacing: -3px;">⠿</span>
+              <input type="text" value="{{ row.label }}" onChange="{{ row.onLabel }}" style="{{ row.inputStyle }}" style-focus="border-color: var(--terracotta);" />
+              <input type="text" value="{{ row.url }}" onChange="{{ row.onUrl }}" style="{{ row.urlStyle }}" style-focus="border-color: var(--terracotta);" />
+              <button type="button" role="switch" aria-checked="{{ row.show }}" onClick="{{ row.onToggle }}" style="{{ row.toggleStyle }}"><span style="{{ row.knobStyle }}"></span></button>
+              <button type="button" onClick="{{ row.onDelete }}" title="Remove link" style="flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-faint); cursor: pointer; font-size: 15px;" style-hover="background: oklch(56% 0.150 28 / 0.12); color: var(--red); border-color: oklch(56% 0.150 28 / 0.4);">✕</button>
+            </div>
+          </sc-for>
+
+          <button type="button" onClick="{{ onAddNav }}" style="align-self: flex-start; margin-top: 4px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 10px; border: 1px dashed oklch(24% 0.020 60 / 0.3); background: transparent; color: var(--ink-soft); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12.5px;" style-hover="border-color: var(--terracotta); color: var(--terracotta);">＋ Add link</button>
+
+          <div style="margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+            <label style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">“Book Us” button label</label>
+            <input type="text" value="{{ bookLabel }}" onChange="{{ onBookLabel }}" style="flex: 0 1 220px; box-sizing: border-box; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" />
+          </div>
+        </div>
+
+        <!-- nav preview -->
+        <div style="padding: 14px 20px; border-top: 1px solid var(--line); background: var(--canvas-2);">
+          <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 10px;">Live preview</div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px 18px; border-radius: 12px; background: oklch(94% 0.020 80); border: 1px solid var(--line);">
+            <span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: -0.5px; color: var(--espresso);">The Brooklyn Nomads</span>
+            <div style="display: flex; align-items: center; gap: clamp(10px, 1.6vw, 22px); flex-wrap: wrap;">
+              <sc-for list="{{ navPreview }}" as="p" hint-placeholder-count="5">
+                <span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink);">{{ p.label }}</span>
+              </sc-for>
+              <span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; background: var(--terracotta); color: var(--canvas); font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase;">{{ bookLabel }}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 2. FOOTER ============ -->
+      <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); overflow: hidden;">
+        <div style="display: flex; align-items: center; gap: 13px; padding: 18px 20px; border-bottom: 1px solid var(--line);">
+          <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: oklch(54% 0.082 122 / 0.16); color: var(--olive); font-size: 16px;">▤</span>
+          <div style="flex: 1 1 auto; min-width: 0;">
+            <h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: -0.3px;">Footer</h3>
+            <p style="margin: 1px 0 0; font-size: 13px; color: var(--ink-faint);">Link columns, newsletter blurb and contact email.</p>
+          </div>
+        </div>
+
+        <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 20px;">
+          <!-- link columns -->
+          <div data-stack style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
+            <sc-for list="{{ footerColumns }}" as="col" hint-placeholder-count="3">
+              <div style="border: 1px solid var(--line); border-radius: 12px; background: var(--canvas); padding: 14px;">
+                <div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ochre); margin-bottom: 12px;">{{ col.title }}</div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  <sc-for list="{{ col.rows }}" as="row" hint-placeholder-count="3">
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                      <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px;">
+                        <input type="text" value="{{ row.label }}" onChange="{{ row.onLabel }}" placeholder="Label" style="width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" />
+                        <input type="text" value="{{ row.url }}" onChange="{{ row.onUrl }}" placeholder="URL" style="width: 100%; box-sizing: border-box; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--ink-soft); outline: none;" style-focus="border-color: var(--terracotta);" />
+                      </div>
+                      <button type="button" onClick="{{ row.onDelete }}" title="Remove" style="flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-faint); cursor: pointer; font-size: 13px;" style-hover="background: oklch(56% 0.150 28 / 0.12); color: var(--red); border-color: oklch(56% 0.150 28 / 0.4);">✕</button>
+                    </div>
+                  </sc-for>
+                </div>
+                <button type="button" onClick="{{ col.onAdd }}" style="margin-top: 10px; width: 100%; box-sizing: border-box; padding: 8px; border-radius: 8px; border: 1px dashed oklch(24% 0.020 60 / 0.3); background: transparent; color: var(--ink-soft); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px;" style-hover="border-color: var(--terracotta); color: var(--terracotta);">＋ Add</button>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- newsletter + email -->
+          <div data-stack style="display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start;">
+            <div>
+              <label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Newsletter blurb</label>
+              <textarea rows="3" onChange="{{ onBlurb }}" value="{{ blurb }}" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 15px; line-height: 1.45; color: var(--ink); outline: none; resize: vertical;" style-focus="border-color: var(--terracotta);">{{ blurb }}</textarea>
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Contact email</label>
+              <input type="email" value="{{ email }}" onChange="{{ onEmail }}" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: ui-monospace, monospace; font-size: 13.5px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" />
+            </div>
+          </div>
+        </div>
+
+        <!-- footer preview -->
+        <div style="padding: 14px 20px; border-top: 1px solid var(--line); background: var(--canvas-2);">
+          <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 10px;">Live preview</div>
+          <div style="border-radius: 12px; background: var(--espresso); padding: 22px clamp(18px, 3vw, 28px); display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between;">
+            <div style="flex: 1 1 240px; min-width: 0; max-width: 340px;">
+              <div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.4px; color: var(--canvas);">The Brooklyn Nomads</div>
+              <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: oklch(90% 0.012 85 / 0.72);">{{ blurb }}</p>
+              <p style="margin: 12px 0 0; font-size: 13px; color: oklch(90% 0.012 85 / 0.6);">{{ email }}</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 52px);">
+              <sc-for list="{{ footerPreview }}" as="col" hint-placeholder-count="3">
+                <div style="display: flex; flex-direction: column; gap: 9px;">
+                  <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ochre);">{{ col.title }}</span>
+                  <sc-for list="{{ col.rows }}" as="r" hint-placeholder-count="3">
+                    <span style="font-size: 14px; color: oklch(90% 0.012 85 / 0.82);">{{ r.label }}</span>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 3. SOCIAL LINKS ============ -->
+      <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); overflow: hidden;">
+        <div style="display: flex; align-items: center; gap: 13px; padding: 18px 20px; border-bottom: 1px solid var(--line);">
+          <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: oklch(70% 0.132 76 / 0.18); color: oklch(52% 0.130 60); font-size: 16px;">◈</span>
+          <div style="flex: 1 1 auto; min-width: 0;">
+            <h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: -0.3px;">Social links</h3>
+            <p style="margin: 1px 0 0; font-size: 13px; color: var(--ink-faint);">Shown in the footer and EPK. Toggle a platform off to hide its icon.</p>
+          </div>
+        </div>
+
+        <div style="padding: 8px 20px 18px;">
+          <sc-for list="{{ socials }}" as="s" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line);">
+              <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: {{ s.tint }}; color: {{ s.color }}; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 16px;">{{ s.glyph }}</span>
+              <div style="flex: none; width: 96px;">
+                <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px;">{{ s.name }}</div>
+                <div style="{{ s.stateStyle }}">{{ s.stateLabel }}</div>
+              </div>
+              <input type="text" value="{{ s.url }}" onChange="{{ s.onUrl }}" placeholder="{{ s.placeholder }}" style="{{ s.urlStyle }}" style-focus="border-color: var(--terracotta);" />
+              <button type="button" role="switch" aria-checked="{{ s.enabled }}" onClick="{{ s.onToggle }}" style="{{ s.toggleStyle }}"><span style="{{ s.knobStyle }}"></span></button>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- saved toast -->
+  <sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 300; display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; background: var(--espresso); color: var(--canvas); box-shadow: 0 20px 50px oklch(22% 0.022 58 / 0.4); font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13.5px;"><span style="display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--green); color: var(--espresso); font-size: 12px;">✓</span>Global elements saved</div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 1400}}">
+class Component extends DCLogic {
+  state = {
+    nav: [
+      { id: 'n1', label: 'Home', url: 'Home.dc.html', show: true },
+      { id: 'n2', label: 'Shows', url: 'Shows.dc.html', show: true },
+      { id: 'n3', label: 'Projects', url: 'Projects.dc.html', show: true },
+      { id: 'n4', label: 'About', url: 'About.dc.html', show: true },
+      { id: 'n5', label: 'Watch & Listen', url: 'WatchListen.dc.html', show: true },
+      { id: 'n6', label: 'Merch', url: 'Merch.dc.html', show: true },
+    ],
+    bookLabel: 'Book Us',
+    footer: {
+      explore: [
+        { id: 'e1', label: 'Shows', url: 'Shows.dc.html' },
+        { id: 'e2', label: 'Projects', url: 'Projects.dc.html' },
+        { id: 'e3', label: 'About', url: 'About.dc.html' },
+        { id: 'e4', label: 'Watch & Listen', url: 'WatchListen.dc.html' },
+        { id: 'e5', label: 'Merch', url: 'Merch.dc.html' },
+      ],
+      connect: [
+        { id: 'c1', label: 'Contact', url: 'Contact.dc.html' },
+        { id: 'c2', label: 'EPK / For Presenters', url: 'EPK.dc.html' },
+        { id: 'c3', label: 'Book Us', url: 'Contact.dc.html' },
+      ],
+      follow: [
+        { id: 'f1', label: 'Instagram', url: 'https://instagram.com/thebrooklynnomads' },
+        { id: 'f2', label: 'YouTube', url: 'https://youtube.com/@thebrooklynnomads' },
+        { id: 'f3', label: 'Bandcamp', url: 'https://thebrooklynnomads.bandcamp.com' },
+      ],
+    },
+    blurb: 'Slow-brewed Levantine folk from the stoops of Brooklyn. Get show dates and new releases before anyone else.',
+    email: 'thebrooklynnomads@gmail.com',
+    social: {
+      instagram: { url: 'https://instagram.com/thebrooklynnomads', enabled: true },
+      youtube: { url: 'https://youtube.com/@thebrooklynnomads', enabled: true },
+      bandcamp: { url: 'https://thebrooklynnomads.bandcamp.com', enabled: true },
+      facebook: { url: 'https://facebook.com/thebrooklynnomads', enabled: true },
+    },
+    dragId: null,
+    saved: false,
+    _seq: 100,
+  };
+
+  componentDidMount() {
+    this._onAction = () => {
+      this.setState({ saved: true });
+      clearTimeout(this._t);
+      this._t = setTimeout(() => this.setState({ saved: false }), 2200);
+    };
+    window.addEventListener('bn:admin-action', this._onAction);
+  }
+  componentWillUnmount() {
+    if (this._onAction) window.removeEventListener('bn:admin-action', this._onAction);
+    clearTimeout(this._t);
+  }
+
+  nextId(p) {
+    const n = this.state._seq + 1;
+    this.setState({ _seq: n });
+    return p + n;
+  }
+
+  // ---- nav ----
+  toggleStyle(on) {
+    return 'flex: none; position: relative; width: 42px; height: 24px; border-radius: 999px; border: none; cursor: pointer; padding: 0; transition: background 160ms; background: ' + (on ? 'var(--terracotta)' : 'oklch(24% 0.020 60 / 0.22)') + ';';
+  }
+  knobStyle(on) {
+    return 'position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--canvas); box-shadow: 0 1px 3px oklch(22% 0.022 58 / 0.35); transition: transform 160ms; transform: translateX(' + (on ? '18px' : '0') + ');';
+  }
+
+  renderVals() {
+    const s = this.state;
+
+    const navInput = 'flex: 1 1 auto; min-width: 0; box-sizing: border-box; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--canvas); font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 13.5px; color: var(--ink); outline: none;';
+    const navUrl = 'flex: 1 1 auto; min-width: 0; box-sizing: border-box; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--canvas); font-family: ui-monospace, monospace; font-size: 12px; color: var(--ink-soft); outline: none;';
+
+    const navRows = s.nav.map((it) => ({
+      ...it,
+      inputStyle: navInput,
+      urlStyle: navUrl,
+      wrapStyle: 'display: grid; grid-template-columns: 22px minmax(0, 1fr) minmax(0, 1.3fr) auto auto; gap: 12px; align-items: center; padding: 6px 4px; border-radius: 10px; transition: background 140ms, opacity 140ms; ' + (s.dragId === it.id ? 'background: var(--canvas-2); opacity: 0.55;' : ''),
+      toggleStyle: this.toggleStyle(it.show),
+      knobStyle: this.knobStyle(it.show),
+      onLabel: (e) => this.updNav(it.id, 'label', e.target.value),
+      onUrl: (e) => this.updNav(it.id, 'url', e.target.value),
+      onToggle: () => this.updNav(it.id, 'show', !it.show),
+      onDelete: () => this.setState({ nav: s.nav.filter(n => n.id !== it.id) }),
+      onDragStart: () => this.setState({ dragId: it.id }),
+      onDragOver: (e) => { e.preventDefault(); this.reorderNav(it.id); },
+      onDrop: (e) => e.preventDefault(),
+      onDragEnd: () => this.setState({ dragId: null }),
+    }));
+
+    const navPreview = s.nav.filter(n => n.show).map(n => ({ label: n.label }));
+
+    // ---- footer ----
+    const colDefs = [
+      { key: 'explore', title: 'Explore' },
+      { key: 'connect', title: 'Connect' },
+      { key: 'follow', title: 'Follow' },
+    ];
+    const footerColumns = colDefs.map(cd => ({
+      key: cd.key,
+      title: cd.title,
+      onAdd: () => this.addFooter(cd.key),
+      rows: s.footer[cd.key].map(r => ({
+        ...r,
+        onLabel: (e) => this.updFooter(cd.key, r.id, 'label', e.target.value),
+        onUrl: (e) => this.updFooter(cd.key, r.id, 'url', e.target.value),
+        onDelete: () => this.setState({ footer: { ...s.footer, [cd.key]: s.footer[cd.key].filter(x => x.id !== r.id) } }),
+      })),
+    }));
+    const footerPreview = colDefs.map(cd => ({
+      title: cd.title,
+      rows: s.footer[cd.key].map(r => ({ label: r.label })),
+    }));
+
+    // ---- social ----
+    const socDefs = [
+      { key: 'instagram', name: 'Instagram', glyph: 'IG', color: 'var(--terracotta)', tint: 'oklch(58% 0.130 45 / 0.14)', placeholder: 'https://instagram.com/…' },
+      { key: 'youtube', name: 'YouTube', glyph: 'YT', color: 'var(--red)', tint: 'oklch(56% 0.150 28 / 0.14)', placeholder: 'https://youtube.com/@…' },
+      { key: 'bandcamp', name: 'Bandcamp', glyph: 'BC', color: 'var(--olive)', tint: 'oklch(54% 0.082 122 / 0.16)', placeholder: 'https://…bandcamp.com' },
+      { key: 'facebook', name: 'Facebook', glyph: 'FB', color: 'oklch(52% 0.130 60)', tint: 'oklch(70% 0.132 76 / 0.18)', placeholder: 'https://facebook.com/…' },
+    ];
+    const socUrl = 'flex: 1 1 auto; min-width: 0; box-sizing: border-box; padding: 10px 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: ui-monospace, monospace; font-size: 12.5px; color: var(--ink); outline: none;';
+    const socials = socDefs.map(sd => {
+      const v = s.social[sd.key];
+      return {
+        ...sd,
+        url: v.url,
+        enabled: v.enabled,
+        urlStyle: socUrl + (v.enabled ? '' : ' opacity: 0.5;'),
+        stateLabel: v.enabled ? 'Enabled' : 'Hidden',
+        stateStyle: 'font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.3px; color: ' + (v.enabled ? 'var(--green)' : 'var(--ink-faint)') + ';',
+        toggleStyle: this.toggleStyle(v.enabled),
+        knobStyle: this.knobStyle(v.enabled),
+        onUrl: (e) => this.setState({ social: { ...s.social, [sd.key]: { ...v, url: e.target.value } } }),
+        onToggle: () => this.setState({ social: { ...s.social, [sd.key]: { ...v, enabled: !v.enabled } } }),
+      };
+    });
+
+    return {
+      navRows, navPreview, bookLabel: s.bookLabel,
+      footerColumns, footerPreview, blurb: s.blurb, email: s.email,
+      socials, saved: s.saved,
+      onAddNav: () => this.setState({ nav: [...s.nav, { id: this.nextId('n'), label: 'New link', url: '', show: true }] }),
+      onBookLabel: (e) => this.setState({ bookLabel: e.target.value }),
+      onBlurb: (e) => this.setState({ blurb: e.target.value }),
+      onEmail: (e) => this.setState({ email: e.target.value }),
+    };
+  }
+
+  updNav(id, field, value) {
+    this.setState(st => ({ nav: st.nav.map(n => n.id === id ? { ...n, [field]: value } : n) }));
+  }
+  reorderNav(overId) {
+    this.setState(st => {
+      const from = st.nav.findIndex(n => n.id === st.dragId);
+      const to = st.nav.findIndex(n => n.id === overId);
+      if (from < 0 || to < 0 || from === to) return null;
+      const nav = st.nav.slice();
+      const [m] = nav.splice(from, 1);
+      nav.splice(to, 0, m);
+      return { nav };
+    });
+  }
+  updFooter(col, id, field, value) {
+    this.setState(st => ({ footer: { ...st.footer, [col]: st.footer[col].map(r => r.id === id ? { ...r, [field]: value } : r) } }));
+  }
+  addFooter(col) {
+    this.setState(st => ({ footer: { ...st.footer, [col]: [...st.footer[col], { id: this.nextId(col[0]), label: 'New link', url: '' }] } }));
+  }
+}
+</script>
+</body>
+</html>

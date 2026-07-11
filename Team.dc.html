@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: oklch(93.5% 0.028 68); }
+  ::selection { background: oklch(72% 0.130 75); color: oklch(24% 0.020 60); }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb { background: oklch(24% 0.020 60 / 0.22); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+  *::-webkit-scrollbar-thumb:hover { background: oklch(24% 0.020 60 / 0.38); background-clip: padding-box; }
+  a { color: var(--terracotta); }
+  a:hover { color: var(--espresso); }
+  [data-admin-burger] { display: none; }
+  [data-admin-scrim] { display: none; }
+  @media (max-width: 900px) {
+    [data-admin-shell] { grid-template-columns: 1fr !important; }
+    [data-admin-aside] { position: fixed !important; top: 0; left: 0; height: 100vh; width: 262px; z-index: 130; transform: translateX(-100%); transition: transform 280ms cubic-bezier(.2,.8,.2,1); box-shadow: 0 30px 90px oklch(17% 0.018 55 / 0.55); }
+    [data-admin-shell][data-drawer="open"] [data-admin-aside] { transform: translateX(0); }
+    [data-admin-scrim] { display: block !important; }
+    [data-admin-burger] { display: grid !important; }
+    [data-admin-search] { display: none !important; }
+    [data-stack] { grid-template-columns: 1fr !important; }
+    [data-members-head] { display: none !important; }
+  }
+</style>
+</helmet>
+<div data-admin-shell data-drawer="closed" style="--canvas: oklch(93.5% 0.028 68); --canvas-2: oklch(89% 0.038 62); --panel: oklch(97.5% 0.012 74); --ink: oklch(24% 0.020 60); --ink-soft: oklch(45% 0.022 60); --ink-faint: oklch(60% 0.020 60); --line: oklch(24% 0.020 60 / 0.12); --olive: oklch(54% 0.082 122); --ochre: oklch(70% 0.132 76); --terracotta: oklch(58% 0.130 45); --accent: oklch(70% 0.132 76); --espresso: oklch(22% 0.022 58); --green: oklch(58% 0.095 150); --amber: oklch(72% 0.140 72); --red: oklch(56% 0.150 28); display: grid; grid-template-columns: 264px 1fr; min-height: 100vh; background: var(--canvas); color: var(--ink); font-family: 'Newsreader', Georgia, serif; font-size: 15px; line-height: 1.5;">
+
+  <dc-import name="AdminSidebar" active="Team" hint-size="264px,100vh"></dc-import>
+
+  <!-- ==================== MAIN ==================== -->
+  <div style="display: flex; flex-direction: column; min-width: 0;">
+    <dc-import name="AdminHeader" section="System" title="Team" search="Search members…" action="Invite member" actionicon="＋" hint-size="100%,72px"></dc-import>
+
+    <!-- ============ CONTENT ============ -->
+    <main style="flex: 1 1 auto; padding: clamp(20px, 2.6vw, 34px); display: flex; flex-direction: column; gap: 22px; max-width: 1400px; width: 100%; box-sizing: border-box;">
+
+      <!-- stat strip -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px;">
+        <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06);">
+            <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; background: {{ s.tint }}; color: {{ s.color }}; font-size: 18px;">{{ s.icon }}</span>
+            <div style="min-width: 0;">
+              <div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 26px; line-height: 1; letter-spacing: -1px;">{{ s.value }}</div>
+              <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft); margin-top: 3px;">{{ s.label }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- toolbar -->
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between;">
+        <div style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line);">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+            <button type="button" onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}<span style="{{ t.countStyle }}">{{ t.count }}</span></button>
+          </sc-for>
+        </div>
+        <span style="font-size: 13.5px; color: var(--ink-faint);">Seats used <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--ink);">4 of 6</span></span>
+      </div>
+
+      <!-- members table -->
+      <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); overflow: hidden;">
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 720px;">
+            <thead data-members-head>
+              <tr style="text-align: left; background: var(--canvas-2);">
+                <th style="padding: 12px 20px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Member</th>
+                <th style="padding: 12px 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Role</th>
+                <th style="padding: 12px 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Status</th>
+                <th style="padding: 12px 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Last active</th>
+                <th style="padding: 12px 20px; width: 40px;"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{ members }}" as="m" hint-placeholder-count="4">
+                <tr style="border-top: 1px solid var(--line); transition: background 140ms;" style-hover="background: var(--canvas-2);">
+                  <td style="padding: 13px 20px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                      <span style="flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: {{ m.tint }}; color: {{ m.color }}; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;">{{ m.initials }}</span>
+                      <div style="min-width: 0;">
+                        <div style="display: flex; align-items: center; gap: 7px;"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14.5px;">{{ m.name }}</span><sc-if value="{{ m.isYou }}" hint-placeholder-val="{{ false }}"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 9.5px; letter-spacing: 0.5px; text-transform: uppercase; padding: 1px 6px; border-radius: 999px; background: var(--canvas-2); color: var(--ink-faint);">You</span></sc-if></div>
+                        <div style="font-size: 12.5px; color: var(--ink-faint);">{{ m.email }}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="padding: 13px 12px;"><select value="{{ m.role }}" onChange="{{ m.onRole }}" style="padding: 8px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13px; color: var(--ink); outline: none; cursor: pointer;"><option value="Admin">Admin</option><option value="Editor">Editor</option><option value="Viewer">Viewer</option></select></td>
+                  <td style="padding: 13px 12px;"><span style="{{ m.statusStyle }}">{{ m.statusLabel }}</span></td>
+                  <td style="padding: 13px 12px; white-space: nowrap; color: var(--ink-soft);">{{ m.lastActive }}</td>
+                  <td style="padding: 13px 20px; text-align: right;"><button type="button" style="width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer;" style-hover="background: var(--canvas);">⋯</button></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- roles reference -->
+      <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); overflow: hidden;">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--line);">
+          <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: oklch(58% 0.130 45 / 0.14); color: var(--terracotta); font-size: 16px;">⚿</span>
+          <div>
+            <h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.4px;">Roles &amp; permissions</h3>
+            <p style="margin: 2px 0 0; font-size: 13px; color: var(--ink-faint);">What each role can do inside the control panel.</p>
+          </div>
+        </div>
+        <div data-stack style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line);">
+          <sc-for list="{{ roles }}" as="r" hint-placeholder-count="3">
+            <div style="background: var(--panel); padding: 20px;">
+              <div style="display: flex; align-items: center; gap: 9px; margin-bottom: 4px;">
+                <span aria-hidden="true" style="display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: {{ r.tint }}; color: {{ r.color }}; font-size: 14px;">{{ r.icon }}</span>
+                <span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 15px;">{{ r.name }}</span>
+              </div>
+              <p style="margin: 0 0 12px; font-size: 13.5px; color: var(--ink-soft);">{{ r.tagline }}</p>
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <sc-for list="{{ r.perms }}" as="p" hint-placeholder-count="4">
+                  <div style="display: flex; align-items: flex-start; gap: 9px;">
+                    <span aria-hidden="true" style="flex: none; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 12px; line-height: 1.5; color: {{ p.color }};">{{ p.mark }}</span>
+                    <span style="font-size: 13.5px; color: {{ p.textColor }};">{{ p.label }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== INVITE MEMBER MODAL ==================== -->
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ onCloseModal }}" style="position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; background: oklch(22% 0.022 58 / 0.5); backdrop-filter: blur(3px);">
+      <div onClick="{{ stop }}" style="width: min(480px, 100%); max-height: 90vh; overflow-y: auto; background: var(--panel); border-radius: 18px; box-shadow: 0 40px 90px oklch(22% 0.022 58 / 0.4);">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px; border-bottom: 1px solid var(--line);">
+          <div style="display: flex; align-items: center; gap: 12px;"><span aria-hidden="true" style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: oklch(58% 0.130 45 / 0.14); color: var(--terracotta); font-size: 18px;">☺</span><h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.4px;">Invite member</h3></div>
+          <button type="button" onClick="{{ onCloseModal }}" style="display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer; font-size: 16px;" style-hover="background: var(--canvas-2);">✕</button>
+        </div>
+        <div style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div><label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Email address</label><input type="email" placeholder="name@brooklynnomads.com" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 15px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" /></div>
+          <div><label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Role</label><select style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 14px; color: var(--ink); outline: none; cursor: pointer;"><option value="Editor">Editor — create &amp; edit content</option><option value="Viewer">Viewer — read-only access</option><option value="Admin">Admin — full access</option></select></div>
+          <div><label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Personal note <span style="font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--ink-faint);">(optional)</span></label><textarea rows="3" placeholder="Add a short note to the invite email…" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 15px; line-height: 1.4; color: var(--ink); outline: none; resize: vertical;" style-focus="border-color: var(--terracotta);"></textarea></div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; padding: 18px 24px; border-top: 1px solid var(--line); background: var(--canvas-2);">
+          <button type="button" onClick="{{ onCloseModal }}" style="padding: 11px 20px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="background: var(--canvas);">Cancel</button>
+          <button type="button" onClick="{{ onCloseModal }}" style="padding: 11px 22px; border-radius: 10px; border: none; background: var(--terracotta); color: var(--canvas); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="filter: brightness(1.05);">Send invite</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 1100}}">
+class Component extends DCLogic {
+  state = { tab: 'All', modalOpen: false, roles: {} };
+
+  componentDidMount() {
+    this._onAction = () => this.setState({ modalOpen: true });
+    window.addEventListener('bn:admin-action', this._onAction);
+  }
+  componentWillUnmount() {
+    if (this._onAction) window.removeEventListener('bn:admin-action', this._onAction);
+  }
+
+  tabConf = [
+    { label: 'All', key: 'All', count: '4' },
+    { label: 'Admins', key: 'Admins', count: '1' },
+    { label: 'Editors', key: 'Editors', count: '2' },
+    { label: 'Pending', key: 'Pending', count: '1' },
+  ];
+
+  pill(bg, color) {
+    return 'display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.3px; background: ' + bg + '; color: ' + color + ';';
+  }
+  statusPill(k) {
+    const m = {
+      Active: this.pill('oklch(58% 0.095 150 / 0.16)', 'var(--green)'),
+      Invited: this.pill('oklch(72% 0.140 72 / 0.18)', 'oklch(52% 0.130 60)'),
+      Suspended: this.pill('oklch(56% 0.150 28 / 0.14)', 'var(--red)'),
+    };
+    return m[k] || this.pill('var(--canvas-2)', 'var(--ink-soft)');
+  }
+  tabStyle(a) {
+    return 'display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 9px; border: none; cursor: pointer; font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 13px; background: ' + (a ? 'var(--ink)' : 'transparent') + '; color: ' + (a ? 'var(--canvas)' : 'var(--ink-soft)') + ';';
+  }
+  tabCount(a) {
+    return 'font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 10.5px; padding: 1px 7px; border-radius: 999px; background: ' + (a ? 'oklch(90% 0.012 85 / 0.2)' : 'var(--canvas-2)') + '; color: ' + (a ? 'var(--canvas)' : 'var(--ink-faint)') + ';';
+  }
+
+  renderVals() {
+    const s = this.state;
+
+    const stats = [
+      { label: 'Members', value: '4', icon: '☺', color: 'var(--terracotta)', tint: 'oklch(58% 0.130 45 / 0.14)' },
+      { label: 'Admins', value: '1', icon: '⚿', color: 'var(--olive)', tint: 'oklch(54% 0.082 122 / 0.16)' },
+      { label: 'Pending invites', value: '1', icon: '✉', color: 'oklch(52% 0.130 60)', tint: 'oklch(70% 0.132 76 / 0.18)' },
+      { label: 'Last active', value: '2m ago', icon: '◔', color: 'var(--green)', tint: 'oklch(58% 0.095 150 / 0.16)' },
+    ];
+
+    const tabs = this.tabConf.map(t => {
+      const a = t.key === s.tab;
+      return { ...t, style: this.tabStyle(a), countStyle: this.tabCount(a), onClick: () => this.setState({ tab: t.key }) };
+    });
+
+    const raw = [
+      { id: 'm1', name: 'Rami Saleh', email: 'rami@brooklynnomads.com', initials: 'RS', role: 'Admin', status: 'Active', lastActive: '2 min ago', color: 'var(--canvas)', tint: 'var(--terracotta)', isYou: true },
+      { id: 'm2', name: 'Lina Haddad', email: 'lina@brooklynnomads.com', initials: 'LH', role: 'Editor', status: 'Active', lastActive: 'Today, 9:14 AM', color: 'var(--canvas)', tint: 'var(--olive)' },
+      { id: 'm3', name: 'Omar Nasr', email: 'omar@brooklynnomads.com', initials: 'ON', role: 'Editor', status: 'Active', lastActive: 'Yesterday', color: 'var(--canvas)', tint: 'oklch(52% 0.130 60)' },
+      { id: 'm4', name: 'Dena Farah', email: 'dena@brooklynnomads.com', initials: 'DF', role: 'Viewer', status: 'Invited', lastActive: 'Invite sent Jul 9', color: 'var(--ink-soft)', tint: 'var(--canvas-2)' },
+    ];
+
+    const filterMap = { Admins: 'Admin', Editors: 'Editor' };
+    let list = raw;
+    if (s.tab === 'Pending') list = raw.filter(m => m.status === 'Invited');
+    else if (filterMap[s.tab]) list = raw.filter(m => (s.roles[m.id] || m.role) === filterMap[s.tab]);
+
+    const members = list.map(m => ({
+      ...m,
+      role: s.roles[m.id] || m.role,
+      statusLabel: m.status,
+      statusStyle: this.statusPill(m.status),
+      onRole: (e) => { const v = e.target.value; this.setState(st => ({ roles: { ...st.roles, [m.id]: v } })); },
+    }));
+
+    const yes = { mark: '✓', color: 'var(--green)', textColor: 'var(--ink)' };
+    const no = { mark: '✕', color: 'oklch(60% 0.020 60 / 0.55)', textColor: 'var(--ink-faint)' };
+    const roles = [
+      { name: 'Admin', icon: '⚿', color: 'var(--terracotta)', tint: 'oklch(58% 0.130 45 / 0.14)', tagline: 'Full control over the site, billing, and team.',
+        perms: [ { ...yes, label: 'Edit all content & pages' }, { ...yes, label: 'Manage team & roles' }, { ...yes, label: 'Billing & integrations' }, { ...yes, label: 'Delete projects & data' } ] },
+      { name: 'Editor', icon: '✎', color: 'var(--olive)', tint: 'oklch(54% 0.082 122 / 0.16)', tagline: 'Creates and publishes content day to day.',
+        perms: [ { ...yes, label: 'Edit all content & pages' }, { ...yes, label: 'Publish shows & merch' }, { ...no, label: 'Manage team & roles' }, { ...no, label: 'Billing & integrations' } ] },
+      { name: 'Viewer', icon: '◔', color: 'oklch(52% 0.130 60)', tint: 'oklch(70% 0.132 76 / 0.18)', tagline: 'Read-only access to the control panel.',
+        perms: [ { ...yes, label: 'View analytics & content' }, { ...no, label: 'Edit or publish content' }, { ...no, label: 'Manage team & roles' }, { ...no, label: 'Billing & integrations' } ] },
+    ];
+
+    return {
+      stats, tabs, members, roles,
+      modalOpen: s.modalOpen,
+      onCloseModal: () => this.setState({ modalOpen: false }),
+      stop: (e) => e.stopPropagation(),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: oklch(93.5% 0.028 68); }
+  ::selection { background: oklch(72% 0.130 75); color: oklch(24% 0.020 60); }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb { background: oklch(24% 0.020 60 / 0.22); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+  *::-webkit-scrollbar-thumb:hover { background: oklch(24% 0.020 60 / 0.38); background-clip: padding-box; }
+  a { color: var(--terracotta); }
+  a:hover { color: var(--espresso); }
+  [data-admin-burger] { display: none; }
+  [data-admin-scrim] { display: none; }
+  @media (max-width: 980px) {
+    [data-inbox] { grid-template-columns: 1fr !important; }
+    [data-detail] { display: none !important; }
+  }
+  @media (max-width: 900px) {
+    [data-admin-shell] { grid-template-columns: 1fr !important; }
+    [data-admin-aside] { position: fixed !important; top: 0; left: 0; height: 100vh; width: 262px; z-index: 130; transform: translateX(-100%); transition: transform 280ms cubic-bezier(.2,.8,.2,1); box-shadow: 0 30px 90px oklch(17% 0.018 55 / 0.55); }
+    [data-admin-shell][data-drawer="open"] [data-admin-aside] { transform: translateX(0); }
+    [data-admin-scrim] { display: block !important; }
+    [data-admin-burger] { display: grid !important; }
+    [data-admin-search] { display: none !important; }
+    [data-stack] { grid-template-columns: 1fr !important; }
+  }
+</style>
+</helmet>
+<div data-admin-shell data-drawer="closed" style="--canvas: oklch(93.5% 0.028 68); --canvas-2: oklch(89% 0.038 62); --panel: oklch(97.5% 0.012 74); --ink: oklch(24% 0.020 60); --ink-soft: oklch(45% 0.022 60); --ink-faint: oklch(60% 0.020 60); --line: oklch(24% 0.020 60 / 0.12); --olive: oklch(54% 0.082 122); --ochre: oklch(70% 0.132 76); --terracotta: oklch(58% 0.130 45); --accent: oklch(70% 0.132 76); --espresso: oklch(22% 0.022 58); --green: oklch(58% 0.095 150); --amber: oklch(72% 0.140 72); --red: oklch(56% 0.150 28); display: grid; grid-template-columns: 264px 1fr; min-height: 100vh; background: var(--canvas); color: var(--ink); font-family: 'Newsreader', Georgia, serif; font-size: 15px; line-height: 1.5;">
+
+  <dc-import name="AdminSidebar" active="Booking requests" hint-size="264px,100vh"></dc-import>
+
+  <!-- ==================== MAIN ==================== -->
+  <div style="display: flex; flex-direction: column; min-width: 0;">
+    <dc-import name="AdminHeader" section="Audience" title="Booking requests" search="Search requests…" hint-size="100%,72px"></dc-import>
+
+    <!-- ============ CONTENT ============ -->
+    <main style="flex: 1 1 auto; padding: clamp(20px, 2.6vw, 34px); display: flex; flex-direction: column; gap: 20px; max-width: 1400px; width: 100%; box-sizing: border-box;">
+
+      <!-- stat strip -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px;">
+        <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06);">
+            <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; background: {{ s.tint }}; color: {{ s.color }}; font-size: 18px;">{{ s.icon }}</span>
+            <div style="min-width: 0;">
+              <div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 26px; line-height: 1; letter-spacing: -1px;">{{ s.value }}</div>
+              <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft); margin-top: 3px;">{{ s.label }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- tabs -->
+      <div style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); width: fit-content;">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+          <button type="button" onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}<span style="{{ t.countStyle }}">{{ t.count }}</span></button>
+        </sc-for>
+      </div>
+
+      <!-- inbox: list + detail -->
+      <div data-inbox style="display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: 20px; align-items: start;">
+        <!-- list -->
+        <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); overflow: hidden;">
+          <sc-for list="{{ requests }}" as="r" hint-placeholder-count="5">
+            <button type="button" onClick="{{ r.onSelect }}" style="{{ r.rowStyle }}">
+              <div style="display: flex; align-items: center; gap: 11px; margin-bottom: 6px;">
+                <span style="flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: {{ r.tint }}; color: {{ r.color }}; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px;">{{ r.initials }}</span>
+                <div style="flex: 1 1 auto; min-width: 0; text-align: left;">
+                  <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ r.name }}</div>
+                  <div style="font-size: 12.5px; color: var(--ink-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ r.org }}</div>
+                </div>
+                <sc-if value="{{ r.unread }}" hint-placeholder-val="{{ false }}"><span style="flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--terracotta);"></span></sc-if>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; text-align: left;">
+                <span style="{{ r.typeStyle }}">{{ r.type }}</span>
+                <span style="{{ r.statusStyle }}">{{ r.status }}</span>
+                <span style="margin-left: auto; font-family: 'Baloo 2', sans-serif; font-size: 11px; color: var(--ink-faint);">{{ r.date }}</span>
+              </div>
+            </button>
+          </sc-for>
+        </section>
+
+        <!-- detail -->
+        <section data-detail style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); overflow: hidden; position: sticky; top: 88px;">
+          <!-- detail header -->
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 22px 24px; border-bottom: 1px solid var(--line);">
+            <div style="display: flex; align-items: center; gap: 14px; min-width: 0;">
+              <span style="flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: {{ active.tint }}; color: {{ active.color }}; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 17px;">{{ active.initials }}</span>
+              <div style="min-width: 0;">
+                <h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.4px;">{{ active.name }}</h3>
+                <div style="font-size: 14px; color: var(--ink-soft);">{{ active.org }} · <a href="{{ active.mailto }}" style="text-decoration: none;">{{ active.email }}</a></div>
+              </div>
+            </div>
+            <span style="{{ active.statusStyle }}">{{ active.status }}</span>
+          </div>
+
+          <!-- meta grid -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line);">
+            <sc-for list="{{ active.meta }}" as="m" hint-placeholder-count="4">
+              <div style="padding: 14px 18px; background: var(--panel);">
+                <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">{{ m.label }}</div>
+                <div style="margin-top: 4px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14.5px;">{{ m.value }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- message -->
+          <div style="padding: 22px 24px;">
+            <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 10px;">Message</div>
+            <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--ink);">{{ active.message }}</p>
+          </div>
+
+          <!-- status pipeline -->
+          <div style="padding: 0 24px 20px;">
+            <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 10px;">Move to</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <sc-for list="{{ pipeline }}" as="p" hint-placeholder-count="4">
+                <button type="button" onClick="{{ p.onClick }}" style="{{ p.style }}">{{ p.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- reply -->
+          <div style="padding: 18px 24px; border-top: 1px solid var(--line); background: var(--canvas-2);">
+            <textarea rows="3" placeholder="Write a reply…" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); font-family: 'Newsreader', serif; font-size: 15px; line-height: 1.4; color: var(--ink); outline: none; resize: vertical;" style-focus="border-color: var(--terracotta);"></textarea>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px;">
+              <div style="display: flex; gap: 8px;">
+                <button type="button" style="padding: 8px 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12.5px;" style-hover="background: var(--canvas);">Use template ▾</button>
+                <button type="button" style="padding: 8px 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12.5px;" style-hover="background: var(--canvas);">＋ Add to calendar</button>
+              </div>
+              <button type="button" style="padding: 11px 24px; border-radius: 10px; border: none; background: var(--terracotta); color: var(--canvas); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; box-shadow: 0 10px 26px oklch(58% 0.130 45 / 0.28);" style-hover="filter: brightness(1.05);">Send reply →</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 1100}}">
+class Component extends DCLogic {
+  state = { tab: 'All', activeId: 'b1', statuses: {} };
+
+  tabConf = [
+    { label: 'All', key: 'All', count: '12' },
+    { label: 'New', key: 'New', count: '3' },
+    { label: 'In review', key: 'Review', count: '2' },
+    { label: 'Replied', key: 'Replied', count: '5' },
+    { label: 'Archived', key: 'Archived', count: '2' },
+  ];
+
+  pipelineStages = ['New', 'In review', 'Confirmed', 'Declined', 'Archived'];
+
+  data = [
+    { id: 'b1', name: 'Sarah Whitman', org: 'Pioneer Works', initials: 'SW', email: 'sarah@pioneerworks.org', type: 'Concert', status: 'New', date: 'Jul 8', unread: true, color: 'var(--canvas)', tint: 'var(--terracotta)', eventDate: 'Sep 20, 2026', budget: '$4,500', audience: '~300', location: 'Red Hook, BK', message: 'Hi! We\u2019d love to have The Brooklyn Nomads headline our fall listening series. We have a 300-cap room and full backline. Looking at a Saturday in late September \u2014 is the band available? Happy to discuss fee and travel.' },
+    { id: 'b2', name: 'Marcus Lee', org: 'Brooklyn Arts Council', initials: 'ML', email: 'marcus@brooklynarts.org', type: 'Workshop', status: 'New', date: 'Jul 7', unread: true, color: 'var(--canvas)', tint: 'var(--olive)', eventDate: 'Oct 5, 2026', budget: '$1,800', audience: '~40', location: 'Bed-Stuy, BK', message: 'We run an after-school arts program and would love an oud & maqam workshop for teens. Two hours, instruments can be provided by us. Flexible on dates in October.' },
+    { id: 'b3', name: 'Dena Haddad', org: 'NYU Kevorkian Center', initials: 'DH', email: 'dena.h@nyu.edu', type: 'School event', status: 'In review', date: 'Jul 5', unread: false, color: 'var(--canvas)', tint: 'oklch(52% 0.130 60)', eventDate: 'Nov 12, 2026', budget: '$3,200', audience: '~150', location: 'Manhattan', message: 'Inviting the ensemble for a lecture-performance on Levantine music traditions as part of our Middle East studies series. 45-min set + Q&A.' },
+    { id: 'b4', name: 'Theo Brandt', org: 'The Sultan Room', initials: 'TB', email: 'booking@sultanroom.com', type: 'Festival', status: 'Replied', date: 'Jul 2', unread: false, color: 'var(--canvas)', tint: 'var(--green)', eventDate: 'Aug 30, 2026', budget: '$5,000', audience: '~250', location: 'Bushwick, BK', message: 'Slotting acts for our summer world-music weekender. You\u2019d play the Saturday evening main slot. Can you confirm availability and hospitality needs?' },
+    { id: 'b5', name: 'Lucia Moreno', org: 'Private event', initials: 'LM', email: 'lucia.m@email.com', type: 'Private', status: 'Archived', date: 'Jun 28', unread: false, color: 'var(--canvas)', tint: 'var(--ink-faint)', eventDate: 'Jul 19, 2026', budget: '$2,000', audience: '~80', location: 'Park Slope, BK', message: 'Looking for a trio for a garden wedding reception, roughly 90 minutes of music. Is a smaller configuration possible?' },
+  ];
+
+  pill(bg, color) {
+    return 'display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.3px; background: ' + bg + '; color: ' + color + ';';
+  }
+  statusPill(k) {
+    const m = {
+      New: this.pill('oklch(58% 0.130 45 / 0.14)', 'var(--terracotta)'),
+      'In review': this.pill('oklch(72% 0.140 72 / 0.18)', 'oklch(52% 0.130 60)'),
+      Confirmed: this.pill('oklch(58% 0.095 150 / 0.16)', 'var(--green)'),
+      Replied: this.pill('oklch(58% 0.095 150 / 0.16)', 'var(--green)'),
+      Declined: this.pill('oklch(56% 0.150 28 / 0.14)', 'var(--red)'),
+      Archived: this.pill('var(--canvas-2)', 'var(--ink-soft)'),
+    };
+    return m[k] || this.pill('var(--canvas-2)', 'var(--ink-soft)');
+  }
+  typePill() { return this.pill('oklch(24% 0.020 60 / 0.06)', 'var(--ink-soft)'); }
+  tabStyle(a) {
+    return 'display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 9px; border: none; cursor: pointer; font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 13px; background: ' + (a ? 'var(--ink)' : 'transparent') + '; color: ' + (a ? 'var(--canvas)' : 'var(--ink-soft)') + ';';
+  }
+  tabCount(a) {
+    return 'font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 10.5px; padding: 1px 7px; border-radius: 999px; background: ' + (a ? 'oklch(90% 0.012 85 / 0.2)' : 'var(--canvas-2)') + '; color: ' + (a ? 'var(--canvas)' : 'var(--ink-faint)') + ';';
+  }
+
+  statusOf(r) { return this.state.statuses[r.id] || r.status; }
+
+  renderVals() {
+    const s = this.state;
+
+    const stats = [
+      { label: 'New requests', value: '3', icon: '◇', color: 'var(--terracotta)', tint: 'oklch(58% 0.130 45 / 0.14)' },
+      { label: 'Awaiting reply', value: '5', icon: '◷', color: 'var(--amber)', tint: 'oklch(72% 0.140 72 / 0.18)' },
+      { label: 'Confirmed (YTD)', value: '18', icon: '✓', color: 'var(--green)', tint: 'oklch(58% 0.095 150 / 0.16)' },
+      { label: 'Avg. response', value: '1.4d', icon: '↺', color: 'var(--olive)', tint: 'oklch(54% 0.082 122 / 0.16)' },
+    ];
+
+    const tabs = this.tabConf.map(t => {
+      const a = t.key === s.tab;
+      return { ...t, style: this.tabStyle(a), countStyle: this.tabCount(a), onClick: () => this.setState({ tab: t.key }) };
+    });
+
+    const requests = this.data.map(r => {
+      const st = this.statusOf(r);
+      const on = r.id === s.activeId;
+      return {
+        ...r,
+        status: st,
+        statusStyle: this.statusPill(st),
+        typeStyle: this.typePill(),
+        rowStyle: 'display: block; width: 100%; padding: 15px 18px; border: none; border-bottom: 1px solid var(--line); border-left: 3px solid ' + (on ? 'var(--terracotta)' : 'transparent') + '; background: ' + (on ? 'var(--canvas-2)' : 'transparent') + '; cursor: pointer; transition: background 140ms;',
+        onSelect: () => this.setState({ activeId: r.id }),
+      };
+    });
+
+    const a = this.data.find(r => r.id === s.activeId) || this.data[0];
+    const activeStatus = this.statusOf(a);
+    const active = {
+      ...a,
+      status: activeStatus,
+      statusStyle: this.statusPill(activeStatus),
+      mailto: 'mailto:' + a.email,
+      meta: [
+        { label: 'Event date', value: a.eventDate },
+        { label: 'Type', value: a.type },
+        { label: 'Est. budget', value: a.budget },
+        { label: 'Audience', value: a.audience },
+        { label: 'Location', value: a.location },
+      ],
+    };
+
+    const pipeline = this.pipelineStages.map(stage => {
+      const on = stage === activeStatus;
+      return {
+        label: stage,
+        style: 'padding: 8px 15px; border-radius: 9px; cursor: pointer; font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 12.5px; transition: all 140ms; ' + (on ? 'border: 1.5px solid var(--terracotta); background: oklch(58% 0.130 45 / 0.10); color: var(--terracotta);' : 'border: 1.5px solid var(--line); background: var(--panel); color: var(--ink-soft);'),
+        onClick: () => this.setState(prev => ({ statuses: { ...prev.statuses, [a.id]: stage } })),
+      };
+    });
+
+    return { stats, tabs, requests, active, pipeline };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: oklch(93.5% 0.028 68); }
+  ::selection { background: oklch(72% 0.130 75); color: oklch(24% 0.020 60); }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb { background: oklch(24% 0.020 60 / 0.22); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+  *::-webkit-scrollbar-thumb:hover { background: oklch(24% 0.020 60 / 0.38); background-clip: padding-box; }
+  a { color: var(--terracotta); }
+  a:hover { color: var(--espresso); }
+  [data-admin-burger] { display: none; }
+  [data-admin-scrim] { display: none; }
+  @media (max-width: 900px) {
+    [data-admin-shell] { grid-template-columns: 1fr !important; }
+    [data-admin-aside] { position: fixed !important; top: 0; left: 0; height: 100vh; width: 262px; z-index: 130; transform: translateX(-100%); transition: transform 280ms cubic-bezier(.2,.8,.2,1); box-shadow: 0 30px 90px oklch(17% 0.018 55 / 0.55); }
+    [data-admin-shell][data-drawer="open"] [data-admin-aside] { transform: translateX(0); }
+    [data-admin-scrim] { display: block !important; }
+    [data-admin-burger] { display: grid !important; }
+    [data-admin-search] { display: none !important; }
+    [data-stack] { grid-template-columns: 1fr !important; }
+  }
+</style>
+</helmet>
+<div data-admin-shell data-drawer="closed" style="--canvas: oklch(93.5% 0.028 68); --canvas-2: oklch(89% 0.038 62); --panel: oklch(97.5% 0.012 74); --ink: oklch(24% 0.020 60); --ink-soft: oklch(45% 0.022 60); --ink-faint: oklch(60% 0.020 60); --line: oklch(24% 0.020 60 / 0.12); --olive: oklch(54% 0.082 122); --ochre: oklch(70% 0.132 76); --terracotta: oklch(58% 0.130 45); --accent: oklch(70% 0.132 76); --espresso: oklch(22% 0.022 58); --green: oklch(58% 0.095 150); --amber: oklch(72% 0.140 72); --red: oklch(56% 0.150 28); display: grid; grid-template-columns: 264px 1fr; min-height: 100vh; background: var(--canvas); color: var(--ink); font-family: 'Newsreader', Georgia, serif; font-size: 15px; line-height: 1.5;">
+
+  <dc-import name="AdminSidebar" active="Analytics" hint-size="264px,100vh"></dc-import>
+
+  <!-- ==================== MAIN ==================== -->
+  <div style="display: flex; flex-direction: column; min-width: 0;">
+    <dc-import name="AdminHeader" section="Overview" title="Analytics" search="Search reports…" hint-size="100%,72px"></dc-import>
+
+    <!-- ============ CONTENT ============ -->
+    <main style="flex: 1 1 auto; padding: clamp(20px, 2.6vw, 34px); display: flex; flex-direction: column; gap: 22px; max-width: 1400px; width: 100%; box-sizing: border-box;">
+
+      <!-- range selector -->
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+        <div style="font-family: 'Newsreader', serif; font-size: 15px; color: var(--ink-soft);">Traffic &amp; engagement across the public site.</div>
+        <div style="display: flex; gap: 4px; padding: 4px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line);">
+          <sc-for list="{{ ranges }}" as="r" hint-placeholder-count="4">
+            <button type="button" onClick="{{ r.onClick }}" style="{{ r.style }}">{{ r.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- KPI cards -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px;">
+        <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+          <div style="padding: 18px 20px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06);">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+              <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-soft);">{{ k.label }}</span>
+              <span aria-hidden="true" style="display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: {{ k.tint }}; color: {{ k.color }}; font-size: 15px;">{{ k.icon }}</span>
+            </div>
+            <div style="margin-top: 10px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 30px; line-height: 1; letter-spacing: -1.2px;">{{ k.value }}</div>
+            <div style="margin-top: 6px; display: flex; align-items: center; gap: 7px;">
+              <span style="display: inline-flex; align-items: center; gap: 3px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: {{ k.deltaTint }}; color: {{ k.deltaColor }};">{{ k.delta }}</span>
+              <span style="font-size: 12.5px; color: var(--ink-faint);">vs prev.</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- main traffic chart -->
+      <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); padding: 22px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px;">
+          <div>
+            <h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.4px;">Visitors</h3>
+            <p style="margin: 4px 0 0; font-size: 13px; color: var(--ink-faint);">Daily visitors · last 14 days</p>
+          </div>
+          <div style="display: flex; gap: 16px; font-family: 'Baloo 2', sans-serif; font-size: 12px; color: var(--ink-soft);">
+            <span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: var(--terracotta);"></span> Visitors</span>
+            <span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: oklch(70% 0.132 76 / 0.5);"></span> Pageviews</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: flex-end; gap: clamp(4px, 1vw, 10px); height: 230px; padding: 18px 2px 0;">
+          <sc-for list="{{ chart }}" as="c" hint-placeholder-count="14">
+            <div style="flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end;">
+              <div style="position: relative; width: 100%; max-width: 30px; height: {{ c.pv }}; display: flex; align-items: flex-end;">
+                <div style="position: absolute; inset: 0; border-radius: 6px 6px 0 0; background: oklch(70% 0.132 76 / 0.32);"></div>
+                <div style="position: relative; width: 100%; border-radius: 6px 6px 0 0; background: var(--terracotta); height: {{ c.v }};"></div>
+              </div>
+              <span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 10px; color: var(--ink-faint);">{{ c.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <!-- top pages + sources -->
+      <div data-stack style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start;">
+        <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); padding: 20px;">
+          <h3 style="margin: 0 0 4px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.4px;">Top pages</h3>
+          <p style="margin: 0 0 16px; font-size: 13px; color: var(--ink-faint);">Views · this month</p>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <sc-for list="{{ pages }}" as="p" hint-placeholder-count="6">
+              <div>
+                <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 5px;">
+                  <span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13.5px;">{{ p.name }}</span>
+                  <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; color: var(--ink-soft);">{{ p.views }}</span>
+                </div>
+                <div style="height: 8px; border-radius: 999px; background: var(--canvas-2); overflow: hidden;"><div style="height: 100%; width: {{ p.pct }}; background: {{ p.color }};"></div></div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+        <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); padding: 20px;">
+          <h3 style="margin: 0 0 4px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.4px;">Traffic sources</h3>
+          <p style="margin: 0 0 16px; font-size: 13px; color: var(--ink-faint);">How visitors arrive</p>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <sc-for list="{{ sources }}" as="src" hint-placeholder-count="5">
+              <div>
+                <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 5px;">
+                  <span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13.5px;">{{ src.name }}</span>
+                  <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; color: var(--ink-soft);">{{ src.pct }}</span>
+                </div>
+                <div style="height: 8px; border-radius: 999px; background: var(--canvas-2); overflow: hidden;"><div style="height: 100%; width: {{ src.pct }}; background: {{ src.color }};"></div></div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+
+      <!-- devices + geo + conversions -->
+      <div data-stack style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start;">
+        <!-- devices donut-ish -->
+        <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); padding: 20px;">
+          <h3 style="margin: 0 0 16px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: -0.3px;">Devices</h3>
+          <div style="display: flex; align-items: center; gap: 18px;">
+            <div style="flex: none; width: 96px; height: 96px; border-radius: 50%; background: {{ deviceRing }}; display: grid; place-items: center;">
+              <div style="width: 58px; height: 58px; border-radius: 50%; background: var(--panel); display: grid; place-items: center; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 15px;">64%</div>
+            </div>
+            <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px;">
+              <sc-for list="{{ devices }}" as="d" hint-placeholder-count="3">
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 13px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{ d.color }};"></span><span style="flex: 1 1 auto; font-family: 'Baloo 2', sans-serif; font-weight: 600;">{{ d.name }}</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--ink-soft);">{{ d.pct }}</span></div>
+              </sc-for>
+            </div>
+          </div>
+        </section>
+        <!-- top locations -->
+        <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); padding: 20px;">
+          <h3 style="margin: 0 0 16px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: -0.3px;">Top locations</h3>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <sc-for list="{{ locations }}" as="l" hint-placeholder-count="5">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="flex: 1 1 auto; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13.5px;">{{ l.name }}</span>
+                <div style="flex: none; width: 80px; height: 6px; border-radius: 999px; background: var(--canvas-2); overflow: hidden;"><div style="height: 100%; width: {{ l.pct }}; background: var(--olive);"></div></div>
+                <span style="flex: none; width: 40px; text-align: right; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12.5px; color: var(--ink-soft);">{{ l.pct }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+        <!-- conversions -->
+        <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); padding: 20px;">
+          <h3 style="margin: 0 0 16px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: -0.3px;">Goals</h3>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <sc-for list="{{ goals }}" as="g" hint-placeholder-count="4">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: {{ g.tint }}; color: {{ g.color }}; font-size: 15px;">{{ g.icon }}</span>
+                <div style="flex: 1 1 auto; min-width: 0;"><div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; line-height: 1;">{{ g.value }}</div><div style="font-size: 12px; color: var(--ink-faint);">{{ g.label }}</div></div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 1200}}">
+class Component extends DCLogic {
+  state = { range: '28d' };
+
+  rangeConf = [
+    { label: '7d', key: '7d' }, { label: '28d', key: '28d' }, { label: '3m', key: '3m' }, { label: '12m', key: '12m' },
+  ];
+
+  rangeBtn(a) {
+    return 'padding: 7px 15px; border-radius: 8px; border: none; cursor: pointer; font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 12.5px; background: ' + (a ? 'var(--ink)' : 'transparent') + '; color: ' + (a ? 'var(--canvas)' : 'var(--ink-faint)') + ';';
+  }
+
+  renderVals() {
+    const s = this.state;
+
+    const ranges = this.rangeConf.map(r => ({ ...r, style: this.rangeBtn(r.key === s.range), onClick: () => this.setState({ range: r.key }) }));
+
+    const kpis = [
+      { label: 'Visitors', value: '14.2k', icon: '◔', color: 'var(--terracotta)', tint: 'oklch(58% 0.130 45 / 0.14)', delta: '↑ 11%', deltaColor: 'var(--green)', deltaTint: 'oklch(58% 0.095 150 / 0.16)' },
+      { label: 'Pageviews', value: '38.6k', icon: '▤', color: 'var(--olive)', tint: 'oklch(54% 0.082 122 / 0.16)', delta: '↑ 8%', deltaColor: 'var(--green)', deltaTint: 'oklch(58% 0.095 150 / 0.16)' },
+      { label: 'Avg. time', value: '2m 14s', icon: '◷', color: 'oklch(52% 0.130 60)', tint: 'oklch(70% 0.132 76 / 0.18)', delta: '↑ 6%', deltaColor: 'var(--green)', deltaTint: 'oklch(58% 0.095 150 / 0.16)' },
+      { label: 'Bounce rate', value: '41%', icon: '↩', color: 'var(--amber)', tint: 'oklch(72% 0.140 72 / 0.18)', delta: '↓ 2%', deltaColor: 'var(--green)', deltaTint: 'oklch(58% 0.095 150 / 0.16)' },
+    ];
+
+    const chartRaw = [
+      { label: 'M', v: 60, pv: 78 }, { label: 'T', v: 72, pv: 90 }, { label: 'W', v: 85, pv: 96 }, { label: 'T', v: 70, pv: 84 },
+      { label: 'F', v: 92, pv: 100 }, { label: 'S', v: 64, pv: 80 }, { label: 'S', v: 58, pv: 72 },
+      { label: 'M', v: 76, pv: 88 }, { label: 'T', v: 88, pv: 95 }, { label: 'W', v: 95, pv: 100 }, { label: 'T', v: 82, pv: 92 },
+      { label: 'F', v: 100, pv: 100 }, { label: 'S', v: 70, pv: 84 }, { label: 'S', v: 66, pv: 78 },
+    ];
+    const chart = chartRaw.map(c => ({ label: c.label, v: c.v + '%', pv: c.pv + '%' }));
+
+    const pages = [
+      { name: 'Home', views: '8,240', pct: '100%', color: 'var(--terracotta)' },
+      { name: 'Shows', views: '5,120', pct: '62%', color: 'var(--ochre)' },
+      { name: 'Projects / Hanzala', views: '3,880', pct: '47%', color: 'var(--olive)' },
+      { name: 'Watch & Listen', views: '2,410', pct: '29%', color: 'oklch(52% 0.130 60)' },
+      { name: 'Merch', views: '1,650', pct: '20%', color: 'var(--ink-faint)' },
+      { name: 'About', views: '1,120', pct: '14%', color: 'var(--ink-faint)' },
+    ];
+
+    const sources = [
+      { name: 'Direct', pct: '38%', color: 'var(--terracotta)' },
+      { name: 'Instagram', pct: '27%', color: 'var(--ochre)' },
+      { name: 'Search', pct: '19%', color: 'var(--olive)' },
+      { name: 'Newsletter', pct: '11%', color: 'oklch(52% 0.130 60)' },
+      { name: 'Referral', pct: '5%', color: 'var(--ink-faint)' },
+    ];
+
+    const devices = [
+      { name: 'Mobile', pct: '64%', color: 'var(--terracotta)' },
+      { name: 'Desktop', pct: '30%', color: 'var(--olive)' },
+      { name: 'Tablet', pct: '6%', color: 'var(--ochre)' },
+    ];
+    const deviceRing = 'conic-gradient(var(--terracotta) 0 64%, var(--olive) 64% 94%, var(--ochre) 94% 100%)';
+
+    const locations = [
+      { name: 'New York', pct: '52%' },
+      { name: 'Rest of US', pct: '24%' },
+      { name: 'UK', pct: '9%' },
+      { name: 'Germany', pct: '6%' },
+      { name: 'Other', pct: '9%' },
+    ];
+
+    const goals = [
+      { label: 'Ticket clicks', value: '1,240', icon: '🎟', color: 'var(--terracotta)', tint: 'oklch(58% 0.130 45 / 0.14)' },
+      { label: 'Newsletter sign-ups', value: '271', icon: '✉', color: 'var(--olive)', tint: 'oklch(54% 0.082 122 / 0.16)' },
+      { label: 'Booking requests', value: '12', icon: '◇', color: 'oklch(52% 0.130 60)', tint: 'oklch(70% 0.132 76 / 0.18)' },
+      { label: 'Merch orders', value: '38', icon: '⬡', color: 'var(--green)', tint: 'oklch(58% 0.095 150 / 0.16)' },
+    ];
+
+    return { ranges, kpis, chart, pages, sources, devices, deviceRing, locations, goals };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: oklch(93.5% 0.028 68); }
+  ::selection { background: oklch(72% 0.130 75); color: oklch(24% 0.020 60); }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb { background: oklch(24% 0.020 60 / 0.22); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+  *::-webkit-scrollbar-thumb:hover { background: oklch(24% 0.020 60 / 0.38); background-clip: padding-box; }
+  a { color: var(--terracotta); }
+  a:hover { color: var(--espresso); }
+  [data-admin-burger] { display: none; }
+  [data-admin-scrim] { display: none; }
+  @media (max-width: 900px) {
+    [data-admin-shell] { grid-template-columns: 1fr !important; }
+    [data-admin-aside] { position: fixed !important; top: 0; left: 0; height: 100vh; width: 262px; z-index: 130; transform: translateX(-100%); transition: transform 280ms cubic-bezier(.2,.8,.2,1); box-shadow: 0 30px 90px oklch(17% 0.018 55 / 0.55); }
+    [data-admin-shell][data-drawer="open"] [data-admin-aside] { transform: translateX(0); }
+    [data-admin-scrim] { display: block !important; }
+    [data-admin-burger] { display: grid !important; }
+    [data-admin-search] { display: none !important; }
+    [data-stack] { grid-template-columns: 1fr !important; }
+  }
+  @media (max-width: 620px) {
+    [data-order-drawer] { width: 100% !important; }
+    [data-hide-narrow] { display: none !important; }
+  }
+</style>
+</helmet>
+<div data-admin-shell data-drawer="closed" style="--canvas: oklch(93.5% 0.028 68); --canvas-2: oklch(89% 0.038 62); --panel: oklch(97.5% 0.012 74); --ink: oklch(24% 0.020 60); --ink-soft: oklch(45% 0.022 60); --ink-faint: oklch(60% 0.020 60); --line: oklch(24% 0.020 60 / 0.12); --olive: oklch(54% 0.082 122); --ochre: oklch(70% 0.132 76); --terracotta: oklch(58% 0.130 45); --accent: oklch(70% 0.132 76); --espresso: oklch(22% 0.022 58); --green: oklch(58% 0.095 150); --amber: oklch(72% 0.140 72); --red: oklch(56% 0.150 28); display: grid; grid-template-columns: 264px 1fr; min-height: 100vh; background: var(--canvas); color: var(--ink); font-family: 'Newsreader', Georgia, serif; font-size: 15px; line-height: 1.5;">
+
+  <dc-import name="AdminSidebar" active="Orders" hint-size="264px,100vh"></dc-import>
+
+  <!-- ==================== MAIN ==================== -->
+  <div style="display: flex; flex-direction: column; min-width: 0;">
+    <dc-import name="AdminHeader" section="Content" title="Orders" search="Search order # or customer…" action="New order" actionicon="＋" hint-size="100%,72px"></dc-import>
+
+    <!-- ============ CONTENT ============ -->
+    <main style="flex: 1 1 auto; padding: clamp(20px, 2.6vw, 34px); display: flex; flex-direction: column; gap: 22px; max-width: 1400px; width: 100%; box-sizing: border-box;">
+
+      <!-- stat strip -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px;">
+        <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06);">
+            <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; background: {{ s.tint }}; color: {{ s.color }}; font-size: 18px;">{{ s.icon }}</span>
+            <div style="min-width: 0;">
+              <div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 26px; line-height: 1; letter-spacing: -1px;">{{ s.value }}</div>
+              <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft); margin-top: 3px;">{{ s.label }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- toolbar: status tabs -->
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between;">
+        <div style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line);">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6">
+            <button type="button" onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}<span style="{{ t.countStyle }}">{{ t.count }}</span></button>
+          </sc-for>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button type="button" style="display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="background: var(--canvas-2);">⤓ Export</button>
+        </div>
+      </div>
+
+      <!-- orders table -->
+      <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); overflow: hidden;">
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+            <thead>
+              <tr style="text-align: left; background: var(--canvas-2);">
+                <th style="padding: 12px 20px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Order</th>
+                <th style="padding: 12px 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Customer</th>
+                <th data-hide-narrow style="padding: 12px 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Items</th>
+                <th style="padding: 12px 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint); text-align: right;">Total</th>
+                <th data-hide-narrow style="padding: 12px 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Date</th>
+                <th style="padding: 12px 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Fulfillment</th>
+                <th style="padding: 12px 20px; width: 40px;"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{ orders }}" as="o" hint-placeholder-count="8">
+                <tr onClick="{{ o.onOpen }}" style="{{ o.trStyle }}" style-hover="background: var(--canvas-2);">
+                  <td style="padding: 13px 20px; font-family: ui-monospace, monospace; font-size: 13px; font-weight: 600; color: var(--ink);">{{ o.id }}</td>
+                  <td style="padding: 13px 12px;">
+                    <div style="display: flex; align-items: center; gap: 11px;">
+                      <span style="flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: {{ o.tint }}; color: var(--canvas); font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px;">{{ o.initials }}</span>
+                      <div style="min-width: 0;">
+                        <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px;">{{ o.customer }}</div>
+                        <div style="font-size: 12px; color: var(--ink-faint);">{{ o.email }}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td data-hide-narrow style="padding: 13px 12px; color: var(--ink-soft);">{{ o.itemsSummary }}</td>
+                  <td style="padding: 13px 12px; text-align: right; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 14px;">{{ o.totalLabel }}</td>
+                  <td data-hide-narrow style="padding: 13px 12px; white-space: nowrap; color: var(--ink-soft);">{{ o.date }}</td>
+                  <td style="padding: 13px 12px;"><span style="{{ o.statusStyle }}">{{ o.statusDot }}{{ o.status }}</span></td>
+                  <td style="padding: 13px 20px; text-align: right;"><button type="button" onClick="{{ o.onMenu }}" style="width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer;" style-hover="background: var(--canvas);">⋯</button></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 40px 20px; text-align: center; color: var(--ink-faint); font-size: 14px;">No orders in this status.</div>
+        </sc-if>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-top: 1px solid var(--line);">
+          <span style="font-size: 13.5px; color: var(--ink-faint);">{{ countLabel }}</span>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <button type="button" style="width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-faint); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700;">‹</button>
+            <button type="button" style="width: 34px; height: 34px; border-radius: 9px; border: none; background: var(--ink); color: var(--canvas); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700;">1</button>
+            <button type="button" style="width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700;" style-hover="background: var(--canvas-2);">2</button>
+            <button type="button" style="width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700;" style-hover="background: var(--canvas-2);">›</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== ORDER DETAIL DRAWER ==================== -->
+  <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ onCloseDrawer }}" style="position: fixed; inset: 0; z-index: 200; background: oklch(22% 0.022 58 / 0.5); backdrop-filter: blur(3px);"></div>
+    <aside data-order-drawer onClick="{{ stop }}" style="position: fixed; top: 0; right: 0; z-index: 201; width: min(460px, 100%); height: 100vh; display: flex; flex-direction: column; background: var(--panel); box-shadow: -30px 0 90px oklch(22% 0.022 58 / 0.35);">
+      <!-- drawer head -->
+      <div style="flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 20px 24px; border-bottom: 1px solid var(--line);">
+        <div style="min-width: 0;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="font-family: ui-monospace, monospace; font-weight: 600; font-size: 15px; color: var(--ink);">{{ activeOrder.id }}</span>
+            <span style="{{ activeOrder.statusStyle }}">{{ activeOrder.statusDot }}{{ activeOrder.status }}</span>
+          </div>
+          <div style="margin-top: 4px; font-size: 13px; color: var(--ink-faint);">Placed {{ activeOrder.date }}</div>
+        </div>
+        <button type="button" onClick="{{ onCloseDrawer }}" style="flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer; font-size: 16px;" style-hover="background: var(--canvas-2);">✕</button>
+      </div>
+
+      <!-- drawer body -->
+      <div style="flex: 1 1 auto; overflow-y: auto; padding: 22px 24px; display: flex; flex-direction: column; gap: 24px;">
+
+        <!-- customer -->
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: {{ activeOrder.tint }}; color: var(--canvas); font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px;">{{ activeOrder.initials }}</span>
+          <div style="min-width: 0;">
+            <div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: -0.3px;">{{ activeOrder.customer }}</div>
+            <div style="font-size: 13px; color: var(--ink-faint);">{{ activeOrder.email }}</div>
+          </div>
+        </div>
+
+        <!-- fulfillment pipeline -->
+        <div>
+          <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 12px;">Fulfillment</div>
+          <sc-if value="{{ isRefunded }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; background: oklch(56% 0.150 28 / 0.1); border: 1px solid oklch(56% 0.150 28 / 0.3);">
+              <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--red); color: var(--canvas); font-weight: 800;">↩</span>
+              <div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; color: var(--red);">Order refunded</div><div style="font-size: 13px; color: var(--ink-soft);">{{ activeOrder.totalLabel }} returned to customer.</div></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ showPipeline }}" hint-placeholder-val="{{ true }}">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0; margin-bottom: 16px;">
+                <sc-for list="{{ pipeline }}" as="p" hint-placeholder-count="4">
+                  <div style="display: flex; align-items: center; flex: {{ p.flex }};">
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+                      <span style="{{ p.dotStyle }}">{{ p.mark }}</span>
+                      <span style="{{ p.labelStyle }}">{{ p.label }}</span>
+                    </div>
+                    <sc-if value="{{ p.hasBar }}" hint-placeholder-val="{{ true }}">
+                      <div style="{{ p.barStyle }}"></div>
+                    </sc-if>
+                  </div>
+                </sc-for>
+              </div>
+              <sc-if value="{{ showAdvance }}" hint-placeholder-val="{{ true }}">
+                <button type="button" onClick="{{ onAdvance }}" style="width: 100%; padding: 12px; border-radius: 11px; border: none; background: var(--terracotta); color: var(--canvas); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13.5px; letter-spacing: 0.3px; box-shadow: 0 10px 24px oklch(58% 0.130 45 / 0.26);" style-hover="filter: brightness(1.05);">{{ advanceLabel }}</button>
+              </sc-if>
+              <sc-if value="{{ isDelivered }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px; border-radius: 11px; background: oklch(58% 0.095 150 / 0.14); color: var(--green); font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13.5px;">✓ Order fulfilled</div>
+              </sc-if>
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- tracking -->
+        <sc-if value="{{ showTracking }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <label style="display: block; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 8px;">Tracking number</label>
+            <div style="display: flex; gap: 8px;">
+              <input type="text" value="{{ trackingValue }}" onInput="{{ onTracking }}" placeholder="e.g. 9400 1000 0000 0000" style="flex: 1 1 auto; min-width: 0; box-sizing: border-box; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: ui-monospace, monospace; font-size: 13px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" />
+              <button type="button" style="flex: none; padding: 11px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="background: var(--canvas-2);">Save</button>
+            </div>
+            <div style="margin-top: 6px; font-size: 12.5px; color: var(--ink-faint);">USPS · customer is notified when saved.</div>
+          </div>
+        </sc-if>
+
+        <!-- line items -->
+        <div>
+          <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 12px;">Items</div>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <sc-for list="{{ activeOrder.items }}" as="it" hint-placeholder-count="2">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div style="flex: none; width: 44px; height: 44px; border-radius: 10px; background: repeating-linear-gradient(135deg, {{ it.accent }} 0 8px, {{ it.accent2 }} 8px 16px);"></div>
+                <div style="flex: 1 1 auto; min-width: 0;">
+                  <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px;">{{ it.title }}</div>
+                  <div style="font-size: 12.5px; color: var(--ink-faint);">{{ it.meta }}</div>
+                </div>
+                <div style="flex: none; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 14px;">{{ it.lineLabel }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- totals -->
+        <div style="padding: 16px 18px; border-radius: 12px; background: var(--canvas); border: 1px solid var(--line);">
+          <div style="display: flex; justify-content: space-between; font-size: 14px; color: var(--ink-soft); margin-bottom: 8px;"><span>Subtotal</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--ink);">{{ activeOrder.subtotalLabel }}</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 14px; color: var(--ink-soft); margin-bottom: 8px;"><span>Shipping</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--ink);">{{ activeOrder.shipLabel }}</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 14px; color: var(--ink-soft); padding-bottom: 10px; border-bottom: 1px solid var(--line);"><span>Tax</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--ink);">{{ activeOrder.taxLabel }}</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px;"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px;">Total</span><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.5px;">{{ activeOrder.totalLabel }}</span></div>
+        </div>
+
+        <!-- shipping address -->
+        <div>
+          <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 12px;">Shipping address</div>
+          <div style="padding: 14px 16px; border-radius: 12px; background: var(--canvas); border: 1px solid var(--line); font-size: 14px; line-height: 1.55; color: var(--ink);">
+            <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700;">{{ activeOrder.customer }}</div>
+            <div style="color: var(--ink-soft);">{{ activeOrder.addr1 }}</div>
+            <div style="color: var(--ink-soft);">{{ activeOrder.addr2 }}</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </sc-if>
+
+  <!-- ==================== NEW ORDER MODAL ==================== -->
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ onCloseModal }}" style="position: fixed; inset: 0; z-index: 210; display: grid; place-items: center; padding: 24px; background: oklch(22% 0.022 58 / 0.5); backdrop-filter: blur(3px);">
+      <div onClick="{{ stop }}" style="width: min(480px, 100%); background: var(--panel); border-radius: 18px; box-shadow: 0 40px 90px oklch(22% 0.022 58 / 0.4); overflow: hidden;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px; border-bottom: 1px solid var(--line);">
+          <div style="display: flex; align-items: center; gap: 12px;"><span aria-hidden="true" style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: oklch(58% 0.130 45 / 0.14); color: var(--terracotta); font-size: 18px;">▤</span><h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.4px;">New order</h3></div>
+          <button type="button" onClick="{{ onCloseModal }}" style="display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer; font-size: 16px;" style-hover="background: var(--canvas-2);">✕</button>
+        </div>
+        <div style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div><label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Customer name</label><input type="text" placeholder="e.g. Sarah Whitman" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 15px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" /></div>
+          <div><label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Email</label><input type="email" placeholder="you@email.com" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 15px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" /></div>
+          <div><label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Product</label><select style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 14px; color: var(--ink); outline: none; cursor: pointer;"><option>Hanzala — Vinyl LP</option><option>Dar — Risograph Print</option><option>Oud &amp; Stoop Tote</option><option>Brownstone Tee</option><option>Maqam Zine</option><option>Stoop Sessions Cassette</option></select></div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; padding: 18px 24px; border-top: 1px solid var(--line); background: var(--canvas-2);">
+          <button type="button" onClick="{{ onCloseModal }}" style="padding: 11px 20px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="background: var(--canvas);">Cancel</button>
+          <button type="button" onClick="{{ onCloseModal }}" style="padding: 11px 22px; border-radius: 10px; border: none; background: var(--terracotta); color: var(--canvas); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="filter: brightness(1.05);">Create order</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  state = { tab: 'All', activeId: null, modalOpen: false, statusOverride: {}, tracking: {} };
+
+  componentDidMount() {
+    this._onAction = () => this.setState({ modalOpen: true });
+    window.addEventListener('bn:admin-action', this._onAction);
+  }
+  componentWillUnmount() {
+    if (this._onAction) window.removeEventListener('bn:admin-action', this._onAction);
+  }
+
+  stages = ['New', 'Packing', 'Shipped', 'Delivered'];
+
+  money(n) { return '$' + n.toFixed(0); }
+
+  pill(bg, color) {
+    return 'display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.3px; white-space: nowrap; background: ' + bg + '; color: ' + color + ';';
+  }
+  statusStyle(k) {
+    const m = {
+      New: this.pill('oklch(58% 0.130 45 / 0.14)', 'var(--terracotta)'),
+      Packing: this.pill('oklch(72% 0.140 72 / 0.18)', 'oklch(52% 0.130 60)'),
+      Shipped: this.pill('oklch(54% 0.082 122 / 0.18)', 'var(--olive)'),
+      Delivered: this.pill('oklch(58% 0.095 150 / 0.16)', 'var(--green)'),
+      Refunded: this.pill('oklch(56% 0.150 28 / 0.14)', 'var(--red)'),
+    };
+    return m[k] || this.pill('var(--canvas-2)', 'var(--ink-soft)');
+  }
+  dot(color) {
+    return React.createElement('span', { style: { flex: 'none', width: '7px', height: '7px', borderRadius: '50%', background: color, display: 'inline-block' } });
+  }
+  statusDot(k) {
+    const c = { New: 'var(--terracotta)', Packing: 'oklch(52% 0.130 60)', Shipped: 'var(--olive)', Delivered: 'var(--green)', Refunded: 'var(--red)' };
+    return this.dot(c[k] || 'var(--ink-faint)');
+  }
+  tabStyle(a) {
+    return 'display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 9px; border: none; cursor: pointer; font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 13px; background: ' + (a ? 'var(--ink)' : 'transparent') + '; color: ' + (a ? 'var(--canvas)' : 'var(--ink-soft)') + ';';
+  }
+  tabCount(a) {
+    return 'font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 10.5px; padding: 1px 7px; border-radius: 999px; background: ' + (a ? 'oklch(90% 0.012 85 / 0.2)' : 'var(--canvas-2)') + '; color: ' + (a ? 'var(--canvas)' : 'var(--ink-faint)') + ';';
+  }
+
+  rawOrders() {
+    const P = {
+      vinyl: { title: 'Hanzala — Vinyl LP', price: 28, accent: 'oklch(58% 0.130 45)', accent2: 'oklch(54% 0.128 44)' },
+      riso: { title: 'Dar — Risograph Print', price: 35, accent: 'oklch(54% 0.082 122)', accent2: 'oklch(50% 0.080 122)' },
+      tote: { title: 'Oud & Stoop Tote', price: 24, accent: 'oklch(70% 0.132 76)', accent2: 'oklch(66% 0.128 74)' },
+      tee: { title: 'Brownstone Tee', price: 30, accent: 'oklch(48% 0.045 60)', accent2: 'oklch(44% 0.040 60)' },
+      zine: { title: 'Maqam Zine', price: 14, accent: 'oklch(50% 0.110 320)', accent2: 'oklch(46% 0.105 320)' },
+      tape: { title: 'Stoop Sessions Cassette', price: 12, accent: 'oklch(56% 0.095 150)', accent2: 'oklch(52% 0.090 150)' },
+    };
+    const li = (p, qty) => ({ ...P[p], qty });
+    return [
+      { id: '#BN-1042', customer: 'Sarah Whitman', email: 'sarah.w@email.com', initials: 'SW', tint: 'var(--terracotta)', date: 'Jul 8, 2026', status: 'Shipped', ship: 6, tax: 2, tracking: '9400 1108 9876 5432 1098 76', addr1: '214 Vanderbilt Ave, Apt 3', addr2: 'Brooklyn, NY 11205', items: [li('tee', 1), li('tote', 1)] },
+      { id: '#BN-1041', customer: 'Marcus Lee', email: 'marcus.lee@email.com', initials: 'ML', tint: 'var(--olive)', date: 'Jul 6, 2026', status: 'Packing', ship: 0, tax: 0, tracking: '', addr1: '88 Nassau St', addr2: 'Brooklyn, NY 11201', items: [li('vinyl', 1)] },
+      { id: '#BN-1040', customer: 'Dena Haddad', email: 'dena.h@email.com', initials: 'DH', tint: 'oklch(52% 0.130 60)', date: 'Jul 5, 2026', status: 'Shipped', ship: 5, tax: 0, tracking: '9400 1108 1122 3344 5566 77', addr1: '1120 Fulton St', addr2: 'Brooklyn, NY 11238', items: [li('riso', 1), li('tote', 1), li('zine', 1)] },
+      { id: '#BN-1039', customer: 'Theo Brandt', email: 'theo.b@email.com', initials: 'TB', tint: 'var(--green)', date: 'Jul 3, 2026', status: 'New', ship: 0, tax: 0, tracking: '', addr1: '47 Bergen St, 2F', addr2: 'Brooklyn, NY 11201', items: [li('tote', 1)] },
+      { id: '#BN-1038', customer: 'Amira Fadel', email: 'amira.f@email.com', initials: 'AF', tint: 'var(--terracotta)', date: 'Jul 1, 2026', status: 'Delivered', ship: 6, tax: 0, tracking: '9400 1108 5544 3322 1100 99', addr1: '330 Court St', addr2: 'Brooklyn, NY 11231', items: [li('vinyl', 1), li('tee', 1)] },
+      { id: '#BN-1037', customer: 'Jonah Reyes', email: 'jonah.r@email.com', initials: 'JR', tint: 'oklch(48% 0.045 60)', date: 'Jun 28, 2026', status: 'Delivered', ship: 0, tax: 0, tracking: '9400 1108 0099 8877 6655 44', addr1: '19 India St', addr2: 'Brooklyn, NY 11222', items: [li('tape', 1)] },
+      { id: '#BN-1036', customer: 'Priya Nair', email: 'priya.n@email.com', initials: 'PN', tint: 'var(--olive)', date: 'Jun 25, 2026', status: 'Refunded', ship: 0, tax: 0, tracking: '', addr1: '76 Dean St', addr2: 'Brooklyn, NY 11201', items: [li('riso', 1)] },
+      { id: '#BN-1035', customer: 'Sam Okoro', email: 'sam.o@email.com', initials: 'SO', tint: 'oklch(52% 0.130 60)', date: 'Jun 22, 2026', status: 'New', ship: 5, tax: 0, tracking: '', addr1: '502 Myrtle Ave', addr2: 'Brooklyn, NY 11205', items: [li('zine', 2)] },
+      { id: '#BN-1034', customer: 'Lena Cruz', email: 'lena.c@email.com', initials: 'LC', tint: 'var(--green)', date: 'Jun 20, 2026', status: 'Packing', ship: 6, tax: 0, tracking: '', addr1: '245 DeKalb Ave', addr2: 'Brooklyn, NY 11205', items: [li('tee', 1), li('tote', 1), li('tape', 1)] },
+    ].map(o => {
+      const subtotal = o.items.reduce((a, it) => a + it.price * it.qty, 0);
+      const total = subtotal + o.ship + o.tax;
+      const count = o.items.reduce((a, it) => a + it.qty, 0);
+      return { ...o, subtotal, total, count };
+    });
+  }
+
+  decorate(o) {
+    const status = this.state.statusOverride[o.id] || o.status;
+    const first = o.items[0];
+    const more = o.items.length - 1;
+    const itemsSummary = more > 0 ? (first.title + ' + ' + more + ' more') : first.title;
+    return {
+      ...o,
+      status,
+      statusStyle: this.statusStyle(status),
+      statusDot: this.statusDot(status),
+      itemsSummary,
+      totalLabel: this.money(o.total),
+      subtotalLabel: this.money(o.subtotal),
+      shipLabel: o.ship === 0 ? 'Free' : this.money(o.ship),
+      taxLabel: this.money(o.tax),
+      items: o.items.map(it => ({
+        ...it,
+        meta: 'Qty ' + it.qty + ' · ' + this.money(it.price) + ' ea',
+        lineLabel: this.money(it.price * it.qty),
+      })),
+    };
+  }
+
+  buildPipeline(status) {
+    const idx = this.stages.indexOf(status);
+    return this.stages.map((label, i) => {
+      const done = i <= idx;
+      const current = i === idx;
+      const barGap = i < this.stages.length - 1;
+      return {
+        label,
+        mark: done ? '✓' : (i + 1) + '',
+        flex: barGap ? '1 1 auto' : 'none',
+        hasBar: barGap,
+        dotStyle: 'flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-family: \'Baloo 2\', sans-serif; font-weight: 800; font-size: 12px; ' + (done ? 'background: var(--terracotta); color: var(--canvas);' : 'background: var(--canvas-2); color: var(--ink-faint);') + (current ? ' box-shadow: 0 0 0 4px oklch(58% 0.130 45 / 0.18);' : ''),
+        labelStyle: 'font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.3px; ' + (done ? 'color: var(--ink);' : 'color: var(--ink-faint);'),
+        barStyle: 'flex: 1 1 auto; height: 3px; margin: 0 6px 20px; border-radius: 999px; background: ' + (i < idx ? 'var(--terracotta)' : 'var(--line)') + ';',
+      };
+    });
+  }
+
+  renderVals() {
+    const s = this.state;
+    const all = this.rawOrders().map(o => this.decorate(o));
+
+    // counts by (overridden) status
+    const counts = { All: all.length, New: 0, Packing: 0, Shipped: 0, Delivered: 0, Refunded: 0 };
+    all.forEach(o => { counts[o.status] = (counts[o.status] || 0) + 1; });
+
+    const tabConf = ['All', 'New', 'Packing', 'Shipped', 'Delivered', 'Refunded'];
+    const tabs = tabConf.map(k => {
+      const a = k === s.tab;
+      return { label: k, count: counts[k] + '', style: this.tabStyle(a), countStyle: this.tabCount(a), onClick: () => this.setState({ tab: k }) };
+    });
+
+    let list = all;
+    if (s.tab !== 'All') list = all.filter(o => o.status === s.tab);
+
+    const orders = list.map((o, i) => ({
+      ...o,
+      trStyle: 'cursor: pointer; transition: background 140ms; ' + (i === 0 ? '' : 'border-top: 1px solid var(--line);') + (o.id === s.activeId ? ' background: oklch(58% 0.130 45 / 0.06);' : ''),
+      onOpen: () => this.setState({ activeId: o.id }),
+      onMenu: (e) => { e.stopPropagation(); this.setState({ activeId: o.id }); },
+    }));
+
+    // active order
+    const activeRaw = s.activeId ? all.find(o => o.id === s.activeId) : null;
+    let vals = {
+      stats: [
+        { label: 'Orders (30d)', value: '38', icon: '▤', color: 'var(--terracotta)', tint: 'oklch(58% 0.130 45 / 0.14)' },
+        { label: 'Revenue (30d)', value: '$4.2k', icon: '$', color: 'var(--green)', tint: 'oklch(58% 0.095 150 / 0.16)' },
+        { label: 'Avg order value', value: '$46', icon: '◇', color: 'var(--olive)', tint: 'oklch(54% 0.082 122 / 0.16)' },
+        { label: 'To fulfill', value: (counts.New + counts.Packing) + '', icon: '!', color: 'var(--amber)', tint: 'oklch(72% 0.140 72 / 0.18)' },
+      ],
+      tabs, orders,
+      isEmpty: list.length === 0,
+      countLabel: 'Showing ' + list.length + ' of ' + all.length + ' orders',
+      drawerOpen: !!activeRaw,
+      modalOpen: s.modalOpen,
+      onCloseDrawer: () => this.setState({ activeId: null }),
+      onCloseModal: () => this.setState({ modalOpen: false }),
+      stop: (e) => e.stopPropagation(),
+    };
+
+    if (activeRaw) {
+      const status = activeRaw.status;
+      const idx = this.stages.indexOf(status);
+      const isRefunded = status === 'Refunded';
+      const isDelivered = status === 'Delivered';
+      const nextLabels = { New: 'Mark as packing', Packing: 'Mark as shipped', Shipped: 'Mark as delivered' };
+      const nextStatus = idx >= 0 && idx < 3 ? this.stages[idx + 1] : null;
+      vals.activeOrder = activeRaw;
+      vals.isRefunded = isRefunded;
+      vals.showPipeline = !isRefunded;
+      vals.isDelivered = isDelivered;
+      vals.pipeline = this.buildPipeline(status);
+      vals.showAdvance = !!nextStatus;
+      vals.advanceLabel = nextStatus ? nextLabels[status] + ' →' : '';
+      vals.onAdvance = () => nextStatus && this.setState(st => ({ statusOverride: { ...st.statusOverride, [activeRaw.id]: nextStatus } }));
+      vals.showTracking = status === 'Packing' || status === 'Shipped' || status === 'Delivered';
+      const tv = s.tracking[activeRaw.id] !== undefined ? s.tracking[activeRaw.id] : (activeRaw.tracking || '');
+      vals.trackingValue = tv;
+      vals.onTracking = (e) => { const v = e.target.value; this.setState(st => ({ tracking: { ...st.tracking, [activeRaw.id]: v } })); };
+    }
+
+    return vals;
+  }
+}
+</script>
+</body>
+</html>
