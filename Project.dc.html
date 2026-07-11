@@ -39,7 +39,7 @@
     <a href="Projects.dc.html" data-reveal="0" style="position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 10px; margin-bottom: clamp(24px, 4vw, 44px); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: oklch(90% 0.012 85 / 0.8); text-decoration: none;" style-hover="color: var(--canvas);">&larr; All projects</a>
     <div style="position: relative; z-index: 2; max-width: 24ch;">
       <div data-reveal="40" style="display: inline-flex; align-items: center; gap: 12px; margin-bottom: 20px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent);"><span style="width: 9px; height: 9px; border-radius: 50%; background: var(--accent);"></span> {{ proj.kind }}</div>
-      <h1 data-reveal="80" style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(3rem, 1.4rem + 9vw, 8rem); line-height: 0.9; letter-spacing: -2px;">{{ proj.name }}</h1>
+      <h1 data-reveal="80" style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2.6rem, 1.4rem + 6vw, 6.6rem); line-height: 0.9; letter-spacing: -2px;">{{ proj.name }}</h1>
     </div>
     <p data-reveal="140" style="position: relative; z-index: 2; margin: clamp(22px, 3vw, 34px) 0 clamp(28px, 4vw, 40px); max-width: 48ch; font-size: clamp(18px, 1.5vw, 24px); line-height: 1.45; color: oklch(92% 0.012 85);">{{ proj.tagline }}</p>
     <div data-reveal="200" style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 14px;">
@@ -199,40 +199,13 @@
       <p style="margin: 0 0 28px; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; color: oklch(90% 0.012 85 / 0.85);">This project can be adapted for concerts, schools, festivals, cultural institutions, and community gatherings. One inquiry, one human reply.</p>
       <div style="display: flex; flex-wrap: wrap; gap: 14px;">
         <a href="Contact.dc.html" onClick="{{ onInvite }}" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; border-radius: 999px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.6px; text-transform: uppercase; background: var(--accent); color: var(--accent-ink); text-decoration: none; transition: transform 200ms;" style-hover="transform: translateY(-2px);">Invite this project &rarr;</a>
-        <a href="Contact.dc.html" style="display: inline-flex; align-items: center; padding: 16px 32px; border-radius: 999px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.6px; text-transform: uppercase; background: transparent; color: var(--canvas); border: 1.5px solid oklch(90% 0.012 85 / 0.4); text-decoration: none; transition: border-color 200ms;" style-hover="border-color: var(--canvas);">Sponsor / support</a>
+        <a href="Contact.dc.html" onClick="{{ onInvite }}" style="display: inline-flex; align-items: center; padding: 16px 32px; border-radius: 999px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.6px; text-transform: uppercase; background: transparent; color: var(--canvas); border: 1.5px solid oklch(90% 0.012 85 / 0.4); text-decoration: none; transition: border-color 200ms;" style-hover="border-color: var(--canvas);">Sponsor / support</a>
       </div>
     </div>
   </section>
 
   <!-- ===================== FOOTER ===================== -->
-  <footer style="position: relative; overflow: hidden; background: var(--espresso); color: var(--canvas); padding: clamp(2.2rem, 1.6rem + 2.6vw, 4rem) clamp(18px, 5vw, 72px) clamp(2rem, 3vw, 3.5rem); border-top: 1px solid oklch(70% 0.04 80 / 0.16);">
-    <div style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: clamp(2rem, 4vw, 4.5rem);">
-      <div style="display: flex; flex-direction: column; gap: 12px;">
-        <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: oklch(70% 0.132 76);">Explore</span>
-        <a href="Shows.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Shows</a>
-        <a href="Projects.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Projects</a>
-        <a href="About.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">About</a>
-        <a href="WatchListen.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Watch &amp; Listen</a>
-        <a href="Merch.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Merch</a>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 12px;">
-        <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: oklch(70% 0.132 76);">Connect</span>
-        <a href="Contact.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Book Us</a>
-        <a href="EPK.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">EPK / For Presenters</a>
-        <a href="Contact.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Partner With Us</a>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 12px;">
-        <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: oklch(70% 0.132 76);">Follow</span>
-        <a href="#" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Instagram</a>
-        <a href="#" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">YouTube</a>
-        <a href="#" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Bandcamp</a>
-      </div>
-    </div>
-    <div style="position: relative; z-index: 2; margin-top: clamp(2.5rem, 4vw, 3.5rem); padding-top: 26px; border-top: 1px solid oklch(70% 0.04 80 / 0.2); display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;">
-      <img src="assets/wordmark.png" alt="The Brooklyn Nomads" style="height: clamp(34px, 4vw, 52px); width: auto; filter: invert(1) sepia(0.22) saturate(0.55) brightness(1.06); opacity: 0.92;" />
-      <span style="font-family: 'Baloo 2', sans-serif; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: oklch(90% 0.012 85 / 0.55);">&copy; 2026 The Brooklyn Nomads &middot; Made in Brooklyn</span>
-    </div>
-  </footer>
+  <dc-import name="Footer" hint-size="100%,560px"></dc-import>
 
 </div>
 </x-dc>

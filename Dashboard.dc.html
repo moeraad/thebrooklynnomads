@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: oklch(93.5% 0.028 68); }
+  ::selection { background: oklch(72% 0.130 75); color: oklch(24% 0.020 60); }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb { background: oklch(24% 0.020 60 / 0.22); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+  *::-webkit-scrollbar-thumb:hover { background: oklch(24% 0.020 60 / 0.38); background-clip: padding-box; }
+  a { color: var(--terracotta); }
+  a:hover { color: var(--espresso); }
+  [data-admin-burger] { display: none; }
+  [data-admin-scrim] { display: none; }
+  @media (max-width: 900px) {
+    [data-admin-shell] { grid-template-columns: 1fr !important; }
+    [data-admin-aside] { position: fixed !important; top: 0; left: 0; height: 100vh; width: 262px; z-index: 130; transform: translateX(-100%); transition: transform 280ms cubic-bezier(.2,.8,.2,1); box-shadow: 0 30px 90px oklch(17% 0.018 55 / 0.55); }
+    [data-admin-shell][data-drawer="open"] [data-admin-aside] { transform: translateX(0); }
+    [data-admin-scrim] { display: block !important; }
+    [data-admin-burger] { display: grid !important; }
+    [data-admin-search] { display: none !important; }
+    [data-stack] { grid-template-columns: 1fr !important; }
+    [data-admin-sticky] { position: static !important; top: auto !important; }
+  }
+</style>
+</helmet>
+<div data-admin-shell data-drawer="{{ drawerState }}" style="--canvas: oklch(93.5% 0.028 68); --canvas-2: oklch(89% 0.038 62); --panel: oklch(97.5% 0.012 74); --ink: oklch(24% 0.020 60); --ink-soft: oklch(45% 0.022 60); --ink-faint: oklch(60% 0.020 60); --line: oklch(24% 0.020 60 / 0.12); --olive: oklch(54% 0.082 122); --ochre: oklch(70% 0.132 76); --terracotta: oklch(58% 0.130 45); --accent: oklch(70% 0.132 76); --espresso: oklch(22% 0.022 58); --espresso-2: oklch(27% 0.024 58); --green: oklch(58% 0.095 150); --amber: oklch(72% 0.140 72); --red: oklch(56% 0.150 28); display: grid; grid-template-columns: 264px 1fr; min-height: 100vh; background: var(--canvas); color: var(--ink); font-family: 'Newsreader', Georgia, serif; font-size: 15px; line-height: 1.5;">
+
+  <!-- ==================== SIDEBAR ==================== -->
+  <aside data-admin-aside style="position: sticky; top: 0; align-self: start; height: 100vh; display: flex; flex-direction: column; background: var(--espresso); color: oklch(90% 0.012 85 / 0.9); border-right: 1px solid oklch(0% 0 0 / 0.3);">
+    <!-- brand -->
+    <div style="display: flex; align-items: center; gap: 11px; padding: 20px 22px 18px; border-bottom: 1px solid oklch(70% 0.04 80 / 0.14);">
+      <div style="flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--ochre); color: var(--espresso); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px; letter-spacing: -1px;">BN</div>
+      <div style="min-width: 0;">
+        <div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 15px; line-height: 1.05; color: var(--canvas); letter-spacing: -0.2px;">Brooklyn Nomads</div>
+        <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--ochre);">Control Panel</div>
+      </div>
+    </div>
+
+    <!-- nav -->
+    <nav style="flex: 1 1 auto; overflow-y: auto; padding: 14px 12px 8px;">
+      <sc-for list="{{ navSections }}" as="sec" hint-placeholder-count="4">
+        <div style="margin-bottom: 16px;">
+          <div style="padding: 6px 12px 8px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; color: oklch(70% 0.04 80 / 0.5);">{{ sec.title }}</div>
+          <sc-for list="{{ sec.items }}" as="item" hint-placeholder-count="4">
+            <a href="{{ item.href }}" onClick="{{ item.onClick }}" style="{{ item.style }}" style-hover="{{ item.hoverStyle }}">
+              <span aria-hidden="true" style="flex: none; width: 18px; text-align: center; font-size: 15px; opacity: 0.9;">{{ item.icon }}</span>
+              <span style="flex: 1 1 auto; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: 0.2px;">{{ item.label }}</span>
+              <sc-if value="{{ item.badge }}" hint-placeholder-val="{{ false }}">
+                <span style="{{ item.badgeStyle }}">{{ item.badge }}</span>
+              </sc-if>
+            </a>
+          </sc-for>
+        </div>
+      </sc-for>
+    </nav>
+
+    <!-- live site + user -->
+    <div style="padding: 12px; border-top: 1px solid oklch(70% 0.04 80 / 0.14); display: flex; flex-direction: column; gap: 10px;">
+      <a href="Home.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 9px; padding: 10px; border-radius: 10px; border: 1px solid oklch(70% 0.04 80 / 0.22); color: oklch(90% 0.012 85 / 0.9); text-decoration: none; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; transition: background 160ms, border-color 160ms;" style-hover="background: oklch(70% 0.04 80 / 0.08); border-color: oklch(70% 0.04 80 / 0.4);">↗ View live site</a>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 8px 6px;">
+        <div style="flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--terracotta); color: var(--canvas); font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;">RS</div>
+        <div style="flex: 1 1 auto; min-width: 0;">
+          <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; color: var(--canvas); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Rami S.</div>
+          <div style="font-size: 11.5px; color: oklch(90% 0.012 85 / 0.55);">Admin</div>
+        </div>
+        <button type="button" style="flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; border: none; background: transparent; color: oklch(90% 0.012 85 / 0.6); cursor: pointer; font-size: 15px;" style-hover="background: oklch(70% 0.04 80 / 0.1);">⋯</button>
+      </div>
+    </div>
+  </aside>
+
+  <div data-admin-scrim onClick="{{ onCloseDrawer }}" aria-hidden="true" style="position: fixed; inset: 0; z-index: 120; background: oklch(22% 0.022 58 / 0.5); backdrop-filter: blur(2px);"></div>
+
+  <!-- ==================== MAIN ==================== -->
+  <div style="display: flex; flex-direction: column; min-width: 0;">
+
+    <!-- header -->
+    <header style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 18px; padding: 14px clamp(18px, 3vw, 34px); background: oklch(94% 0.020 80 / 0.85); backdrop-filter: blur(12px) saturate(1.1); -webkit-backdrop-filter: blur(12px) saturate(1.1); border-bottom: 1px solid var(--line);">
+      <button type="button" data-admin-burger onClick="{{ onToggleDrawer }}" aria-label="Open menu" style="flex: none; place-items: center; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font-size: 18px;">☰</button>
+      <div style="min-width: 0; flex: none;">
+        <div style="display: flex; align-items: center; gap: 8px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-faint);">
+          <span>Control Panel</span><span style="opacity: 0.5;">/</span><span style="color: var(--terracotta);">Dashboard</span>
+        </div>
+        <h1 style="margin: 2px 0 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.6px; line-height: 1;">Dashboard</h1>
+      </div>
+
+      <!-- search -->
+      <div data-admin-search style="flex: 1 1 auto; max-width: 420px; margin-left: 8px; display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line);">
+        <span aria-hidden="true" style="color: var(--ink-faint); font-size: 14px;">⌕</span>
+        <input type="text" placeholder="Search shows, projects, people…" style="flex: 1 1 auto; min-width: 0; border: none; background: transparent; outline: none; font-family: 'Newsreader', serif; font-size: 14px; color: var(--ink);" />
+        <span style="flex: none; font-family: 'Baloo 2', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; color: var(--ink-faint); border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px;">⌘K</span>
+      </div>
+
+      <div style="flex: none; display: flex; align-items: center; gap: 10px; margin-left: auto;">
+        <!-- notifications -->
+        <div style="position: relative;">
+          <button type="button" onClick="{{ onToggleNotif }}" aria-label="Notifications" style="position: relative; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font-size: 17px; transition: background 160ms;" style-hover="background: var(--canvas-2);">
+            ◔
+            <span style="position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--terracotta); border: 2px solid var(--panel);"></span>
+          </button>
+          <sc-if value="{{ notifOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="position: absolute; top: calc(100% + 10px); right: 0; z-index: 60; width: 320px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 54px oklch(22% 0.022 58 / 0.22); overflow: hidden;">
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line);">
+                <span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 14px;">Notifications</span>
+                <a href="#" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.4px; text-transform: uppercase; text-decoration: none;">Mark all read</a>
+              </div>
+              <sc-for list="{{ notifications }}" as="n" hint-placeholder-count="3">
+                <div style="display: flex; gap: 11px; padding: 13px 16px; border-bottom: 1px solid var(--line);">
+                  <span style="flex: none; margin-top: 2px; width: 9px; height: 9px; border-radius: 50%; background: {{ n.color }};"></span>
+                  <div style="min-width: 0;">
+                    <div style="font-size: 14px; line-height: 1.35; color: var(--ink);">{{ n.text }}</div>
+                    <div style="margin-top: 2px; font-family: 'Baloo 2', sans-serif; font-size: 11px; letter-spacing: 0.3px; color: var(--ink-faint);">{{ n.time }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- quick add -->
+        <div style="position: relative;">
+          <button type="button" onClick="{{ onToggleAdd }}" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px; border: none; cursor: pointer; background: var(--terracotta); color: var(--canvas); font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.4px; text-transform: uppercase; box-shadow: 0 10px 26px oklch(58% 0.130 45 / 0.28); transition: transform 160ms;" style-hover="transform: translateY(-1px);">＋ New</button>
+          <sc-if value="{{ addOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="position: absolute; top: calc(100% + 10px); right: 0; z-index: 60; width: 220px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 54px oklch(22% 0.022 58 / 0.22); padding: 8px;">
+              <sc-for list="{{ addActions }}" as="a" hint-placeholder-count="4">
+                <button type="button" onClick="{{ a.onClick }}" style="display: flex; align-items: center; gap: 11px; width: 100%; padding: 10px 12px; border: none; border-radius: 9px; background: transparent; color: var(--ink); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13.5px; text-align: left; transition: background 140ms;" style-hover="background: var(--canvas-2);">
+                  <span aria-hidden="true" style="width: 18px; text-align: center;">{{ a.icon }}</span>{{ a.label }}
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ CONTENT AREA ============ -->
+    <main style="flex: 1 1 auto; padding: clamp(20px, 2.6vw, 34px); display: flex; flex-direction: column; gap: 24px; max-width: 1400px; width: 100%; box-sizing: border-box;">
+
+      <!-- welcome + alert -->
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
+        <div>
+          <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ochre);">Saturday · July 11, 2026</div>
+          <h2 style="margin: 4px 0 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.8px; line-height: 1;">Ahlan, Rami 👋</h2>
+          <p style="margin: 6px 0 0; font-size: 16px; color: var(--ink-soft);">Here's what's happening across the site this week.</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button type="button" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.3px;" style-hover="background: var(--canvas-2);">⤓ Export</button>
+          <button type="button" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px; border: none; background: var(--ink); color: var(--canvas); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.3px;" style-hover="background: var(--espresso);">View reports →</button>
+        </div>
+      </div>
+
+      <!-- alert banner -->
+      <div style="display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 12px; background: oklch(72% 0.140 72 / 0.14); border: 1px solid oklch(72% 0.140 72 / 0.4);">
+        <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--amber); color: var(--espresso); font-weight: 800;">!</span>
+        <div style="flex: 1 1 auto; min-width: 0;">
+          <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px;">3 booking requests</span>
+          <span style="font-size: 15px; color: var(--ink-soft);"> are awaiting your response — the oldest is 4 days old.</span>
+        </div>
+        <a href="#" style="flex: none; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; text-decoration: none; white-space: nowrap;">Review now →</a>
+      </div>
+
+      <!-- KPI cards -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px;">
+        <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+          <div style="position: relative; overflow: hidden; padding: 20px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06);">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+              <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--ink-soft);">{{ s.label }}</span>
+              <span aria-hidden="true" style="display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: {{ s.tint }}; color: {{ s.color }}; font-size: 16px;">{{ s.icon }}</span>
+            </div>
+            <div style="margin-top: 12px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 34px; line-height: 1; letter-spacing: -1.4px;">{{ s.value }}</div>
+            <div style="margin-top: 8px; display: flex; align-items: center; gap: 7px;">
+              <span style="display: inline-flex; align-items: center; gap: 3px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: {{ s.deltaTint }}; color: {{ s.deltaColor }};">{{ s.delta }}</span>
+              <span style="font-size: 13px; color: var(--ink-faint);">{{ s.sub }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- two-column: shows table + side rail -->
+      <div data-stack style="display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px; align-items: start;">
+
+        <!-- upcoming shows panel with tabs -->
+        __NOOP__
+            <h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.4px;">Shows</h3>
+            <a href="ShowsAdmin.dc.html" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; text-decoration: none;">Manage all →</a>
+          </div>
+          <!-- tabs -->
+          <div style="display: flex; gap: 4px; padding: 12px 20px 0; border-bottom: 1px solid var(--line);">
+            <sc-for list="{{ showTabs }}" as="t" hint-placeholder-count="3">
+              <button type="button" onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}<span style="{{ t.countStyle }}">{{ t.count }}</span></button>
+            </sc-for>
+          </div>
+          <!-- table -->
+          <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+              <thead>
+                <tr style="text-align: left;">
+                  <th style="padding: 12px 20px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Event</th>
+                  <th style="padding: 12px 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Date</th>
+                  <th style="padding: 12px 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Status</th>
+                  <th style="padding: 12px 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint); text-align: right;">Tickets</th>
+                  <th style="padding: 12px 20px; width: 40px;"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <sc-for list="{{ shows }}" as="row" hint-placeholder-count="5">
+                  <tr style="border-top: 1px solid var(--line); transition: background 140ms;" style-hover="background: var(--canvas-2);">
+                    <td style="padding: 14px 20px;">
+                      <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; background: {{ row.tint }}; color: {{ row.accent }};">
+                          <span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 16px; line-height: 1;">{{ row.day }}</span>
+                          <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 9px; letter-spacing: 0.6px; text-transform: uppercase;">{{ row.mon }}</span>
+                        </div>
+                        <div style="min-width: 0;">
+                          <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14.5px; color: var(--ink);">{{ row.title }}</div>
+                          <div style="font-size: 13px; color: var(--ink-faint);">{{ row.venue }}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td style="padding: 14px 12px; white-space: nowrap; color: var(--ink-soft);">{{ row.date }}</td>
+                    <td style="padding: 14px 12px;"><span style="{{ row.statusStyle }}">{{ row.status }}</span></td>
+                    <td style="padding: 14px 12px; text-align: right;">
+                      <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; color: var(--ink);">{{ row.sold }}</div>
+                      <div style="width: 68px; height: 5px; margin: 4px 0 0 auto; border-radius: 999px; background: var(--canvas-2); overflow: hidden;"><div style="height: 100%; width: {{ row.pct }}; background: {{ row.accent }};"></div></div>
+                    </td>
+                    <td style="padding: 14px 20px; text-align: right;"><button type="button" style="width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer;" style-hover="background: var(--canvas-2);">⋯</button></td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- side rail -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <!-- activity feed -->
+          <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); padding: 18px 20px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+              <h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 16px;">Recent activity</h3>
+              <a href="#" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.3px; text-transform: uppercase; text-decoration: none;">All</a>
+            </div>
+            <div style="display: flex; flex-direction: column;">
+              <sc-for list="{{ activity }}" as="a" hint-placeholder-count="4">
+                <div style="display: flex; gap: 12px; padding-bottom: 16px;">
+                  <div style="flex: none; display: flex; flex-direction: column; align-items: center;">
+                    <span style="width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: {{ a.tint }}; color: {{ a.color }}; font-size: 13px;">{{ a.icon }}</span>
+                    <span style="flex: 1 1 auto; width: 2px; margin-top: 4px; background: var(--line);"></span>
+                  </div>
+                  <div style="min-width: 0; padding-bottom: 2px;">
+                    <div style="font-size: 14px; line-height: 1.4; color: var(--ink);"><strong style="font-family: 'Baloo 2', sans-serif; font-weight: 700;">{{ a.who }}</strong> {{ a.what }}</div>
+                    <div style="margin-top: 2px; font-family: 'Baloo 2', sans-serif; font-size: 11px; letter-spacing: 0.3px; color: var(--ink-faint);">{{ a.time }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+
+          <!-- content tasks / checklist -->
+          <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); padding: 18px 20px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+              <h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 16px;">Site health</h3>
+              <span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 14px; color: var(--olive);">{{ healthPct }}</span>
+            </div>
+            <div style="height: 7px; border-radius: 999px; background: var(--canvas-2); overflow: hidden; margin-bottom: 14px;"><div style="height: 100%; width: {{ healthPct }}; background: linear-gradient(90deg, var(--olive), var(--ochre));"></div></div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <sc-for list="{{ tasks }}" as="t" hint-placeholder-count="4">
+                <label style="display: flex; align-items: center; gap: 11px; cursor: pointer;">
+                  <span style="flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid {{ t.boxBorder }}; background: {{ t.boxBg }}; color: var(--canvas); font-size: 12px; font-weight: 800;">{{ t.check }}</span>
+                  <span style="flex: 1 1 auto; font-size: 14px; color: {{ t.textColor }}; text-decoration: {{ t.strike }};">{{ t.label }}</span>
+                </label>
+              </sc-for>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- chart + audience split -->
+      <div data-stack style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: start;">
+        <!-- subscriber growth chart -->
+        <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); padding: 20px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px;">
+            <div>
+              <h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.4px;">Newsletter growth</h3>
+              <p style="margin: 4px 0 0; font-size: 14px; color: var(--ink-faint);">New subscribers · last 8 months</p>
+            </div>
+            <div style="display: flex; gap: 4px; padding: 4px; border-radius: 10px; background: var(--canvas-2);">
+              <sc-for list="{{ ranges }}" as="r" hint-placeholder-count="3">
+                <button type="button" onClick="{{ r.onClick }}" style="{{ r.style }}">{{ r.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <!-- bar chart -->
+          <div style="display: flex; align-items: flex-end; gap: clamp(8px, 2vw, 20px); height: 200px; padding: 20px 4px 0;">
+            <sc-for list="{{ chart }}" as="c" hint-placeholder-count="8">
+              <div style="flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end;">
+                <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; color: var(--ink-soft);">{{ c.value }}</span>
+                <div style="width: 100%; max-width: 42px; border-radius: 8px 8px 3px 3px; background: {{ c.color }}; height: {{ c.h }}; transition: height 400ms cubic-bezier(0.16,1,0.3,1);"></div>
+                <span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-faint);">{{ c.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+
+        <!-- traffic sources / donut-ish -->
+        <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); padding: 20px;">
+          <h3 style="margin: 0 0 4px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.4px;">Top pages</h3>
+          <p style="margin: 0 0 16px; font-size: 14px; color: var(--ink-faint);">Views · this month</p>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <sc-for list="{{ pages }}" as="p" hint-placeholder-count="5">
+              <div>
+                <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 5px;">
+                  <span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13.5px;">{{ p.name }}</span>
+                  <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; color: var(--ink-soft);">{{ p.views }}</span>
+                </div>
+                <div style="height: 8px; border-radius: 999px; background: var(--canvas-2); overflow: hidden;"><div style="height: 100%; width: {{ p.pct }}; background: {{ p.color }};"></div></div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+
+      <!-- booking requests table -->
+      <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); overflow: hidden;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--line);">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.4px;">Booking requests</h3>
+            <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; padding: 3px 9px; border-radius: 999px; background: oklch(58% 0.130 45 / 0.14); color: var(--terracotta);">3 new</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <button type="button" style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px;" style-hover="background: var(--canvas-2);">⛃ Filter</button>
+            <a href="Contact.dc.html" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; text-decoration: none;">Inbox →</a>
+          </div>
+        </div>
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+            <thead>
+              <tr style="text-align: left;">
+                <th style="padding: 11px 20px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);"><input type="checkbox" style="accent-color: var(--terracotta);" /></th>
+                <th style="padding: 11px 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Requester</th>
+                <th style="padding: 11px 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Type</th>
+                <th style="padding: 11px 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Date</th>
+                <th style="padding: 11px 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint);">Status</th>
+                <th style="padding: 11px 20px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-faint); text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{ bookings }}" as="b" hint-placeholder-count="4">
+                <tr style="border-top: 1px solid var(--line); transition: background 140ms;" style-hover="background: var(--canvas-2);">
+                  <td style="padding: 13px 20px;"><input type="checkbox" style="accent-color: var(--terracotta);" /></td>
+                  <td style="padding: 13px 12px;">
+                    <div style="display: flex; align-items: center; gap: 11px;">
+                      <span style="flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: {{ b.tint }}; color: {{ b.color }}; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px;">{{ b.initials }}</span>
+                      <div style="min-width: 0;">
+                        <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px;">{{ b.name }}</div>
+                        <div style="font-size: 12.5px; color: var(--ink-faint);">{{ b.org }}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="padding: 13px 12px; color: var(--ink-soft);">{{ b.type }}</td>
+                  <td style="padding: 13px 12px; white-space: nowrap; color: var(--ink-soft);">{{ b.date }}</td>
+                  <td style="padding: 13px 12px;"><span style="{{ b.statusStyle }}">{{ b.status }}</span></td>
+                  <td style="padding: 13px 20px; text-align: right; white-space: nowrap;">
+                    <button type="button" style="padding: 7px 13px; border-radius: 8px; border: none; background: var(--ink); color: var(--canvas); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px;" style-hover="background: var(--espresso);">Reply</button>
+                    <button type="button" style="margin-left: 6px; padding: 7px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px;" style-hover="background: var(--canvas-2);">⋯</button>
+                  </td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- quick actions + settings preview (form elements showcase) -->
+      <div data-stack style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start;">
+        <!-- quick actions grid -->
+        <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); padding: 20px;">
+          <h3 style="margin: 0 0 16px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.4px;">Quick actions</h3>
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+            <sc-for list="{{ quickActions }}" as="q" hint-placeholder-count="4">
+              <button type="button" onClick="{{ q.onClick }}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--canvas); cursor: pointer; text-align: left; transition: transform 160ms, border-color 160ms, box-shadow 160ms;" style-hover="transform: translateY(-2px); border-color: {{ q.color }}; box-shadow: 0 12px 26px oklch(22% 0.022 58 / 0.1);">
+                <span aria-hidden="true" style="display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: {{ q.tint }}; color: {{ q.color }}; font-size: 18px;">{{ q.icon }}</span>
+                <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14.5px; color: var(--ink);">{{ q.label }}</span>
+                <span style="font-size: 12.5px; color: var(--ink-faint); line-height: 1.35;">{{ q.desc }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </section>
+
+        <!-- settings / form controls preview -->
+        <section style="border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); padding: 20px;">
+          <h3 style="margin: 0 0 4px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.4px;">Site preferences</h3>
+          <p style="margin: 0 0 18px; font-size: 14px; color: var(--ink-faint);">A sample of the form controls used across the panel.</p>
+
+          <!-- text input -->
+          <div style="margin-bottom: 16px;">
+            <label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Announcement banner</label>
+            <input type="text" value="New album ‘Hanzala’ out now" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 15px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" />
+          </div>
+
+          <!-- select -->
+          <div style="margin-bottom: 16px;">
+            <label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Default landing section</label>
+            <select style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 14px; color: var(--ink); outline: none; cursor: pointer;">
+              <option>Next Up — Shows</option>
+              <option>Featured Projects</option>
+              <option>Watch &amp; Listen</option>
+            </select>
+          </div>
+
+          <!-- toggles -->
+          <div style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--line); padding-top: 14px;">
+            <sc-for list="{{ toggles }}" as="tg" hint-placeholder-count="3">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 9px 0;">
+                <div style="min-width: 0;">
+                  <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px;">{{ tg.label }}</div>
+                  <div style="font-size: 12.5px; color: var(--ink-faint);">{{ tg.desc }}</div>
+                </div>
+                <button type="button" onClick="{{ tg.onClick }}" role="switch" aria-checked="{{ tg.aria }}" style="flex: none; position: relative; width: 46px; height: 26px; border-radius: 999px; border: none; cursor: pointer; background: {{ tg.trackBg }}; transition: background 200ms;">
+                  <span style="position: absolute; top: 3px; left: {{ tg.knobLeft }}; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px oklch(22% 0.022 58 / 0.35); transition: left 200ms cubic-bezier(0.16,1,0.3,1);"></span>
+                </button>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line);">
+            <button type="button" style="padding: 11px 20px; border-radius: 10px; border: none; background: var(--terracotta); color: var(--canvas); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.3px;" style-hover="filter: brightness(1.05);">Save changes</button>
+            <button type="button" style="padding: 11px 20px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--ink-soft); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="background: var(--canvas-2);">Discard</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- footer -->
+      <footer style="margin-top: 6px; padding: 22px 4px 8px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;">
+        <div style="display: flex; align-items: center; gap: 12px; color: var(--ink-faint);">
+          <span style="display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: var(--espresso); color: var(--ochre); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 12px;">BN</span>
+          <span style="font-family: 'Baloo 2', sans-serif; font-size: 12px; letter-spacing: 0.4px;">Brooklyn Nomads Control Panel · v1.0</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 18px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12.5px;">
+          <a href="#" style="text-decoration: none; color: var(--ink-soft);" style-hover="color: var(--ink);">Documentation</a>
+          <a href="#" style="text-decoration: none; color: var(--ink-soft);" style-hover="color: var(--ink);">Support</a>
+          <a href="#" style="text-decoration: none; color: var(--ink-soft);" style-hover="color: var(--ink);">Changelog</a>
+          <span style="color: var(--ink-faint);">© 2026 · Made in Brooklyn</span>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- ==================== MODAL ==================== -->
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ onCloseModal }}" style="position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; background: oklch(22% 0.022 58 / 0.5); backdrop-filter: blur(3px);">
+      <div onClick="{{ stop }}" style="width: min(520px, 100%); background: var(--panel); border-radius: 18px; box-shadow: 0 40px 90px oklch(22% 0.022 58 / 0.4); overflow: hidden;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px; border-bottom: 1px solid var(--line);">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span aria-hidden="true" style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: oklch(58% 0.130 45 / 0.14); color: var(--terracotta); font-size: 19px;">♪</span>
+            <h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.4px;">Add a new show</h3>
+          </div>
+          <button type="button" onClick="{{ onCloseModal }}" style="display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer; font-size: 16px;" style-hover="background: var(--canvas-2);">✕</button>
+        </div>
+        <div style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div>
+            <label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Show title</label>
+            <input type="text" placeholder="e.g. Hanzala — Live Premiere" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 15px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" />
+          </div>
+          <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+            <div style="flex: 1 1 160px;">
+              <label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Date</label>
+              <input type="date" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Baloo 2', sans-serif; font-size: 14px; color: var(--ink); outline: none;" />
+            </div>
+            <div style="flex: 1 1 160px;">
+              <label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Type</label>
+              <select style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 14px; color: var(--ink); outline: none; cursor: pointer;">
+                <option>Concert</option><option>Workshop</option><option>Free · Live</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Venue</label>
+            <input type="text" placeholder="Roulette · Boerum Hill, Brooklyn" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 15px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" />
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; padding: 18px 24px; border-top: 1px solid var(--line); background: var(--canvas-2);">
+          <button type="button" onClick="{{ onCloseModal }}" style="padding: 11px 20px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="background: var(--canvas);">Cancel</button>
+          <button type="button" onClick="{{ onCloseModal }}" style="padding: 11px 22px; border-radius: 10px; border: none; background: var(--terracotta); color: var(--canvas); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="filter: brightness(1.05);">Publish show</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 1400}}">
+class Component extends DCLogic {
+  state = {
+    drawerOpen: false,
+    nav: 'Dashboard',
+    notifOpen: false,
+    addOpen: false,
+    modalOpen: false,
+    showTab: 'Upcoming',
+    range: '30d',
+    tasksDone: { seo: true, alt: true, epk: false, merch: false },
+    toggles: { motion: true, tickets: true, maintenance: false },
+  };
+
+  navConf = [
+    { title: 'Overview', items: [
+      { label: 'Dashboard', icon: '▦', key: 'Dashboard', href: 'Dashboard.dc.html' },
+      { label: 'Analytics', icon: '◔', key: 'Analytics' },
+    ]},
+    { title: 'Content', items: [
+      { label: 'Shows & Events', icon: '♪', key: 'Shows', badge: '2', href: 'ShowsAdmin.dc.html' },
+      { label: 'Projects', icon: '◈', key: 'Projects', href: 'ProjectsAdmin.dc.html' },
+      { label: 'Watch & Listen', icon: '▶', key: 'Media' },
+      { label: 'Merch', icon: '⬡', key: 'Merch' },
+      { label: 'Pages', icon: '❏', key: 'Pages' },
+      { label: 'Media library', icon: '⬚', key: 'Library' },
+    ]},
+    { title: 'Audience', items: [
+      { label: 'Subscribers', icon: '✉', key: 'Subs' },
+      { label: 'Booking requests', icon: '◇', key: 'Bookings', badge: '3' },
+      { label: 'Messages', icon: '❝', key: 'Messages', badge: '5' },
+    ]},
+    { title: 'System', items: [
+      { label: 'Team', icon: '☺', key: 'Team' },
+      { label: 'Settings', icon: '⚙', key: 'Settings', href: 'Settings.dc.html' },
+    ]},
+  ];
+
+  navStyle(active) {
+    return 'display: flex; align-items: center; gap: 12px; padding: 9px 12px; margin-bottom: 2px; border-radius: 10px; text-decoration: none; transition: background 140ms, color 140ms; '
+      + (active
+        ? 'background: oklch(70% 0.132 76 / 0.16); color: var(--canvas);'
+        : 'background: transparent; color: oklch(90% 0.012 85 / 0.72);');
+  }
+
+  pill(bg, color) {
+    return 'display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.3px; background: ' + bg + '; color: ' + color + ';';
+  }
+
+  tabStyle(active) {
+    return 'display: inline-flex; align-items: center; gap: 7px; padding: 10px 4px; margin-right: 18px; border: none; background: transparent; cursor: pointer; font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 13.5px; letter-spacing: 0.2px; border-bottom: 2px solid ' + (active ? 'var(--terracotta)' : 'transparent') + '; color: ' + (active ? 'var(--ink)' : 'var(--ink-faint)') + '; margin-bottom: -1px;';
+  }
+
+  tabCount(active) {
+    return 'font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 10.5px; padding: 1px 7px; border-radius: 999px; background: ' + (active ? 'oklch(58% 0.130 45 / 0.16)' : 'var(--canvas-2)') + '; color: ' + (active ? 'var(--terracotta)' : 'var(--ink-faint)') + ';';
+  }
+
+  rangeBtn(active) {
+    return 'padding: 6px 13px; border-radius: 8px; border: none; cursor: pointer; font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 12px; background: ' + (active ? 'var(--panel)' : 'transparent') + '; color: ' + (active ? 'var(--ink)' : 'var(--ink-faint)') + '; box-shadow: ' + (active ? '0 2px 6px oklch(22% 0.022 58 / 0.12)' : 'none') + ';';
+  }
+
+  renderVals() {
+    const s = this.state;
+    const navSections = this.navConf.map(sec => ({
+      title: sec.title,
+      items: sec.items.map(it => {
+        const active = it.key === s.nav;
+        return {
+          ...it,
+          href: it.href || '#',
+          style: this.navStyle(active),
+          hoverStyle: active ? '' : 'background: oklch(70% 0.04 80 / 0.08); color: var(--canvas);',
+          onClick: it.href ? undefined : (e) => { e.preventDefault(); this.setState({ nav: it.key }); },
+          badge: it.badge || null,
+          badgeStyle: 'flex: none; font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 10.5px; min-width: 18px; text-align: center; padding: 1px 6px; border-radius: 999px; background: var(--terracotta); color: var(--canvas);',
+        };
+      }),
+    }));
+
+    const stats = [
+      { label: 'Upcoming shows', value: '6', icon: '♪', color: 'var(--terracotta)', tint: 'oklch(58% 0.130 45 / 0.14)', delta: '↑ 2', deltaColor: 'var(--green)', deltaTint: 'oklch(58% 0.095 150 / 0.16)', sub: 'vs last month' },
+      { label: 'Subscribers', value: '3,482', icon: '✉', color: 'var(--olive)', tint: 'oklch(54% 0.082 122 / 0.16)', delta: '↑ 8.4%', deltaColor: 'var(--green)', deltaTint: 'oklch(58% 0.095 150 / 0.16)', sub: '+271 this month' },
+      { label: 'Booking requests', value: '3', icon: '◇', color: 'var(--amber)', tint: 'oklch(72% 0.140 72 / 0.18)', delta: 'Pending', deltaColor: 'var(--amber)', deltaTint: 'oklch(72% 0.140 72 / 0.18)', sub: 'needs response' },
+      { label: 'Merch revenue', value: '$4.2k', icon: '⬡', color: 'var(--terracotta)', tint: 'oklch(58% 0.130 45 / 0.14)', delta: '↑ 12%', deltaColor: 'var(--green)', deltaTint: 'oklch(58% 0.095 150 / 0.16)', sub: '38 orders' },
+    ];
+
+    const statusPill = (kind) => {
+      const map = {
+        Live: this.pill('oklch(58% 0.095 150 / 0.16)', 'var(--green)'),
+        'On sale': this.pill('oklch(58% 0.095 150 / 0.16)', 'var(--green)'),
+        Draft: this.pill('var(--canvas-2)', 'var(--ink-soft)'),
+        'Sold out': this.pill('oklch(58% 0.130 45 / 0.14)', 'var(--terracotta)'),
+        Scheduled: this.pill('oklch(72% 0.140 72 / 0.18)', 'oklch(52% 0.130 60)'),
+        New: this.pill('oklch(58% 0.130 45 / 0.14)', 'var(--terracotta)'),
+        Replied: this.pill('oklch(58% 0.095 150 / 0.16)', 'var(--green)'),
+        'In review': this.pill('oklch(72% 0.140 72 / 0.18)', 'oklch(52% 0.130 60)'),
+      };
+      return map[kind] || this.pill('var(--canvas-2)', 'var(--ink-soft)');
+    };
+
+    const rawShows = [
+      { day: '12', mon: 'Jul', title: 'Hanzala — Live Premiere', venue: 'Roulette', date: 'Jul 12, 2026', status: 'On sale', sold: '182 / 220', pct: '83%', accent: 'var(--terracotta)', tint: 'oklch(58% 0.130 45 / 0.14)' },
+      { day: '26', mon: 'Jul', title: 'Oud & Stoop — Workshop', venue: 'The Studio · Bed-Stuy', date: 'Jul 26, 2026', status: 'On sale', sold: '24 / 30', pct: '80%', accent: 'var(--olive)', tint: 'oklch(54% 0.082 122 / 0.16)' },
+      { day: '09', mon: 'Aug', title: 'Stoop Sessions — Block Party', venue: 'Nostrand Ave', date: 'Aug 9, 2026', status: 'Scheduled', sold: 'Free', pct: '40%', accent: 'var(--ochre)', tint: 'oklch(70% 0.132 76 / 0.18)' },
+      { day: '23', mon: 'Aug', title: 'Dar — Listening Room', venue: 'Pioneer Works · Red Hook', date: 'Aug 23, 2026', status: 'Draft', sold: '—', pct: '0%', accent: 'var(--ink-faint)', tint: 'var(--canvas-2)' },
+      { day: '14', mon: 'Sep', title: 'Maqam Nights vol. 3', venue: 'BAM · Fort Greene', date: 'Sep 14, 2026', status: 'Scheduled', sold: '40 / 400', pct: '10%', accent: 'var(--ochre)', tint: 'oklch(70% 0.132 76 / 0.18)' },
+    ];
+    const shows = rawShows.map(r => ({ ...r, statusStyle: statusPill(r.status) }));
+
+    const showTabs = [
+      { label: 'Upcoming', count: '6', key: 'Upcoming' },
+      { label: 'Drafts', count: '2', key: 'Drafts' },
+      { label: 'Past', count: '41', key: 'Past' },
+    ].map(t => {
+      const active = t.key === s.showTab;
+      return { ...t, style: this.tabStyle(active), countStyle: this.tabCount(active), onClick: () => this.setState({ showTab: t.key }) };
+    });
+
+    const activity = [
+      { who: 'Rami', what: 'published the show “Hanzala — Live Premiere”', time: '2 hours ago', icon: '♪', color: 'var(--terracotta)', tint: 'oklch(58% 0.130 45 / 0.14)' },
+      { who: 'Lina', what: 'uploaded 12 photos to the Media Library', time: '5 hours ago', icon: '⬚', color: 'var(--olive)', tint: 'oklch(54% 0.082 122 / 0.16)' },
+      { who: 'System', what: 'sent the July newsletter to 3,482 subscribers', time: 'Yesterday', icon: '✉', color: 'oklch(52% 0.130 60)', tint: 'oklch(70% 0.132 76 / 0.18)' },
+      { who: 'Omar', what: 'replied to a booking request from Pioneer Works', time: '2 days ago', icon: '◇', color: 'var(--green)', tint: 'oklch(58% 0.095 150 / 0.16)' },
+    ];
+
+    const taskDefs = [
+      { key: 'seo', label: 'Set SEO title & description' },
+      { key: 'alt', label: 'Add alt text to hero images' },
+      { key: 'epk', label: 'Update EPK with 2026 bio' },
+      { key: 'merch', label: 'Restock “Stoop Sessions” tee' },
+    ];
+    const doneCount = taskDefs.filter(t => s.tasksDone[t.key]).length;
+    const tasks = taskDefs.map(t => {
+      const done = !!s.tasksDone[t.key];
+      return {
+        ...t,
+        check: done ? '✓' : '',
+        boxBorder: done ? 'var(--olive)' : 'oklch(24% 0.020 60 / 0.3)',
+        boxBg: done ? 'var(--olive)' : 'transparent',
+        textColor: done ? 'var(--ink-faint)' : 'var(--ink)',
+        strike: done ? 'line-through' : 'none',
+      };
+    });
+    const healthPct = Math.round((doneCount / taskDefs.length) * 100) + '%';
+
+    const chartRaw = [
+      { label: 'Dec', v: 180 }, { label: 'Jan', v: 240 }, { label: 'Feb', v: 210 },
+      { label: 'Mar', v: 300 }, { label: 'Apr', v: 275 }, { label: 'May', v: 340 },
+      { label: 'Jun', v: 320 }, { label: 'Jul', v: 410 },
+    ];
+    const maxV = Math.max(...chartRaw.map(c => c.v));
+    const chart = chartRaw.map((c, i) => ({
+      label: c.label,
+      value: c.v,
+      h: Math.round((c.v / maxV) * 100) + '%',
+      color: i === chartRaw.length - 1 ? 'var(--terracotta)' : 'oklch(70% 0.132 76 / 0.55)',
+    }));
+
+    const ranges = [
+      { label: '7d', key: '7d' }, { label: '30d', key: '30d' }, { label: '1y', key: '1y' },
+    ].map(r => ({ ...r, style: this.rangeBtn(r.key === s.range), onClick: () => this.setState({ range: r.key }) }));
+
+    const pages = [
+      { name: 'Home', views: '8,240', pct: '100%', color: 'var(--terracotta)' },
+      { name: 'Shows', views: '5,120', pct: '62%', color: 'var(--ochre)' },
+      { name: 'Projects / Hanzala', views: '3,880', pct: '47%', color: 'var(--olive)' },
+      { name: 'Watch & Listen', views: '2,410', pct: '29%', color: 'oklch(52% 0.130 60)' },
+      { name: 'Merch', views: '1,650', pct: '20%', color: 'var(--ink-faint)' },
+    ];
+
+    const bookingsRaw = [
+      { name: 'Sarah Whitman', org: 'Pioneer Works', initials: 'SW', type: 'Concert', date: 'Jul 8, 2026', status: 'New', color: 'var(--terracotta)', tint: 'oklch(58% 0.130 45 / 0.14)' },
+      { name: 'Marcus Lee', org: 'Brooklyn Arts Council', initials: 'ML', type: 'Workshop', date: 'Jul 7, 2026', status: 'New', color: 'var(--olive)', tint: 'oklch(54% 0.082 122 / 0.16)' },
+      { name: 'Dena Haddad', org: 'NYU Kevorkian Center', initials: 'DH', type: 'School event', date: 'Jul 5, 2026', status: 'In review', color: 'oklch(52% 0.130 60)', tint: 'oklch(70% 0.132 76 / 0.18)' },
+      { name: 'Theo Brandt', org: 'The Sultan Room', initials: 'TB', type: 'Festival', date: 'Jul 2, 2026', status: 'Replied', color: 'var(--green)', tint: 'oklch(58% 0.095 150 / 0.16)' },
+    ];
+    const bookings = bookingsRaw.map(b => ({ ...b, statusStyle: statusPill(b.status) }));
+
+    const quickActions = [
+      { label: 'New show', desc: 'Add a concert, workshop or event', icon: '♪', color: 'var(--terracotta)', tint: 'oklch(58% 0.130 45 / 0.14)', onClick: () => this.setState({ modalOpen: true, addOpen: false }) },
+      { label: 'New project', desc: 'Album, installation or series', icon: '◈', color: 'var(--olive)', tint: 'oklch(54% 0.082 122 / 0.16)', onClick: () => {} },
+      { label: 'Upload media', desc: 'Photos, video, audio tracks', icon: '▶', color: 'oklch(52% 0.130 60)', tint: 'oklch(70% 0.132 76 / 0.18)', onClick: () => {} },
+      { label: 'Send newsletter', desc: 'Compose & schedule a blast', icon: '✉', color: 'var(--amber)', tint: 'oklch(72% 0.140 72 / 0.18)', onClick: () => {} },
+    ];
+
+    const toggleDefs = [
+      { key: 'motion', label: 'Cinematic motion', desc: 'Parallax & reveal animations on the live site' },
+      { key: 'tickets', label: 'Show ticket links', desc: 'Display “Get tickets” buttons on shows' },
+      { key: 'maintenance', label: 'Maintenance mode', desc: 'Temporarily take the public site offline' },
+    ];
+    const toggles = toggleDefs.map(t => {
+      const on = !!s.toggles[t.key];
+      return {
+        ...t,
+        aria: on ? 'true' : 'false',
+        trackBg: on ? 'var(--terracotta)' : 'oklch(24% 0.020 60 / 0.2)',
+        knobLeft: on ? '23px' : '3px',
+        onClick: () => this.setState(st => ({ toggles: { ...st.toggles, [t.key]: !st.toggles[t.key] } })),
+      };
+    });
+
+    const addActions = [
+      { label: 'New show', icon: '♪', onClick: () => this.setState({ modalOpen: true, addOpen: false }) },
+      { label: 'New project', icon: '◈', onClick: () => this.setState({ addOpen: false }) },
+      { label: 'Upload media', icon: '▶', onClick: () => this.setState({ addOpen: false }) },
+      { label: 'New page', icon: '❏', onClick: () => this.setState({ addOpen: false }) },
+    ];
+
+    const notifications = [
+      { text: 'New booking request from Pioneer Works.', time: '2h ago', color: 'var(--terracotta)' },
+      { text: '“Hanzala” show is 83% sold out.', time: '6h ago', color: 'var(--olive)' },
+      { text: 'July newsletter delivered to 3,482 people.', time: 'Yesterday', color: 'oklch(52% 0.130 60)' },
+    ];
+
+    return {
+      drawerState: this.state.drawerOpen ? 'open' : 'closed',
+      onToggleDrawer: () => this.setState(s => ({ drawerOpen: !s.drawerOpen })),
+      onCloseDrawer: () => this.setState({ drawerOpen: false }),
+      navSections, stats, shows, showTabs, activity, tasks, healthPct,
+      chart, ranges, pages, bookings, quickActions, toggles, addActions, notifications,
+      notifOpen: s.notifOpen,
+      addOpen: s.addOpen,
+      modalOpen: s.modalOpen,
+      onToggleNotif: () => this.setState(st => ({ notifOpen: !st.notifOpen, addOpen: false })),
+      onToggleAdd: () => this.setState(st => ({ addOpen: !st.addOpen, notifOpen: false })),
+      onCloseModal: () => this.setState({ modalOpen: false }),
+      stop: (e) => { e.stopPropagation(); },
+    };
+  }
+}
+</script>
+</body>
+</html>

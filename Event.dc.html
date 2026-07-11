@@ -48,6 +48,44 @@
           <a href="#" style="display: inline-flex; align-items: center; gap: 10px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.6px; text-transform: uppercase; padding: 16px 30px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); text-decoration: none; box-shadow: 0 16px 40px oklch(58% 0.130 45 / 0.34); transition: transform 220ms;" style-hover="transform: translateY(-2px);">Get tickets · $25</a>
           <a href="#access" style="display: inline-flex; align-items: center; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 3px;">Accessibility ↓</a>
         </div>
+
+        <!-- share + add to calendar -->
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: clamp(20px, 3vw, 30px); padding-top: clamp(18px, 2.5vw, 24px); border-top: 1px solid oklch(24% 0.020 60 / 0.14);">
+          <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-soft);">Share</span>
+          <div style="display: flex; gap: 8px;">
+            <a href="{{ fbShare }}" target="_blank" rel="noopener" aria-label="Share on Facebook" title="Share on Facebook" style="display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid oklch(24% 0.020 60 / 0.2); background: var(--canvas-2); color: var(--ink); text-decoration: none; transition: transform 180ms, border-color 180ms, color 180ms;" style-hover="transform: translateY(-2px); border-color: var(--accent); color: var(--accent);">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M14.02 21.5v-7.14h2.4l.36-2.79h-2.76V9.79c0-.81.22-1.36 1.38-1.36h1.47V5.94c-.25-.03-1.13-.11-2.14-.11-2.12 0-3.57 1.29-3.57 3.67v2.05H8.75v2.79h2.4v7.16h2.87z" /></svg>
+            </a>
+            <button type="button" onClick="{{ copyLink }}" aria-label="Copy event link" title="Copy event link — also use this to share on Instagram" style="display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid oklch(24% 0.020 60 / 0.2); background: var(--canvas-2); color: var(--ink); cursor: pointer; transition: transform 180ms, border-color 180ms, color 180ms;" style-hover="transform: translateY(-2px); border-color: var(--accent); color: var(--accent);">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5l5-5" /><path d="M11 6.5l1-1a4 4 0 0 1 5.7 5.7l-1 1" /><path d="M13 17.5l-1 1a4 4 0 0 1-5.7-5.7l1-1" /></svg>
+            </button>
+            <a href="{{ emailShare }}" aria-label="Share by email" title="Share by email" style="display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid oklch(24% 0.020 60 / 0.2); background: var(--canvas-2); color: var(--ink); text-decoration: none; transition: transform 180ms, border-color 180ms, color 180ms;" style-hover="transform: translateY(-2px); border-color: var(--accent); color: var(--accent);">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 7l8.5 6 8.5-6" /></svg>
+            </a>
+          </div>
+          <sc-if value="{{ copied }}" hint-placeholder-val="{{ false }}">
+            <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; color: var(--accent);">Link copied ✓</span>
+          </sc-if>
+
+          <span aria-hidden="true" style="width: 1px; height: 26px; background: oklch(24% 0.020 60 / 0.18); margin: 0 4px;"></span>
+
+          <div ref="{{ calRef }}" style="position: relative;">
+            <button type="button" onClick="{{ toggleCal }}" aria-haspopup="true" aria-expanded="{{ calOpen }}" style="display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px; border-radius: 999px; border: 1.5px solid oklch(24% 0.020 60 / 0.25); background: var(--canvas-2); color: var(--ink); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; transition: border-color 180ms, transform 180ms;" style-hover="border-color: var(--ink); transform: translateY(-1px);">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 9.5h17M8.5 3v4M15.5 3v4" /></svg>
+              Add to Calendar <span aria-hidden="true" style="font-size: 11px;">▾</span>
+            </button>
+            <sc-if value="{{ calOpen }}" hint-placeholder-val="{{ false }}">
+              <div role="menu" style="position: absolute; z-index: 30; top: calc(100% + 8px); left: 0; min-width: 218px; padding: 6px; border-radius: 10px; background: var(--canvas); border: 1px solid oklch(24% 0.020 60 / 0.16); box-shadow: 0 22px 48px oklch(22% 0.022 58 / 0.22); display: flex; flex-direction: column; gap: 2px;">
+                <a href="{{ googleCal }}" target="_blank" rel="noopener" onClick="{{ closeCal }}" role="menuitem" style="display: flex; align-items: center; gap: 11px; padding: 11px 14px; border-radius: 7px; text-decoration: none; color: var(--ink); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 14px; transition: background 150ms;" style-hover="background: oklch(90% 0.028 75 / 0.6);"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--terracotta);"></span> Google Calendar</a>
+                <a href="{{ appleCal }}" download="hanzala.ics" onClick="{{ closeCal }}" role="menuitem" style="display: flex; align-items: center; gap: 11px; padding: 11px 14px; border-radius: 7px; text-decoration: none; color: var(--ink); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 14px; transition: background 150ms;" style-hover="background: oklch(90% 0.028 75 / 0.6);"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--olive);"></span> Apple Calendar</a>
+                <a href="{{ outlookCal }}" target="_blank" rel="noopener" onClick="{{ closeCal }}" role="menuitem" style="display: flex; align-items: center; gap: 11px; padding: 11px 14px; border-radius: 7px; text-decoration: none; color: var(--ink); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 14px; transition: background 150ms;" style-hover="background: oklch(90% 0.028 75 / 0.6);"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--ochre);"></span> Outlook Calendar</a>
+              </div>
+            </sc-if>
+          </div>
+
+          <span style="flex-basis: 100%; height: 0;"></span>
+          <span style="font-family: 'Newsreader', serif; font-style: italic; font-size: 13px; color: var(--ink-soft);">Sharing on Instagram? Use “Copy link”.</span>
+        </div>
       </div>
       <div data-reveal="120" style="flex: 1.1 1 380px; position: relative; min-height: 320px; border-radius: 6px; overflow: hidden; background: oklch(28% 0.060 38); box-shadow: 0 30px 70px oklch(20% 0.024 40 / 0.26);">
         <div data-breathe="true" style="position: absolute; inset: -4%; animation: bn-breathe 26s ease-in-out infinite; background: radial-gradient(120% 110% at 70% 25%, oklch(42% 0.115 40), oklch(24% 0.050 36) 68%);"></div>
@@ -171,70 +209,23 @@
   </section>
 
   <!-- ===================== NEWSLETTER + FOOTER ===================== -->
-  <footer id="newsletter" style="position: relative; overflow: hidden; background: var(--espresso); color: var(--canvas); padding: clamp(4rem, 3rem + 5vw, 8rem) clamp(18px, 5vw, 72px) clamp(2rem, 3vw, 3.5rem);">
-    <div data-parallax="0.08" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: -30px; height: 60%; opacity: 0.12; will-change: transform;">
-      <svg width="100%" height="100%" viewBox="0 0 1400 400" preserveAspectRatio="xMidYMax slice" fill="none" stroke="oklch(62% 0.150 36)" stroke-width="3">
-        <defs><pattern id="archFoot" width="200" height="320" patternUnits="userSpaceOnUse"><path d="M22 320 V150 a78 78 0 0 1 156 0 V320" /><path d="M100 320 V206 a8 8 0 0 1 16 0 V320" /></pattern></defs>
-        <rect x="0" y="0" width="1400" height="400" fill="url(#archFoot)" />
-      </svg>
-    </div>
-    <div style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: clamp(2.5rem, 5vw, 6rem); justify-content: space-between; align-items: flex-start;">
-      <div data-reveal="0" style="flex: 1 1 380px; max-width: 560px;">
-        <h2 style="margin: 0 0 14px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2rem, 1.2rem + 3.5vw, 3.8rem); line-height: 0.98; letter-spacing: -1px;">Never miss a night</h2>
-        <p style="margin: 0 0 28px; max-width: 40ch; font-size: clamp(16px, 1.2vw, 19px); color: oklch(90% 0.012 85 / 0.85);">A few times a season: new shows, intimate workshops, and the line-art we can't stop drawing. No noise.</p>
-        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
-          <form onSubmit="{{ onSubmit }}" style="display: flex; flex-wrap: wrap; gap: 12px; max-width: 480px;">
-            <input type="email" required placeholder="you@email.com" aria-label="Email address" style="flex: 1 1 220px; min-width: 0; padding: 15px 18px; border-radius: 999px; border: 1px solid oklch(70% 0.04 80 / 0.4); background: oklch(94% 0.020 80 / 0.06); color: var(--canvas); font-family: 'Newsreader', serif; font-size: 16px; outline: none; transition: border 180ms, background 180ms;" style-focus="border-color: var(--accent); background: oklch(94% 0.020 80 / 0.12);" />
-            <button type="submit" style="flex: none; padding: 15px 28px; border-radius: 999px; border: none; cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.6px; text-transform: uppercase; background: var(--accent); color: var(--accent-ink); box-shadow: 0 12px 34px oklch(58% 0.130 45 / 0.30); transition: transform 200ms;" style-hover="transform: translateY(-2px);">Subscribe</button>
-          </form>
-        </sc-if>
-        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
-          <div style="display: inline-flex; align-items: center; gap: 12px; padding: 15px 24px; border-radius: 999px; background: oklch(94% 0.020 80 / 0.08); border: 1px solid var(--accent); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.3px;">
-            <span style="display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 14px;">✓</span>
-            You're in. See you in the room.
-          </div>
-        </sc-if>
-      </div>
-      <nav data-reveal="80" style="flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: clamp(2rem, 4vw, 4.5rem);">
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: oklch(70% 0.132 76);">Explore</span>
-          <a href="Shows.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Shows</a>
-          <a href="Projects.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Projects</a>
-          <a href="About.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">About</a>
-          <a href="WatchListen.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Watch &amp; Listen</a>
-          <a href="Merch.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Merch</a>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: oklch(70% 0.132 76);">Connect</span>
-          <a href="Contact.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Book Us</a>
-          <a href="Contact.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Contact</a>
-          <a href="EPK.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">EPK / For Presenters</a>
-          <a href="Contact.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Partner With Us</a>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: oklch(70% 0.132 76);">Follow</span>
-          <a href="#" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Instagram</a>
-          <a href="#" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">YouTube</a>
-          <a href="#" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Bandcamp</a>
-        </div>
-      </nav>
-    </div>
-    <div style="position: relative; z-index: 2; margin-top: clamp(3rem, 6vw, 5rem); padding-top: 26px; border-top: 1px solid oklch(70% 0.04 80 / 0.2); display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;">
-      <img src="assets/wordmark.png" alt="The Brooklyn Nomads" style="height: clamp(34px, 4vw, 52px); width: auto; filter: invert(1) sepia(0.22) saturate(0.55) brightness(1.06); opacity: 0.92;" />
-      <span style="font-family: 'Baloo 2', sans-serif; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: oklch(90% 0.012 85 / 0.55);">© 2026 The Brooklyn Nomads · Made in Brooklyn</span>
-    </div>
-  </footer>
+  <dc-import name="Footer" hint-size="100%,560px"></dc-import>
 
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 900}, &quot;worldColor&quot;: {&quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;oklch(58% 0.130 45)&quot;, &quot;options&quot;: [&quot;oklch(58% 0.130 45)&quot;, &quot;oklch(54% 0.082 122)&quot;, &quot;oklch(70% 0.132 76)&quot;, &quot;oklch(50% 0.110 320)&quot;, &quot;oklch(56% 0.095 150)&quot;, &quot;oklch(74% 0.130 85)&quot;], &quot;tsType&quot;: &quot;string&quot;}, &quot;cinematicMotion&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;}}">
 class Component extends DCLogic {
-  state = { sent: false };
+  state = { sent: false, calOpen: false, copied: false };
   root = React.createRef();
+  calRef = React.createRef();
 
   componentDidMount() {
     this.applyAccent();
     this.setupMotion();
+    this._onDocClick = (e) => {
+      if (this.state.calOpen && this.calRef.current && !this.calRef.current.contains(e.target)) this.setState({ calOpen: false });
+    };
+    document.addEventListener('click', this._onDocClick);
   }
 
   componentDidUpdate(prev) {
@@ -303,6 +294,18 @@ class Component extends DCLogic {
     reveals.forEach(r => io.observe(r));
     this._io = io;
 
+    // Failsafe: reveal anything already in view (covers embeds where IO fires late)
+    requestAnimationFrame(() => {
+      const vh = window.innerHeight || 800;
+      reveals.forEach(r => {
+        if (r.getBoundingClientRect().top < vh * 0.92) {
+          r.style.transitionDelay = (parseFloat(r.getAttribute('data-reveal')) || 0) + 'ms';
+          r.style.opacity = '1'; r.style.transform = 'none';
+          if (this._io) this._io.unobserve(r);
+        }
+      });
+    });
+
     const layers = el.querySelectorAll('[data-parallax]');
     let ticking = false;
     const apply = () => {
@@ -324,14 +327,43 @@ class Component extends DCLogic {
   componentWillUnmount() {
     if (this._io) this._io.disconnect();
     if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+    if (this._onDocClick) document.removeEventListener('click', this._onDocClick);
+    if (this._copyTimer) clearTimeout(this._copyTimer);
   }
 
   renderVals() {
+    const enc = encodeURIComponent;
+    const title = 'Hanzala — Live Premiere';
+    const loc = 'Roulette · Boerum Hill, Brooklyn';
+    const details = 'The full debut of the Hanzala suite — oud, strings, and voice, performed live in one continuous set.';
+    const startUTC = '20260713T000000Z', endUTC = '20260713T020000Z';
+    const startLocal = '2026-07-12T20:00:00', endLocal = '2026-07-12T22:00:00';
+    const pageUrl = (typeof window !== 'undefined' && window.location && window.location.href) ? window.location.href : 'https://brooklynnomads.org/events/hanzala';
+    const googleCal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + enc(title) + '&dates=' + startUTC + '/' + endUTC + '&details=' + enc(details) + '&location=' + enc(loc);
+    const outlookCal = 'https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=' + enc(title) + '&startdt=' + enc(startLocal) + '&enddt=' + enc(endLocal) + '&location=' + enc(loc) + '&body=' + enc(details);
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Brooklyn Nomads//Events//EN', 'BEGIN:VEVENT', 'UID:hanzala-2026-07-12@brooklynnomads.org', 'DTSTAMP:20260701T000000Z', 'DTSTART:' + startUTC, 'DTEND:' + endUTC, 'SUMMARY:' + title, 'DESCRIPTION:' + details, 'LOCATION:' + loc, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const appleCal = 'data:text/calendar;charset=utf-8,' + enc(ics);
+    const fbShare = 'https://www.facebook.com/sharer/sharer.php?u=' + enc(pageUrl);
+    const emailShare = 'mailto:?subject=' + enc(title) + '&body=' + enc(details + '\n\n' + pageUrl);
     return {
       rootRef: this.root,
       sent: this.state.sent,
       notSent: !this.state.sent,
       onSubmit: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      calRef: this.calRef,
+      calOpen: this.state.calOpen,
+      copied: this.state.copied,
+      googleCal, appleCal, outlookCal, fbShare, emailShare,
+      toggleCal: (e) => { e.preventDefault(); this.setState(s => ({ calOpen: !s.calOpen })); },
+      closeCal: () => { this.setState({ calOpen: false }); },
+      copyLink: (e) => {
+        e.preventDefault();
+        const url = (typeof window !== 'undefined' && window.location) ? window.location.href : pageUrl;
+        try { navigator.clipboard.writeText(url); } catch (_) {}
+        this.setState({ copied: true });
+        if (this._copyTimer) clearTimeout(this._copyTimer);
+        this._copyTimer = setTimeout(() => this.setState({ copied: false }), 2200);
+      },
     };
   }
 }

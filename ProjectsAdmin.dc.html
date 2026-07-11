@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: oklch(93.5% 0.028 68); }
+  ::selection { background: oklch(72% 0.130 75); color: oklch(24% 0.020 60); }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb { background: oklch(24% 0.020 60 / 0.22); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+  *::-webkit-scrollbar-thumb:hover { background: oklch(24% 0.020 60 / 0.38); background-clip: padding-box; }
+  a { color: var(--terracotta); }
+  a:hover { color: var(--espresso); }
+  [data-admin-burger] { display: none; }
+  [data-admin-scrim] { display: none; }
+  @media (max-width: 900px) {
+    [data-admin-shell] { grid-template-columns: 1fr !important; }
+    [data-admin-aside] { position: fixed !important; top: 0; left: 0; height: 100vh; width: 262px; z-index: 130; transform: translateX(-100%); transition: transform 280ms cubic-bezier(.2,.8,.2,1); box-shadow: 0 30px 90px oklch(17% 0.018 55 / 0.55); }
+    [data-admin-shell][data-drawer="open"] [data-admin-aside] { transform: translateX(0); }
+    [data-admin-scrim] { display: block !important; }
+    [data-admin-burger] { display: grid !important; }
+    [data-admin-search] { display: none !important; }
+    [data-stack] { grid-template-columns: 1fr !important; }
+    [data-admin-sticky] { position: static !important; top: auto !important; }
+  }
+</style>
+</helmet>
+<div data-admin-shell data-drawer="{{ drawerState }}" style="--canvas: oklch(93.5% 0.028 68); --canvas-2: oklch(89% 0.038 62); --panel: oklch(97.5% 0.012 74); --ink: oklch(24% 0.020 60); --ink-soft: oklch(45% 0.022 60); --ink-faint: oklch(60% 0.020 60); --line: oklch(24% 0.020 60 / 0.12); --olive: oklch(54% 0.082 122); --ochre: oklch(70% 0.132 76); --terracotta: oklch(58% 0.130 45); --accent: oklch(70% 0.132 76); --espresso: oklch(22% 0.022 58); --espresso-2: oklch(27% 0.024 58); --green: oklch(58% 0.095 150); --amber: oklch(72% 0.140 72); --red: oklch(56% 0.150 28); display: grid; grid-template-columns: 264px 1fr; min-height: 100vh; background: var(--canvas); color: var(--ink); font-family: 'Newsreader', Georgia, serif; font-size: 15px; line-height: 1.5;">
+
+  <!-- ==================== SIDEBAR ==================== -->
+  <aside data-admin-aside style="position: sticky; top: 0; align-self: start; height: 100vh; display: flex; flex-direction: column; background: var(--espresso); color: oklch(90% 0.012 85 / 0.9); border-right: 1px solid oklch(0% 0 0 / 0.3);">
+    <div style="display: flex; align-items: center; gap: 11px; padding: 20px 22px 18px; border-bottom: 1px solid oklch(70% 0.04 80 / 0.14);">
+      <div style="flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--ochre); color: var(--espresso); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px; letter-spacing: -1px;">BN</div>
+      <div style="min-width: 0;">
+        <div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 15px; line-height: 1.05; color: var(--canvas); letter-spacing: -0.2px;">Brooklyn Nomads</div>
+        <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--ochre);">Control Panel</div>
+      </div>
+    </div>
+    <nav style="flex: 1 1 auto; overflow-y: auto; padding: 14px 12px 8px;">
+      <sc-for list="{{ navSections }}" as="sec" hint-placeholder-count="4">
+        <div style="margin-bottom: 16px;">
+          <div style="padding: 6px 12px 8px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; color: oklch(70% 0.04 80 / 0.5);">{{ sec.title }}</div>
+          <sc-for list="{{ sec.items }}" as="item" hint-placeholder-count="4">
+            <a href="{{ item.href }}" style="{{ item.style }}" style-hover="{{ item.hoverStyle }}">
+              <span aria-hidden="true" style="flex: none; width: 18px; text-align: center; font-size: 15px; opacity: 0.9;">{{ item.icon }}</span>
+              <span style="flex: 1 1 auto; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: 0.2px;">{{ item.label }}</span>
+              <sc-if value="{{ item.badge }}" hint-placeholder-val="{{ false }}">
+                <span style="flex: none; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 10.5px; min-width: 18px; text-align: center; padding: 1px 6px; border-radius: 999px; background: var(--terracotta); color: var(--canvas);">{{ item.badge }}</span>
+              </sc-if>
+            </a>
+          </sc-for>
+        </div>
+      </sc-for>
+    </nav>
+    <div style="padding: 12px; border-top: 1px solid oklch(70% 0.04 80 / 0.14); display: flex; flex-direction: column; gap: 10px;">
+      <a href="Home.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 9px; padding: 10px; border-radius: 10px; border: 1px solid oklch(70% 0.04 80 / 0.22); color: oklch(90% 0.012 85 / 0.9); text-decoration: none; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; transition: background 160ms, border-color 160ms;" style-hover="background: oklch(70% 0.04 80 / 0.08); border-color: oklch(70% 0.04 80 / 0.4);">↗ View live site</a>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 8px 6px;">
+        <div style="flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--terracotta); color: var(--canvas); font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;">RS</div>
+        <div style="flex: 1 1 auto; min-width: 0;">
+          <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; color: var(--canvas); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Rami S.</div>
+          <div style="font-size: 11.5px; color: oklch(90% 0.012 85 / 0.55);">Admin</div>
+        </div>
+        <button type="button" style="flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; border: none; background: transparent; color: oklch(90% 0.012 85 / 0.6); cursor: pointer; font-size: 15px;" style-hover="background: oklch(70% 0.04 80 / 0.1);">⋯</button>
+      </div>
+    </div>
+  </aside>
+
+  <div data-admin-scrim onClick="{{ onCloseDrawer }}" aria-hidden="true" style="position: fixed; inset: 0; z-index: 120; background: oklch(22% 0.022 58 / 0.5); backdrop-filter: blur(2px);"></div>
+
+  <!-- ==================== MAIN ==================== -->
+  <div style="display: flex; flex-direction: column; min-width: 0;">
+    <!-- header -->
+    <header style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 18px; padding: 14px clamp(18px, 3vw, 34px); background: oklch(94% 0.020 80 / 0.85); backdrop-filter: blur(12px) saturate(1.1); -webkit-backdrop-filter: blur(12px) saturate(1.1); border-bottom: 1px solid var(--line);">
+      <button type="button" data-admin-burger onClick="{{ onToggleDrawer }}" aria-label="Open menu" style="flex: none; place-items: center; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font-size: 18px;">☰</button>
+      <div style="min-width: 0; flex: none;">
+        <div style="display: flex; align-items: center; gap: 8px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-faint);">
+          <span>Content</span><span style="opacity: 0.5;">/</span><span style="color: var(--terracotta);">Projects</span>
+        </div>
+        <h1 style="margin: 2px 0 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.6px; line-height: 1;">Projects</h1>
+      </div>
+      <div data-admin-search style="flex: 1 1 auto; max-width: 420px; margin-left: 8px; display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line);">
+        <span aria-hidden="true" style="color: var(--ink-faint); font-size: 14px;">⌕</span>
+        <input type="text" placeholder="Search projects…" style="flex: 1 1 auto; min-width: 0; border: none; background: transparent; outline: none; font-family: 'Newsreader', serif; font-size: 14px; color: var(--ink);" />
+      </div>
+      <div style="flex: none; display: flex; align-items: center; gap: 10px; margin-left: auto;">
+        <button type="button" aria-label="Notifications" style="position: relative; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; font-size: 17px;" style-hover="background: var(--canvas-2);">◔<span style="position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--terracotta); border: 2px solid var(--panel);"></span></button>
+        <button type="button" onClick="{{ onNew }}" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px; border: none; cursor: pointer; background: var(--terracotta); color: var(--canvas); font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.4px; text-transform: uppercase; box-shadow: 0 10px 26px oklch(58% 0.130 45 / 0.28); transition: transform 160ms;" style-hover="transform: translateY(-1px);">＋ New project</button>
+      </div>
+    </header>
+
+    <!-- ============ CONTENT ============ -->
+    <main style="flex: 1 1 auto; padding: clamp(20px, 2.6vw, 34px); display: flex; flex-direction: column; gap: 22px; max-width: 1400px; width: 100%; box-sizing: border-box;">
+
+      <!-- stat strip -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px;">
+        <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06);">
+            <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; background: {{ s.tint }}; color: {{ s.color }}; font-size: 18px;">{{ s.icon }}</span>
+            <div style="min-width: 0;">
+              <div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 26px; line-height: 1; letter-spacing: -1px;">{{ s.value }}</div>
+              <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft); margin-top: 3px;">{{ s.label }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- toolbar -->
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between;">
+        <div style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line);">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+            <button type="button" onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}<span style="{{ t.countStyle }}">{{ t.count }}</span></button>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+          <select style="padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13px; color: var(--ink); outline: none; cursor: pointer;"><option>All types</option><option>Album</option><option>Installation</option><option>Live series</option></select>
+          <select style="padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13px; color: var(--ink); outline: none; cursor: pointer;"><option>Sort: Newest</option><option>Sort: A–Z</option><option>Sort: Most viewed</option></select>
+        </div>
+      </div>
+
+      <!-- PROJECT CARDS -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 20px;">
+        <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 30px oklch(22% 0.022 58 / 0.06); transition: transform 180ms, box-shadow 180ms;" style-hover="transform: translateY(-3px); box-shadow: 0 22px 48px oklch(22% 0.022 58 / 0.14);">
+            <!-- cover -->
+            <div style="position: relative; aspect-ratio: 16 / 9; background: repeating-linear-gradient(135deg, {{ p.accent }} 0 16px, {{ p.accent2 }} 16px 32px);">
+              <div style="position: absolute; inset: 0; background: radial-gradient(120% 120% at 75% 15%, {{ p.glow }}, transparent 60%);"></div>
+              <span style="position: absolute; top: 12px; left: 12px; {{ p.statusStyle }}">{{ p.status }}</span>
+              <span style="position: absolute; top: 12px; right: 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 999px; background: oklch(17% 0.018 55 / 0.55); color: var(--canvas); backdrop-filter: blur(2px);">{{ p.type }} · {{ p.year }}</span>
+              <div style="position: absolute; inset: 0; display: grid; place-items: center; font-family: ui-monospace, monospace; font-size: 11px; color: oklch(96% 0.02 60 / 0.75);">[ {{ p.slug }} · key art ]</div>
+            </div>
+            <!-- body -->
+            <div style="display: flex; flex-direction: column; flex: 1; padding: 18px 20px;">
+              <h3 style="margin: 0 0 6px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.6px; line-height: 1;">{{ p.title }}</h3>
+              <p style="margin: 0 0 14px; font-size: 14px; color: var(--ink-soft); line-height: 1.45;">{{ p.blurb }}</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px;">
+                <sc-for list="{{ p.tags }}" as="tag" hint-placeholder-count="3">
+                  <span style="padding: 4px 11px; border-radius: 999px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 11.5px; color: {{ p.tagColor }}; background: {{ p.tagBg }}; border: 1px solid {{ p.tagBorder }};">{{ tag }}</span>
+                </sc-for>
+              </div>
+              <!-- meta stats -->
+              <div style="display: flex; gap: 18px; padding: 12px 0; margin-top: auto; border-top: 1px solid var(--line);">
+                <div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 16px; line-height: 1;">{{ p.tracks }}</div><div style="font-size: 11.5px; color: var(--ink-faint); font-family: 'Baloo 2', sans-serif; letter-spacing: 0.3px;">items</div></div>
+                <div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 16px; line-height: 1;">{{ p.views }}</div><div style="font-size: 11.5px; color: var(--ink-faint); font-family: 'Baloo 2', sans-serif; letter-spacing: 0.3px;">views</div></div>
+                <div><div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 16px; line-height: 1;">{{ p.shows }}</div><div style="font-size: 11.5px; color: var(--ink-faint); font-family: 'Baloo 2', sans-serif; letter-spacing: 0.3px;">shows</div></div>
+              </div>
+              <!-- actions -->
+              <div style="display: flex; gap: 8px;">
+                <a href="Project.dc.html" style="flex: 1 1 auto; text-align: center; padding: 10px; border-radius: 10px; border: none; background: var(--ink); color: var(--canvas); cursor: pointer; text-decoration: none; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="background: var(--espresso);">Edit</a>
+                <a href="Project.dc.html" style="flex: none; display: grid; place-items: center; width: 40px; padding: 10px 0; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); text-decoration: none;" style-hover="background: var(--canvas-2);" title="Preview">↗</a>
+                <button type="button" style="flex: none; width: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer;" style-hover="background: var(--canvas-2);" title="More">⋯</button>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+
+        <!-- add new card -->
+        <button type="button" onClick="{{ onNew }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 300px; border-radius: 18px; border: 2px dashed oklch(24% 0.020 60 / 0.25); background: transparent; color: var(--ink-faint); cursor: pointer; transition: border-color 160ms, color 160ms;" style-hover="border-color: var(--terracotta); color: var(--terracotta);">
+          <span style="display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--canvas-2); font-size: 26px;">＋</span>
+          <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px;">New project</span>
+          <span style="font-size: 13px; max-width: 22ch; text-align: center;">Album, installation, live series or collaboration</span>
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ==================== NEW PROJECT MODAL ==================== -->
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ onCloseModal }}" style="position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; background: oklch(22% 0.022 58 / 0.5); backdrop-filter: blur(3px);">
+      <div onClick="{{ stop }}" style="width: min(520px, 100%); background: var(--panel); border-radius: 18px; box-shadow: 0 40px 90px oklch(22% 0.022 58 / 0.4); overflow: hidden;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px; border-bottom: 1px solid var(--line);">
+          <div style="display: flex; align-items: center; gap: 12px;"><span aria-hidden="true" style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: oklch(54% 0.082 122 / 0.16); color: var(--olive); font-size: 19px;">◈</span><h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.4px;">New project</h3></div>
+          <button type="button" onClick="{{ onCloseModal }}" style="display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer; font-size: 16px;" style-hover="background: var(--canvas-2);">✕</button>
+        </div>
+        <div style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div><label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Project title</label><input type="text" placeholder="e.g. Hanzala" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 15px; color: var(--ink); outline: none;" style-focus="border-color: var(--terracotta);" /></div>
+          <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+            <div style="flex: 1 1 150px;"><label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Type</label><select style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 14px; color: var(--ink); outline: none; cursor: pointer;"><option>Album</option><option>Installation</option><option>Live series</option><option>Collaboration</option></select></div>
+            <div style="flex: 1 1 120px;"><label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Year</label><input type="text" placeholder="2026" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Baloo 2', sans-serif; font-size: 14px; color: var(--ink); outline: none;" /></div>
+          </div>
+          <div><label style="display: block; margin-bottom: 6px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-soft);">Short blurb</label><textarea rows="3" placeholder="One or two sentences describing the project…" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas); font-family: 'Newsreader', serif; font-size: 15px; line-height: 1.4; color: var(--ink); outline: none; resize: vertical;" style-focus="border-color: var(--terracotta);"></textarea></div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; padding: 18px 24px; border-top: 1px solid var(--line); background: var(--canvas-2);">
+          <button type="button" onClick="{{ onCloseModal }}" style="padding: 11px 20px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="background: var(--canvas);">Cancel</button>
+          <button type="button" onClick="{{ onCloseModal }}" style="padding: 11px 22px; border-radius: 10px; border: none; background: var(--terracotta); color: var(--canvas); cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 13px;" style-hover="filter: brightness(1.05);">Create project</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 1200}}">
+class Component extends DCLogic {
+  state = {
+    drawerOpen: false, tab: 'All', modalOpen: false };
+
+  navConf = [
+    { title: 'Overview', items: [
+      { label: 'Dashboard', icon: '▦', href: 'Dashboard.dc.html' },
+      { label: 'Analytics', icon: '◔', href: '#' },
+    ]},
+    { title: 'Content', items: [
+      { label: 'Shows & Events', icon: '♪', href: 'ShowsAdmin.dc.html', badge: '2' },
+      { label: 'Projects', icon: '◈', href: 'ProjectsAdmin.dc.html', active: true },
+      { label: 'Watch & Listen', icon: '▶', href: 'WatchListen.dc.html' },
+      { label: 'Merch', icon: '⬡', href: 'Merch.dc.html' },
+      { label: 'Pages', icon: '❏', href: '#' },
+      { label: 'Media library', icon: '⬚', href: '#' },
+    ]},
+    { title: 'Audience', items: [
+      { label: 'Subscribers', icon: '✉', href: '#' },
+      { label: 'Booking requests', icon: '◇', href: '#', badge: '3' },
+      { label: 'Messages', icon: '❝', href: '#', badge: '5' },
+    ]},
+    { title: 'System', items: [
+      { label: 'Team', icon: '☺', href: '#' },
+      { label: 'Settings', icon: '⚙', href: 'Settings.dc.html' },
+    ]},
+  ];
+
+  tabConf = [
+    { label: 'All', key: 'All', count: '4' },
+    { label: 'Published', key: 'Published', count: '3' },
+    { label: 'Draft', key: 'Draft', count: '1' },
+    { label: 'Archived', key: 'Archived', count: '0' },
+  ];
+
+  pill(bg, color) {
+    return 'display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.3px; background: ' + bg + '; color: ' + color + ';';
+  }
+  statusPill(k) {
+    const m = {
+      Published: this.pill('oklch(58% 0.095 150 / 0.9)', '#fff'),
+      Draft: this.pill('oklch(72% 0.140 72 / 0.95)', 'oklch(30% 0.05 60)'),
+      Ongoing: this.pill('oklch(58% 0.095 150 / 0.9)', '#fff'),
+    };
+    return m[k] || this.pill('oklch(17% 0.018 55 / 0.55)', '#fff');
+  }
+  tabStyle(a) {
+    return 'display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 9px; border: none; cursor: pointer; font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 13px; background: ' + (a ? 'var(--ink)' : 'transparent') + '; color: ' + (a ? 'var(--canvas)' : 'var(--ink-soft)') + ';';
+  }
+  tabCount(a) {
+    return 'font-family: \'Baloo 2\', sans-serif; font-weight: 700; font-size: 10.5px; padding: 1px 7px; border-radius: 999px; background: ' + (a ? 'oklch(90% 0.012 85 / 0.2)' : 'var(--canvas-2)') + '; color: ' + (a ? 'var(--canvas)' : 'var(--ink-faint)') + ';';
+  }
+
+  renderVals() {
+    const s = this.state;
+    const navSections = this.navConf.map(sec => ({
+      title: sec.title,
+      items: sec.items.map(it => ({
+        ...it,
+        style: 'display: flex; align-items: center; gap: 12px; padding: 9px 12px; margin-bottom: 2px; border-radius: 10px; text-decoration: none; transition: background 140ms, color 140ms; ' + (it.active ? 'background: oklch(70% 0.132 76 / 0.16); color: var(--canvas);' : 'background: transparent; color: oklch(90% 0.012 85 / 0.72);'),
+        hoverStyle: it.active ? '' : 'background: oklch(70% 0.04 80 / 0.08); color: var(--canvas);',
+        badge: it.badge || null,
+      })),
+    }));
+
+    const stats = [
+      { label: 'Projects', value: '4', icon: '◈', color: 'var(--olive)', tint: 'oklch(54% 0.082 122 / 0.16)' },
+      { label: 'Published', value: '3', icon: '✓', color: 'var(--green)', tint: 'oklch(58% 0.095 150 / 0.16)' },
+      { label: 'Total views', value: '18.4k', icon: '◔', color: 'var(--terracotta)', tint: 'oklch(58% 0.130 45 / 0.14)' },
+      { label: 'Media items', value: '126', icon: '⬚', color: 'oklch(52% 0.130 60)', tint: 'oklch(70% 0.132 76 / 0.18)' },
+    ];
+
+    const tabs = this.tabConf.map(t => {
+      const a = t.key === s.tab;
+      return { ...t, style: this.tabStyle(a), countStyle: this.tabCount(a), onClick: () => this.setState({ tab: t.key }) };
+    });
+
+    const raw = [
+      { slug: 'hanzala', title: 'Hanzala', type: 'Album', year: '2024', status: 'Published', blurb: 'A red thread of grief and resistance, scored for oud, strings, and a child who refuses to turn around.', tags: ['Grief & resistance', 'Oud & strings', 'Levantine'], tracks: '9', views: '8.9k', shows: '4', accent: 'oklch(60% 0.130 45)', accent2: 'oklch(56% 0.128 44)', glow: 'oklch(66% 0.135 48 / 0.55)', tagColor: 'var(--terracotta)', tagBg: 'oklch(58% 0.130 45 / 0.10)', tagBorder: 'oklch(58% 0.130 45 / 0.25)' },
+      { slug: 'dar', title: 'Dar', type: 'Installation', year: '2023', status: 'Published', blurb: 'Home as a verb — a walk-in room woven from field recordings, doorways, and a kitchen at dusk.', tags: ['Home', 'Field recordings', 'Immersive'], tracks: '14', views: '5.1k', shows: '2', accent: 'oklch(56% 0.082 122)', accent2: 'oklch(52% 0.080 122)', glow: 'oklch(62% 0.088 124 / 0.5)', tagColor: 'var(--olive)', tagBg: 'oklch(54% 0.082 122 / 0.10)', tagBorder: 'oklch(54% 0.082 122 / 0.25)' },
+      { slug: 'stoop-sessions', title: 'Stoop Sessions', type: 'Live series', year: 'ongoing', status: 'Ongoing', blurb: 'Summer nights on Brooklyn stoops, where maqam meets the block and the street becomes the room.', tags: ['Live', 'Brooklyn stoops', 'Community'], tracks: '22', views: '4.4k', shows: '11', accent: 'oklch(58% 0.090 74)', accent2: 'oklch(54% 0.088 72)', glow: 'oklch(70% 0.132 76 / 0.5)', tagColor: 'oklch(50% 0.090 74)', tagBg: 'oklch(70% 0.132 76 / 0.14)', tagBorder: 'oklch(70% 0.132 76 / 0.35)' },
+      { slug: 'nomad-radio', title: 'Nomad Radio', type: 'Album', year: '2026', status: 'Draft', blurb: 'An in-progress mixtape of collaborations recorded across kitchens, rooftops and borrowed studios.', tags: ['Mixtape', 'Collaborations', 'In progress'], tracks: '3', views: '—', shows: '0', accent: 'oklch(48% 0.045 60)', accent2: 'oklch(44% 0.040 60)', glow: 'oklch(60% 0.06 60 / 0.4)', tagColor: 'var(--ink-soft)', tagBg: 'var(--canvas-2)', tagBorder: 'var(--line)' },
+    ];
+    const projects = raw.map(p => ({ ...p, statusStyle: this.statusPill(p.status) }));
+
+    return {
+      drawerState: this.state.drawerOpen ? 'open' : 'closed',
+      onToggleDrawer: () => this.setState(s => ({ drawerOpen: !s.drawerOpen })),
+      onCloseDrawer: () => this.setState({ drawerOpen: false }),
+      navSections, stats, tabs, projects,
+      modalOpen: s.modalOpen,
+      onNew: () => this.setState({ modalOpen: true }),
+      onCloseModal: () => this.setState({ modalOpen: false }),
+      stop: (e) => e.stopPropagation(),
+    };
+  }
+}
+</script>
+</body>
+</html>

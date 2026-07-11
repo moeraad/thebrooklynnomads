@@ -35,13 +35,13 @@
   <!-- ===================== INTRO ===================== -->
   <section style="padding: clamp(3.5rem, 3rem + 5vw, 7rem) clamp(18px, 5vw, 72px) clamp(2rem, 3vw, 3rem);">
     <div data-reveal="0" style="display: inline-flex; align-items: center; gap: 12px; margin-bottom: clamp(18px, 3vw, 28px); font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--terracotta);"><span style="width: 34px; height: 1px; background: var(--terracotta);"></span> Merch</div>
-    <h1 data-reveal="60" style="margin: 0; max-width: 16ch; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2.6rem, 1rem + 7vw, 6.2rem); line-height: 0.92; letter-spacing: -1.5px;">Wear the world.</h1>
+    <h1 data-reveal="60" style="margin: 0; max-width: 16ch; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2.4rem, 1.2rem + 5vw, 5.1rem); line-height: 0.92; letter-spacing: -1.5px;">Wear the world.</h1>
     <p data-reveal="120" style="margin: clamp(20px, 3vw, 30px) 0 0; max-width: 52ch; font-size: clamp(17px, 1.4vw, 22px); line-height: 1.5; color: var(--ink-soft);">A small, considered shelf — records, prints, and pieces that each carry a project's story. Showcase for now; buying links out.</p>
   </section>
 
   <!-- ===================== PRODUCTS ===================== -->
   <section style="padding: 0 clamp(18px, 5vw, 72px) clamp(3rem, 4vw, 5rem);">
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: clamp(24px, 3.5vw, 44px);">
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: clamp(24px, 3.5vw, 44px);">
       <div data-reveal="0" style="--w: var(--terracotta); display: flex; flex-direction: column;">
         <a href="#" style="position: relative; aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; margin-bottom: 16px; display: block;">
           <div data-breathe="true" style="position: absolute; inset: -5%; animation: bn-breathe 27s ease-in-out infinite; background: repeating-linear-gradient(135deg, oklch(48% 0.105 42) 0 14px, oklch(44% 0.100 41) 14px 28px);"></div>
@@ -132,50 +132,7 @@
   </section>
 
   <!-- ===================== FOOTER ===================== -->
-  <footer style="position: relative; overflow: hidden; background: var(--espresso); color: var(--canvas); padding: clamp(4rem, 3rem + 5vw, 8rem) clamp(18px, 5vw, 72px) clamp(2rem, 3vw, 3.5rem);">
-    <div data-parallax="0.08" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: -30px; height: 60%; opacity: 0.12; will-change: transform;">
-      <svg width="100%" height="100%" viewBox="0 0 1400 400" preserveAspectRatio="xMidYMax slice" fill="none" stroke="oklch(70% 0.132 76)" stroke-width="3">
-        <defs><pattern id="archFoot" width="200" height="320" patternUnits="userSpaceOnUse"><path d="M22 320 V150 a78 78 0 0 1 156 0 V320" /><path d="M100 320 V206 a8 8 0 0 1 16 0 V320" /></pattern></defs>
-        <rect x="0" y="0" width="1400" height="400" fill="url(#archFoot)" />
-      </svg>
-    </div>
-    <div style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: clamp(2.5rem, 5vw, 6rem); justify-content: space-between; align-items: flex-start;">
-      <div data-reveal="0" style="flex: 1 1 380px; max-width: 480px;">
-        <h2 style="margin: 0 0 14px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(2rem, 1.2rem + 3.5vw, 3.8rem); line-height: 0.98; letter-spacing: -1px;">Join the circle</h2>
-        <p style="margin: 0 0 28px; max-width: 40ch; font-size: clamp(16px, 1.2vw, 19px); color: oklch(90% 0.012 85 / 0.85);">A few times a season: new work, intimate shows, and early access. No noise.</p>
-        <form onSubmit="{{ onSubscribe }}" style="display: flex; flex-wrap: wrap; gap: 12px; max-width: 480px;">
-          <input type="email" required placeholder="you@email.com" aria-label="Email address" style="flex: 1 1 220px; min-width: 0; padding: 15px 18px; border-radius: 999px; border: 1px solid oklch(70% 0.04 80 / 0.4); background: oklch(94% 0.020 80 / 0.06); color: var(--canvas); font-family: 'Newsreader', serif; font-size: 16px; outline: none;" style-focus="border-color: var(--ochre);" />
-          <button type="submit" style="flex: none; padding: 15px 28px; border-radius: 999px; border: none; cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.6px; text-transform: uppercase; background: var(--ochre); color: var(--ink); transition: transform 200ms;" style-hover="transform: translateY(-2px);">Subscribe</button>
-        </form>
-      </div>
-      <nav data-reveal="80" style="flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: clamp(2rem, 4vw, 4.5rem);">
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: oklch(70% 0.132 76);">Explore</span>
-          <a href="Shows.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Shows</a>
-          <a href="Projects.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Projects</a>
-          <a href="About.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">About</a>
-          <a href="WatchListen.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Watch &amp; Listen</a>
-          <a href="Merch.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Merch</a>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: oklch(70% 0.132 76);">Connect</span>
-          <a href="Contact.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Book Us</a>
-          <a href="EPK.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">EPK / For Presenters</a>
-          <a href="Contact.dc.html" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Partner With Us</a>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: oklch(70% 0.132 76);">Follow</span>
-          <a href="#" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Instagram</a>
-          <a href="#" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">YouTube</a>
-          <a href="#" style="color: oklch(90% 0.012 85 / 0.85); text-decoration: none; font-size: 16px; transition: color 180ms;" style-hover="color: var(--canvas);">Bandcamp</a>
-        </div>
-      </nav>
-    </div>
-    <div style="position: relative; z-index: 2; margin-top: clamp(3rem, 6vw, 5rem); padding-top: 26px; border-top: 1px solid oklch(70% 0.04 80 / 0.2); display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;">
-      <img src="assets/wordmark.png" alt="The Brooklyn Nomads" style="height: clamp(34px, 4vw, 52px); width: auto; filter: invert(1) sepia(0.22) saturate(0.55) brightness(1.06); opacity: 0.92;" />
-      <span style="font-family: 'Baloo 2', sans-serif; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: oklch(90% 0.012 85 / 0.55);">© 2026 The Brooklyn Nomads · Made in Brooklyn</span>
-    </div>
-  </footer>
+  <dc-import name="Footer" hint-size="100%,560px"></dc-import>
 
 </div>
 </x-dc>
@@ -230,6 +187,7 @@ class Component extends DCLogic {
   renderVals() {
     return {
       rootRef: this.root,
+      onBook: (e) => { try { window.dispatchEvent(new CustomEvent('bn:open-booking', { detail: {} })); e.preventDefault(); } catch (_) {} },
       onSubscribe: (e) => { e.preventDefault(); e.currentTarget.reset && e.currentTarget.reset(); },
       onFilter: (e) => {
         const cat = e.currentTarget.getAttribute('data-filter');
